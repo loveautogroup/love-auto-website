@@ -2,22 +2,37 @@ name: Syntax check
 # Layer B: defense against FUSE-truncated files reaching production.
 # See memory/fuse-truncation-recovery-plan.md
 # Installed 2026-05-27 by Bill.
+#
+# ── ONE JOB, NOT TWO (2026-11-25) ────────────────────────────────────────────
+# GitHub emailed 2026-11-24 9:08 PM Central: all 2,000 November Actions minutes
+# used (reset Dec 1). GitHub bills each job rounded UP to a whole minute, so the
+# separate truncation job cost a full minute per push for a few seconds of work.
+# Same steps, same per-push triggers, one job, cheapest checks first (as the
+# DMS and API repos already do): a truncated file fails before `npm ci` is paid.
+# Docs-only pushes (*.md) skip it; concurrency cancels a superseded run.
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md']
   pull_request:
     branches: [main]
+    paths-ignore: ['**.md']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  truncation-check:
-    name: Truncation + tail-character check
+  syntax-check:
+    name: Truncation, JSON and TypeScript (app + Cloudflare edge)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
+      # ── Cheap checks first — no node_modules needed ──────────────────────
       - name: Tail-character heuristic
         run: |
           FAIL=0
@@ -55,11 +70,7 @@ jobs:
             }
           done
 
-  tsc:
-    name: TypeScript syntax (app + Cloudflare edge)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+      # ── Setup, then the two tsc programs ─────────────────────────────────
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

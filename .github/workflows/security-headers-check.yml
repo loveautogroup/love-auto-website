@@ -19,41 +19,48 @@ on:
       - "next.config.ts"
       - ".github/workflows/security-headers-check.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # ── ONE JOB, NOT A 3-WAY MATRIX (2026-11-25) ──────────────────────────────
+  # GitHub bills each job rounded UP to a whole minute, so the matrix cost three
+  # minutes a day for three curl calls. The Nov 2026 allowance ran out on Nov 24.
+  # Same three targets, same required headers. Every target is still probed
+  # even when an earlier one fails (what fail-fast: false gave), and the job
+  # fails at the end if any target is missing a header.
   check:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        target:
-          - name: website
-            url: https://www.loveautogroup.net/
-            require: HSTS,X-Content-Type-Options,X-Frame-Options,Referrer-Policy,Content-Security-Policy,Permissions-Policy
-          - name: dms
-            url: https://dms.loveautogroup.net/login
-            require: HSTS,X-Content-Type-Options,X-Frame-Options,Referrer-Policy,Content-Security-Policy,Permissions-Policy
-          - name: railway-api
-            url: https://web-production-d5f3a.up.railway.app/healthz
-            require: HSTS,X-Content-Type-Options,X-Frame-Options,Referrer-Policy
     steps:
-      - name: Probe ${{ matrix.target.name }}
+      - name: Probe website, DMS and Railway API
         run: |
-          set -e
-          HEADERS=$(curl -sI -L --max-time 15 "${{ matrix.target.url }}")
-          echo "$HEADERS"
-          MISSING=""
-          IFS=',' read -ra REQS <<< "${{ matrix.target.require }}"
-          for header in "${REQS[@]}"; do
-            case "$header" in
-              HSTS) needle="strict-transport-security" ;;
-              *)    needle=$(echo "$header" | tr '[:upper:]' '[:lower:]') ;;
-            esac
-            if ! echo "$HEADERS" | grep -qi "^$needle:"; then
-              MISSING="$MISSING $header"
+          probe() {
+            local name="$1" url="$2" require="$3"
+            echo "::group::$name  $url"
+            local HEADERS
+            HEADERS=$(curl -sI -L --max-time 15 "$url") || true
+            echo "$HEADERS"
+            local MISSING=""
+            IFS=',' read -ra REQS <<< "$require"
+            for header in "${REQS[@]}"; do
+              case "$header" in
+                HSTS) needle="strict-transport-security" ;;
+                *)    needle=$(echo "$header" | tr '[:upper:]' '[:lower:]') ;;
+              esac
+              if ! echo "$HEADERS" | grep -qi "^$needle:"; then
+                MISSING="$MISSING $header"
+              fi
+            done
+            echo "::endgroup::"
+            if [ -n "$MISSING" ]; then
+              echo "::error::Missing required headers on $name:$MISSING"
+              return 1
             fi
-          done
-          if [ -n "$MISSING" ]; then
-            echo "::error::Missing required headers on ${{ matrix.target.name }}:$MISSING"
-            exit 1
-          fi
-          echo "✅ All required headers present on ${{ matrix.target.name }}"
+            echo "✅ All required headers present on $name"
+          }
+          FAIL=0
+          probe website     https://www.loveautogroup.net/                    HSTS,X-Content-Type-Options,X-Frame-Options,Referrer-Policy,Content-Security-Policy,Permissions-Policy || FAIL=1
+          probe dms         https://dms.loveautogroup.net/login               HSTS,X-Content-Type-Options,X-Frame-Options,Referrer-Policy,Content-Security-Policy,Permissions-Policy || FAIL=1
+          probe railway-api https://web-production-d5f3a.up.railway.app/healthz HSTS,X-Content-Type-Options,X-Frame-Options,Referrer-Policy || FAIL=1
+          exit $FAIL

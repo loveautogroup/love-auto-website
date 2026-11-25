@@ -16,9 +16,12 @@ name: Storefront canary
 
 on:
   schedule:
-    # 07:00 and 19:00 UTC — roughly before and after the dealership's day
-    # (America/Chicago). Cron here is UTC; there is no local-time option.
-    - cron: "0 7,19 * * *"
+    # 12:00 UTC = 6 AM Central (CST), once a day. Was 07:00 and 19:00 UTC
+    # until 2026-11-25, when the 2,000 monthly Actions minutes ran out on
+    # Nov 24. Cron here is UTC; there is no local-time option.
+    # This run includes e2e/carfax-free.spec.ts, so the CARFAX free-report
+    # check still runs every day (carfax-free-report-check.yml is now weekly).
+    - cron: "0 12 * * *"
   workflow_dispatch:
     inputs:
       base_url:

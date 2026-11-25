@@ -20,8 +20,12 @@ name: CARFAX free-report check
 
 on:
   schedule:
-    # 15:00 UTC (10:00 America/Chicago)
-    - cron: "0 15 * * *"
+    # Mondays 15:00 UTC (9-10 AM Central). Daily until 2026-11-25. The
+    # Storefront canary (e2e-storefront.yml) runs `npx playwright test`, which
+    # includes this same spec on desktop and mobile every day at 12:00 UTC, so
+    # this standalone run was a second daily copy. It stays as a named weekly
+    # check and for Run workflow on demand.
+    - cron: "0 15 * * 1"
   workflow_dispatch:
     inputs:
       base_url:

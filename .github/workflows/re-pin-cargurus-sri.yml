@@ -16,6 +16,12 @@ permissions:
   contents: write
   pull-requests: write
 
+# Stays DAILY (the CarGurus badge depends on it). One run at a time; a second
+# one queues rather than cancelling a run that may be mid-push (2026-11-25).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   re-pin:
     runs-on: ubuntu-latest

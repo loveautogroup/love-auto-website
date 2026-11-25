@@ -8,9 +8,23 @@
 
 name: Sitemap URL check
 
+#
+# 2026-11-25: the push trigger now fires only when a file that decides URLs
+# changes. Every push run SLEEPS 300 s for the Cloudflare deploy, and GitHub
+# bills that sleep, so each website push cost ~6-7 minutes of the 2,000-minute
+# monthly allowance (it ran out on Nov 24). The daily crawl still covers every
+# other change within 24 hours, which is the promise above.
+
 on:
   push:
     branches: [main]
+    paths:
+      - "public/_redirects"
+      - "public/_routes.json"
+      - "src/app/sitemap.ts"
+      - "src/app/sitemap-vehicles.xml/**"
+      - "next-sitemap.config.js"
+      - ".github/workflows/sitemap-check.yml"
   schedule:
     # Daily at 13:00 UTC (08:00 America/Chicago)
     - cron: "0 13 * * *"
@@ -18,6 +32,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check-sitemap:
