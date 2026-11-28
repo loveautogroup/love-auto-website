@@ -59,7 +59,9 @@ interface ApplicantFields {
   timeAtJobMonths: string;
   // Housing and time at the address. Owner, 2026-11-05: required for the
   // buyer AND the co-buyer, along with the driver's license.
-  housingStatus: "own" | "rent" | "other" | "";
+  // DealerCenter's Residence Type words (owner, 2026-11-27), so an application
+  // the owner sends to DealerCenter needs no picking by hand.
+  housingStatus: "Rent" | "Mortgage" | "Own Outright" | "Family" | "Military" | "Other" | "";
   monthlyHousingPayment: string;
   yearsAtAddress: string;
   monthsAtAddress: string;
@@ -456,9 +458,12 @@ export default function FinancingForm() {
           onChange={(e) => set("housingStatus", e.target.value)}
         >
           <option value="">{t.creditApp.selectEllipsis}</option>
-          <option value="own">{t.creditApp.own}</option>
-          <option value="rent">{t.creditApp.rent}</option>
-          <option value="other">{t.creditApp.other}</option>
+          <option value="Rent">{t.creditApp.rent}</option>
+          <option value="Mortgage">{t.creditApp.ownMortgage}</option>
+          <option value="Own Outright">{t.creditApp.ownPaidOff}</option>
+          <option value="Family">{t.creditApp.liveWithFamily}</option>
+          <option value="Military">{t.creditApp.militaryHousing}</option>
+          <option value="Other">{t.creditApp.other}</option>
         </select>
       </label>
       <label className="block">
