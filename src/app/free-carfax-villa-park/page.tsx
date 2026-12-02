@@ -6,16 +6,18 @@ import { TrackedPhoneLink } from "@/components/TrackedLink";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 
+const PAGE_TITLE = "Free CARFAX With the Car | Used Cars Near Chicago | Love Auto Group";
+const PAGE_DESCRIPTION =
+  "Our used cars come with a free CARFAX report you open yourself on the car's page. Look for the free-report badge. No signup and no email needed.";
+
 export const metadata: Metadata = {
-  title: "Free CARFAX on Marked Cars | Love Auto Group, Villa Park IL",
-  description:
-    "Free CARFAX report on every car marked with the CARFAX badge at Love Auto Group, Villa Park, IL. No signup. Used cars for Chicago and DuPage County buyers.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "https://www.loveautogroup.net/free-carfax-villa-park/" },
   openGraph: {
-    title: "Free CARFAX on Marked Cars | Love Auto Group, Villa Park IL",
-    description:
-      "Free CARFAX report on every car marked with the CARFAX badge at Love Auto Group, Villa Park, IL. No signup.",
-    url: "https://www.loveautogroup.net/free-carfax-villa-park",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: "https://www.loveautogroup.net/free-carfax-villa-park/",
     type: "website",
     siteName: "Love Auto Group",
   },
@@ -42,11 +44,11 @@ export default function FreeCarfaxLanding() {
         <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-[1fr_auto] items-center gap-8">
           <div>
             <h1 className="font-heading font-extrabold leading-[0.98] text-[clamp(1.9rem,5vw,3.5rem)]">
-              Free Carfax Reports
-              <span className="block text-brand-red mt-2">No Signup Required</span>
+              Free CARFAX Report on the Car&apos;s Page
+              <span className="block text-brand-red mt-2">Open It Yourself. No Signup.</span>
             </h1>
             <p className="mt-4 text-lg md:text-xl text-ink-300 max-w-2xl">
-              Love Auto Group is a Carfax Advantage Dealer. Vehicles in our Villa Park, IL inventory that show the CARFAX badge on their listing come with a free Carfax history report you can pull directly — no email signup, no haggling.
+              Our used cars in Villa Park, IL come with a free CARFAX history report wherever you see the free-report badge. Open the report yourself on the car&apos;s page before you visit. There is no email signup and no cost. There is nothing to request from us.
             </p>
           </div>
           <CarfaxAdvantageBadge size="lg" />
@@ -55,36 +57,34 @@ export default function FreeCarfaxLanding() {
 
       {/* Editorial */}
       <article className="max-w-4xl mx-auto px-4 py-12">
-        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">What "Carfax Advantage Dealer" Actually Means</h2>
+        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">How the Free CARFAX Report Works</h2>
         <p className="text-brand-gray-700 leading-relaxed mb-4">
-          Carfax Advantage Dealer is an accreditation program — Carfax independently verifies that a dealer reports vehicle service activity, accident records, and ownership history into the Carfax database, and requires the dealer to make a free Carfax history report available across its inventory. It's not a self-claimed badge. Carfax has to confirm we meet the standard.
+          Open any car on our inventory page and look for the free-report badge. Click the <strong>CARFAX FREE REPORT</strong> button on the car&apos;s photo and the report opens in a new tab. You read it on your own time and on your own device. No signup. No email. No cost.
         </p>
         <p className="text-brand-gray-700 leading-relaxed mb-8">
-          Most local independent dealers don't bother with the program because it requires a real reporting commitment. We've kept our Advantage status since we went into business in 2014 because the transparency it provides is exactly the kind of trust signal our customers ask for.
+          The report is already attached to the car. We do not run reports on request. If a car does not show the badge you can look at the car in person and ask us about its history when you visit.
         </p>
 
-        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">What's in a Carfax History Report</h2>
+        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">What Is in a CARFAX History Report</h2>
         <p className="text-brand-gray-700 leading-relaxed mb-4">
-          When you pull a Carfax report on a vehicle from our inventory, you'll see: full ownership history (number of previous owners, where the vehicle was registered), title status (clean, salvage, rebuilt, lemon, flood — anything that should affect the buying decision), accident records (reported accidents, severity, repair locations), service history (oil changes, mechanical work, recalls completed), and odometer history (mileage at every reported event, with red flags if the readings don't progress logically).
+          A CARFAX report shows the ownership history with the number of previous owners and where the car was registered. It lists the title status and any reported accidents and service records. It also shows odometer readings at each reported event so you can see whether the mileage makes sense.
         </p>
         <p className="text-brand-gray-700 leading-relaxed mb-8">
-          That's the same report that costs around $40 to pull as a private buyer on the Carfax website. We provide it for free on the vehicles that show the CARFAX badge.
+          A private buyer pays around $40 to buy the same kind of report on the CARFAX website. On our cars with the free-report badge you open it at no cost.
         </p>
 
-        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">How to Pull a Free Carfax Report on Our Inventory</h2>
+        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">Why It Helps When You Buy Used in Villa Park</h2>
         <p className="text-brand-gray-700 leading-relaxed mb-4">
-          Open a vehicle listing that shows the CARFAX badge. Click the <strong>CARFAX FREE REPORT</strong> button in the top-left of the photo. The report opens in a new tab. That's it — no signup, no email gate, no upsell.
-        </p>
-        <p className="text-brand-gray-700 leading-relaxed mb-8">
-          If you want a Carfax report on a vehicle you've seen on another site or at another dealer, give us a call at <TrackedPhoneLink location="free_carfax_villa_park" href="tel:6303593643" className="text-brand-red hover:underline font-semibold">(630) 359-3643</TrackedPhoneLink> with the VIN and we'll pull the report for you over the phone.
-        </p>
-
-        <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">Why This Matters Buying Used in Villa Park</h2>
-        <p className="text-brand-gray-700 leading-relaxed mb-4">
-          Used-car shopping in DuPage County means dealing with vehicles that have lived through Chicago winters, rust-belt road salt, and several previous owners. The single best protection a buyer has is a complete service and accident history before signing anything. The Carfax report is the closest thing to that you can get on a vehicle you don't know personally.
+          Cars in DuPage County have lived through Chicago winters and road salt and sometimes several owners. Reading the history before you visit lets you rule cars in or out from home. Then you can spend your time on the cars worth driving.
         </p>
         <p className="text-brand-gray-700 leading-relaxed">
-          Our Carfax Advantage status means that history is available to shoppers looking at vehicles that show the CARFAX badge, on the lot or on our website. That's the kind of dealer we are. That's the kind of buying experience our customers tell us they want.
+          Ready to look? Browse the{" "}
+          <Link href="/inventory/" className="text-brand-red hover:underline">current used car inventory</Link>
+          {" "}or read about{" "}
+          <Link href="/used-cars-villa-park-il/" className="text-brand-red hover:underline">used cars in Villa Park</Link>
+          . You can also reach us at{" "}
+          <TrackedPhoneLink location="free_carfax_villa_park" href="tel:6303593643" className="text-brand-red hover:underline font-semibold">(630) 359-3643</TrackedPhoneLink>
+          {" "}with any question about a car.
         </p>
       </article>
 

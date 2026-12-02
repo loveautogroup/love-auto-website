@@ -205,7 +205,11 @@ export default async function UsedCarsVillaParkPage() {
             shop used here. Look at the
             underbody for rust. Drive the car on a side street and on a
             highway. Then compare the full price with every fee included
-            instead of the sticker alone.
+            instead of the sticker alone. Many of our cars come with a{" "}
+            <Link href="/free-carfax-villa-park/" className="text-brand-red hover:underline">
+              free CARFAX report
+            </Link>{" "}
+            you can open yourself on the car&apos;s page.
           </p>
           <p className="text-brand-gray-700 leading-relaxed">
             We charge no dealer fees. Your price is the number on the listing
