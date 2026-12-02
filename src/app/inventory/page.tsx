@@ -78,6 +78,18 @@ export default function InventoryPage() {
         <VDPTrustStrip />
       </div>
 
+      <p className="max-w-7xl mx-auto px-4 pt-4 text-sm text-brand-gray-600">
+        Every car below is for sale at our lot in Villa Park. New to the area
+        or comparing dealers? Read about{" "}
+        <Link
+          href="/used-cars-villa-park-il/"
+          className="text-brand-red hover:underline"
+        >
+          used cars in Villa Park, IL
+        </Link>{" "}
+        including the makes we carry and our hours.
+      </p>
+
       {/* Owner, 2026-08-12: the filter sidebar came out. With a lot this size
           a shopper can see everything at once, so a seven-control filter panel
           was asking them to narrow a list that was never long enough to need

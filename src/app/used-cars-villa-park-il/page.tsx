@@ -10,8 +10,8 @@ import { fetchDmsInventory } from "@/lib/dmsInventory";
 
 const PAGE_URL = "https://www.loveautogroup.net/used-cars-villa-park-il/";
 
-const PAGE_TITLE = "Used Cars Villa Park IL | No Dealer Fees | Love Auto Group";
-const PAGE_DESCRIPTION = `Used cars for sale in Villa Park, IL, ${SITE_CONFIG.priceRange.text}. In business since 2014, no dealer fees, free CARFAX on marked cars. Open Tue to Sat 2 to 6 PM.`;
+const PAGE_TITLE = "Used Cars Villa Park IL | Lombard & DuPage | Love Auto Group";
+const PAGE_DESCRIPTION = `Used cars in Villa Park, IL from ${SITE_CONFIG.priceRange.text}. Lexus, Subaru, Acura, Mazda and Honda with no dealer fees. Serving Lombard and DuPage County.`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -30,36 +30,40 @@ const FAQ_ITEMS = [
   {
     question: "Where can I find used cars for sale in Villa Park, IL?",
     answer:
-      "Love Auto Group is an independent used car dealership located at 735 N Yale Ave, Unit A, Villa Park, IL 60181. We sell used cars, SUVs, and trucks, with a specialty in makes like Subaru, Lexus, Acura, Honda, Toyota, and Mazda.",
+      "Love Auto Group is an independent used car dealer at 735 N Yale Ave, Unit A, Villa Park, IL 60181. We sell used cars and SUVs with a focus on Lexus, Subaru, Acura, Mazda and Honda.",
   },
   {
     question: "What are the best used car dealerships in Villa Park, Illinois?",
-    answer:
-      "Love Auto Group has been in business since 2014 and serves Villa Park and the surrounding DuPage County area. We have a 4.7-star rating on Google. A free CARFAX report is included on the cars that show the CARFAX badge.",
+    answer: `Love Auto Group has been in business since 2014 and serves Villa Park and the surrounding DuPage County area. We have a ${SITE_CONFIG.reviews.google.rating}-star rating on Google. A free CARFAX report is included on the cars that show the CARFAX badge.`,
   },
   {
     question: "What used cars does Love Auto Group have in Villa Park?",
     answer:
-      "Our inventory changes regularly, but we carry used vehicles — Subaru Forester, Outback, and Crosstrek; Lexus RX, ES, and IS; Honda CR-V, Accord, and Pilot; Acura MDX and TLX; and Mazda CX-5. We also carry select domestic and other import vehicles. Browse our current inventory at loveautogroup.net/inventory.",
+      "Our inventory changes often. Typical models include the Subaru Forester, Outback and Crosstrek; the Lexus RX, ES and IS; the Honda CR-V, Accord and Pilot; the Acura MDX and TLX; and the Mazda CX-5. Browse what is on the lot today at loveautogroup.net/inventory.",
   },
   {
     question: "How much do used cars cost at Love Auto Group?",
-    answer: `Most of our cars are priced from ${SITE_CONFIG.priceRange.text}. The price you see is the price you pay, plus tax, title, and license. We charge no dealer fees.`,
+    answer: `Most of our cars are priced from ${SITE_CONFIG.priceRange.text}. We charge no dealer fees. The only extras are what the state requires. We go over every number with you before you sign.`,
   },
   {
-    question: "Do Villa Park used car dealers offer financing?",
+    question: "Do you offer financing on used cars?",
     answer:
-      "Yes. Love Auto Group works with lenders to help buyers with a range of credit situations. You can apply online at loveautogroup.net/financing or come in and we'll walk you through your options in person. No high-pressure sales — just straightforward answers.",
+      "Yes. We work with lenders who cover a range of credit situations. You can apply online at loveautogroup.net/financing or come in and we will walk through the options in person. You are also welcome to bring a loan approval from your own bank or credit union.",
   },
   {
-    question: "How far is Love Auto Group from the center of Villa Park?",
+    question: "Can I trade in my car in Villa Park?",
     answer:
-      "We're located at 735 N Yale Ave, Unit A — right in Villa Park, less than a mile from the Route 83 / St. Charles Road intersection. Easy to reach from Lombard, Elmhurst, Addison, and the rest of DuPage County.",
+      "Yes. You can bring your car by during open hours or start with the quick offer form at loveautogroup.net/sell-your-car. We tell you what we can offer and you can apply it toward your next car or take the offer on its own.",
+  },
+  {
+    question: "Do you serve Lombard and the rest of DuPage County?",
+    answer:
+      "Yes. We are next door to Lombard and an easy drive from Elmhurst, Addison, Wheaton, Glen Ellyn and Oak Brook. Our lot is less than a mile from the Route 83 and St. Charles Road intersection.",
   },
   {
     question: "What are Love Auto Group's hours?",
     answer:
-      "Tuesday through Saturday, 2:00 PM to 6:00 PM. Closed Sunday and Monday. Appointments are available outside of office hours, so call 630-359-3643 or text 312-925-7520.",
+      "Tuesday through Saturday from 2:00 PM to 6:00 PM. We are closed Sunday and Monday. Other times are available by appointment. Call 630-359-3643 or text 312-925-7520.",
   },
 ];
 
@@ -113,12 +117,13 @@ export default async function UsedCarsVillaParkPage() {
           </h1>
           <p className="mt-4 text-lg md:text-xl text-ink-300 max-w-3xl">
             Love Auto Group is an independent used car dealer at 735 N Yale
-            Ave, Unit A in Villa Park, IL. We sell used cars, SUVs, and
-            trucks, mostly Subaru, Lexus, Honda, Acura, Toyota, and Mazda,
-            usually priced from {SITE_CONFIG.priceRange.text}. We charge no
-            dealer fees, and cars that show the CARFAX badge come with a free
-            CARFAX report. We are open Tuesday to Saturday, 2 to 6 PM, closed
-            Sunday and Monday, and other times by appointment.
+            Ave, Unit A in Villa Park, IL. We sell used cars and SUVs near
+            Lombard and across DuPage County. Most of our stock is Lexus,
+            Subaru, Acura, Mazda and Honda, usually priced from{" "}
+            {SITE_CONFIG.priceRange.text}. We charge no dealer fees and cars
+            that show the CARFAX badge come with a free CARFAX report. We are
+            open Tuesday to Saturday from 2 to 6 PM and other times by
+            appointment.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
@@ -186,30 +191,30 @@ export default async function UsedCarsVillaParkPage() {
       <article className="max-w-4xl mx-auto px-4 pb-12">
         <section className="mb-10">
           <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">
-            Villa Park&apos;s Used Car Dealer, In Business Since 2014
+            Buying a Used Car in Villa Park and DuPage County
           </h2>
           <p className="text-brand-gray-700 leading-relaxed mb-4">
-            Love Auto Group has been selling used cars since 2014 and operates from
-            Villa Park, Illinois. We&apos;re an independent dealership —
-            not a chain, not a mega-lot — which means you deal directly with
-            the people who stand behind every car we sell. Our lot is at 735 N
-            Yale Ave, Unit A, right here in Villa Park.
+            Love Auto Group has sold used cars since 2014 and works from one
+            lot in Villa Park. We are an independent dealer rather than a
+            chain. You deal directly with the people who bought the car and
+            priced it and who will answer the phone after the sale.
           </p>
           <p className="text-brand-gray-700 leading-relaxed mb-4">
-            Subaru, Lexus, Acura, Honda, Toyota, and Mazda make up the core of
-            our used car inventory in Villa Park. We pick these makes because
-            they tend to last a long time, hold their value, and cost less to
-            own. We also carry some domestic and other import vehicles when the
-            right car comes along.
+            Cars in DuPage County spend their lives on road salt and short
+            commutes and highway runs into the city. A few habits help when you
+            shop used here. Ask for the CARFAX report first. Look at the
+            underbody for rust. Drive the car on a side street and on a
+            highway. Then compare the full price with every fee included
+            instead of the sticker alone. We cover the first of those in our
+            page on{" "}
+            <Link href="/free-carfax-villa-park/" className="text-brand-red hover:underline">
+              free CARFAX reports
+            </Link>
+            .
           </p>
           <p className="text-brand-gray-700 leading-relaxed">
-            A free CARFAX report comes with the cars that show the badge, and
-            you can{" "}
-            <Link href="/free-carfax-villa-park/" className="text-brand-red hover:underline">
-              read how that works here
-            </Link>
-            . No surprises at the deal desk, no pressure on the lot. See what
-            Villa Park and DuPage County buyers say on our{" "}
+            We charge no dealer fees. Your price is the number on the listing
+            plus what the state requires. Hear from local buyers on our{" "}
             <Link href="/reviews/" className="text-brand-red hover:underline">
               reviews page
             </Link>
@@ -219,21 +224,100 @@ export default async function UsedCarsVillaParkPage() {
 
         <section className="mb-10">
           <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">
-            Serving Villa Park and All of DuPage County
+            The Used Cars We Carry
           </h2>
           <p className="text-brand-gray-700 leading-relaxed mb-4">
-            Our Villa Park dealership is 20 miles west of Chicago and within a
-            short drive of most DuPage County towns. We regularly serve buyers
-            from Lombard, Elmhurst, Addison, Wheaton, Glen Ellyn, Oak Brook,
-            Naperville, and Bloomingdale. If you&apos;re looking for a used car
-            dealership near you in Villa Park or anywhere in the western
-            suburbs, we&apos;re an easy drive down Route 83 or St. Charles Road.
+            We buy a short list of makes on purpose. They tend to run for a
+            long time and hold their value and cost less to keep on the road.
+          </p>
+          <ul className="space-y-2 text-brand-gray-700 leading-relaxed mb-4">
+            <li>
+              <Link href="/brands/subaru/" className="text-brand-red hover:underline font-semibold">Subaru</Link>
+              {" "}for all-wheel drive that suits Chicago winters. Look for the
+              Forester, Outback and Crosstrek.
+            </li>
+            <li>
+              <Link href="/brands/lexus/" className="text-brand-red hover:underline font-semibold">Lexus</Link>
+              {" "}for a quiet ride and comfort at used prices. The RX and ES
+              are the usual picks.
+            </li>
+            <li>
+              <Link href="/brands/acura/" className="text-brand-red hover:underline font-semibold">Acura</Link>
+              {" "}for sporty handling with practical room. The MDX and TLX
+              come through often.
+            </li>
+            <li>
+              <Link href="/brands/mazda/" className="text-brand-red hover:underline font-semibold">Mazda</Link>
+              {" "}for cars that are fun to drive without a high price tag. The
+              CX-5 is a common find.
+            </li>
+            <li>
+              <Link href="/brands/honda/" className="text-brand-red hover:underline font-semibold">Honda</Link>
+              {" "}for everyday dependability. The CR-V, Accord and Pilot cover
+              most families.
+            </li>
+          </ul>
+          <p className="text-brand-gray-700 leading-relaxed">
+            We also pick up{" "}
+            <Link href="/brands/toyota/" className="text-brand-red hover:underline">
+              Toyota
+            </Link>{" "}
+            models and the occasional domestic car when the right one turns up.
+            Stock changes every week so the{" "}
+            <Link href="/inventory/" className="text-brand-red hover:underline">
+              current used car inventory
+            </Link>{" "}
+            is the best place to see what is here today.
+          </p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">
+            Why Buy Local in Villa Park
+          </h2>
+          <ul className="list-disc pl-6 space-y-2 text-brand-gray-700 leading-relaxed">
+            <li>
+              You can see the car and meet the person selling it. Our lot is
+              about 20 miles west of Chicago and a short drive from most of
+              DuPage County.
+            </li>
+            <li>
+              Questions after the sale go to the same people who sold you the
+              car instead of a call center.
+            </li>
+            <li>
+              We price cars to sell. The listed price is a real price and not
+              the opening bid in a long negotiation.
+            </li>
+            <li>
+              You skip the city dealership markup and the long drive back when
+              something needs attention.
+            </li>
+          </ul>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">
+            Serving Lombard and Nearby DuPage County Towns
+          </h2>
+          <p className="text-brand-gray-700 leading-relaxed mb-4">
+            We regularly sell to buyers from{" "}
+            <Link href="/serving/lombard-il/" className="text-brand-red hover:underline">Lombard</Link>{", "}
+            <Link href="/serving/elmhurst-il/" className="text-brand-red hover:underline">Elmhurst</Link>{", "}
+            <Link href="/serving/addison-il/" className="text-brand-red hover:underline">Addison</Link>{", "}
+            <Link href="/serving/wheaton-il/" className="text-brand-red hover:underline">Wheaton</Link>{", "}
+            <Link href="/serving/glen-ellyn-il/" className="text-brand-red hover:underline">Glen Ellyn</Link>
+            {" "}and{" "}
+            <Link href="/serving/oak-brook-il/" className="text-brand-red hover:underline">Oak Brook</Link>
+            . See the full list on our{" "}
+            <Link href="/serving/dupage-county-il/" className="text-brand-red hover:underline">
+              DuPage County page
+            </Link>
+            . The lot is an easy drive down Route 83 or St. Charles Road.
           </p>
           <p className="text-brand-gray-700 leading-relaxed">
-            We also help buyers from the Chicago area who want to skip the city
-            dealership markup and find a better used car at a fair price. Our
-            inventory turns quickly because we price to move — not to negotiate
-            forever.
+            Shoppers from Chicago who want a fair price without the city
+            dealership markup are welcome too.
           </p>
         </section>
 
@@ -326,17 +410,17 @@ export default async function UsedCarsVillaParkPage() {
           </h2>
           <p className="text-brand-gray-700 leading-relaxed mb-4">
             Looking for financing on a used car in Villa Park? Love Auto Group
-            works with lenders who handle a range of credit situations —
-            good credit, rebuilding credit, and everything in between. You can{" "}
+            works with lenders who handle a range of credit situations from
+            strong credit to rebuilding credit. You can{" "}
             <Link href="/financing/" className="text-brand-red hover:underline">
               apply online in minutes
             </Link>{" "}
             or come in and we&apos;ll walk you through your options in person.
           </p>
           <p className="text-brand-gray-700 leading-relaxed">
-            No high-pressure tactics and no dealer fees — you pay the listed
-            price plus tax, title, and license, nothing else. We explain
-            every number before you put pen to paper.
+            No high-pressure tactics and no dealer fees. We explain every
+            number before you put pen to paper. You can also bring a loan
+            approval from your own bank or credit union.
           </p>
         </section>
 
@@ -353,15 +437,17 @@ export default async function UsedCarsVillaParkPage() {
             >
               Get a quick offer
             </Link>{" "}
-            — no obligation. We are most interested in Subaru, Lexus, Honda,
-            Acura, Mazda, and Toyota, but we will look at anything.
+            with no obligation. Trade-ins are welcome and you can put the
+            offer toward your next car. We are most interested in Subaru,
+            Lexus, Honda, Acura, Mazda and Toyota but we will look at
+            anything.
           </p>
         </section>
 
         {/* FAQ */}
         <section className="mb-10">
           <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-6">
-            Frequently Asked Questions — Used Cars in Villa Park, IL
+            Used Cars in Villa Park, IL: Frequently Asked Questions
           </h2>
           <div className="space-y-6">
             {FAQ_ITEMS.map((item, i) => (
@@ -383,9 +469,9 @@ export default async function UsedCarsVillaParkPage() {
             Ready to Find Your Next Car in Villa Park?
           </h2>
           <p className="text-ink-300 mb-6">
-            Stop in at 735 N Yale Ave, Unit A, or call 630-359-3643 or text
-            312-925-7520. Tue–Sat 2–6 PM. Appointments available outside of
-            office hours.
+            Stop in at 735 N Yale Ave, Unit A. You can also call 630-359-3643
+            or text 312-925-7520. We are open Tuesday to Saturday from 2 to 6
+            PM and other times by appointment.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

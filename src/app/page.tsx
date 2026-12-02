@@ -421,6 +421,16 @@ export default function HomePage() {
             </Link>
           </div>
           <HomeOnTheLot />
+          <p className="mt-6 text-sm text-brand-gray-300">
+            <T path={["homePage", "onTheLotMoreLead"]} />
+            <Link
+              href="/used-cars-villa-park-il/"
+              className="text-white underline hover:text-brand-red-light"
+            >
+              <T path={["homePage", "onTheLotMoreLink"]} />
+            </Link>
+            <T path={["homePage", "onTheLotMoreTail"]} />
+          </p>
         </div>
       </section>
 
