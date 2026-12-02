@@ -6,18 +6,16 @@ import { TrackedPhoneLink } from "@/components/TrackedLink";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 
-const PAGE_TITLE = "Free CARFAX Reports | Used Cars Near Chicago | Love Auto Group";
-const PAGE_DESCRIPTION =
-  "Check the CARFAX before you visit. Used cars with the CARFAX badge at our Villa Park IL lot come with a free report. No signup and no email needed.";
-
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
+  title: "Free CARFAX on Marked Cars | Love Auto Group, Villa Park IL",
+  description:
+    "Free CARFAX report on every car marked with the CARFAX badge at Love Auto Group, Villa Park, IL. No signup. Used cars for Chicago and DuPage County buyers.",
   alternates: { canonical: "https://www.loveautogroup.net/free-carfax-villa-park/" },
   openGraph: {
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    url: "https://www.loveautogroup.net/free-carfax-villa-park/",
+    title: "Free CARFAX on Marked Cars | Love Auto Group, Villa Park IL",
+    description:
+      "Free CARFAX report on every car marked with the CARFAX badge at Love Auto Group, Villa Park, IL. No signup.",
+    url: "https://www.loveautogroup.net/free-carfax-villa-park",
     type: "website",
     siteName: "Love Auto Group",
   },
@@ -59,7 +57,7 @@ export default function FreeCarfaxLanding() {
       <article className="max-w-4xl mx-auto px-4 py-12">
         <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">What "Carfax Advantage Dealer" Actually Means</h2>
         <p className="text-brand-gray-700 leading-relaxed mb-4">
-          Carfax Advantage Dealer is an accreditation program — Carfax independently verifies that a dealer reports vehicle service activity and accident records and ownership history into the Carfax database. It also requires the dealer to make a free Carfax history report available across its inventory. It's not a self-claimed badge. Carfax has to confirm we meet the standard.
+          Carfax Advantage Dealer is an accreditation program — Carfax independently verifies that a dealer reports vehicle service activity, accident records, and ownership history into the Carfax database, and requires the dealer to make a free Carfax history report available across its inventory. It's not a self-claimed badge. Carfax has to confirm we meet the standard.
         </p>
         <p className="text-brand-gray-700 leading-relaxed mb-8">
           Most local independent dealers don't bother with the program because it requires a real reporting commitment. We've kept our Advantage status since we went into business in 2014 because the transparency it provides is exactly the kind of trust signal our customers ask for.
@@ -67,7 +65,7 @@ export default function FreeCarfaxLanding() {
 
         <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">What's in a Carfax History Report</h2>
         <p className="text-brand-gray-700 leading-relaxed mb-4">
-          When you pull a Carfax report on a vehicle from our inventory, you'll see: full ownership history (number of previous owners, where the vehicle was registered), title status (clean, salvage, rebuilt, lemon, flood — anything that should affect the buying decision), accident records (reported accidents, severity, repair locations), service history (oil changes and mechanical work and recalls completed) along with odometer history (mileage at every reported event, with red flags if the readings don't progress logically).
+          When you pull a Carfax report on a vehicle from our inventory, you'll see: full ownership history (number of previous owners, where the vehicle was registered), title status (clean, salvage, rebuilt, lemon, flood — anything that should affect the buying decision), accident records (reported accidents, severity, repair locations), service history (oil changes, mechanical work, recalls completed), and odometer history (mileage at every reported event, with red flags if the readings don't progress logically).
         </p>
         <p className="text-brand-gray-700 leading-relaxed mb-8">
           That's the same report that costs around $40 to pull as a private buyer on the Carfax website. We provide it for free on the vehicles that show the CARFAX badge.
@@ -83,7 +81,7 @@ export default function FreeCarfaxLanding() {
 
         <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-4">Why This Matters Buying Used in Villa Park</h2>
         <p className="text-brand-gray-700 leading-relaxed mb-4">
-          Used-car shopping in DuPage County means dealing with vehicles that have lived through Chicago winters and rust-belt road salt and several previous owners. The single best protection a buyer has is a complete service and accident history before signing anything. The Carfax report is the closest thing to that you can get on a vehicle you don't know personally.
+          Used-car shopping in DuPage County means dealing with vehicles that have lived through Chicago winters, rust-belt road salt, and several previous owners. The single best protection a buyer has is a complete service and accident history before signing anything. The Carfax report is the closest thing to that you can get on a vehicle you don't know personally.
         </p>
         <p className="text-brand-gray-700 leading-relaxed">
           Our Carfax Advantage status means that history is available to shoppers looking at vehicles that show the CARFAX badge, on the lot or on our website. That's the kind of dealer we are. That's the kind of buying experience our customers tell us they want.

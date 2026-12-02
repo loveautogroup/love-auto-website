@@ -202,15 +202,10 @@ export default async function UsedCarsVillaParkPage() {
           <p className="text-brand-gray-700 leading-relaxed mb-4">
             Cars in DuPage County spend their lives on road salt and short
             commutes and highway runs into the city. A few habits help when you
-            shop used here. Ask for the CARFAX report first. Look at the
+            shop used here. Look at the
             underbody for rust. Drive the car on a side street and on a
             highway. Then compare the full price with every fee included
-            instead of the sticker alone. We cover the first of those in our
-            page on{" "}
-            <Link href="/free-carfax-villa-park/" className="text-brand-red hover:underline">
-              free CARFAX reports
-            </Link>
-            .
+            instead of the sticker alone.
           </p>
           <p className="text-brand-gray-700 leading-relaxed">
             We charge no dealer fees. Your price is the number on the listing
