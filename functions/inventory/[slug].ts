@@ -148,7 +148,10 @@ function renderComingSoonPage(v: DmsVehicle, slug: string): string {
     ? new Intl.NumberFormat("en-US").format(v.mileage) + " mi"
     : "";
   const color = escapeHtml(v.exteriorColor ?? "");
-  const available = isAvailable(v.status);
+  // A listed car with no photos of its own is shown as Coming Soon: the placeholder picture
+  // and the "being prepared" words (owner, 2026-12-04: Coming Soon cars are listed everywhere
+  // with the placeholder, and Railway sends them with no photos). Same rule as VehicleCard.
+  const listed = isAvailable(v.status);
   // Found in the website audit: rendered the raw r2.dev URL directly —
   // the same rate-limited host already rewritten away from everywhere
   // else photos are served.
@@ -157,11 +160,8 @@ function renderComingSoonPage(v: DmsVehicle, slug: string): string {
   );
   // For coming-soon / in-recon vehicles with no photos, use the branded
   // coming-soon placeholder rather than leaving the frame empty.
-  const heroUrl = vehiclePhotoUrl
-    ? vehiclePhotoUrl
-    : available
-    ? ""
-    : "https://www.loveautogroup.net/images/coming-soon.png";
+  const available = listed && !!vehiclePhotoUrl;
+  const heroUrl = vehiclePhotoUrl || "https://www.loveautogroup.net/images/coming-soon.png";
   // `slug` reaches here only after matching a DMS-computed vehicleSlug(),
   // so it can't carry arbitrary request input — escaped anyway, since that
   // invariant lives in the caller and could be relaxed later.
