@@ -129,6 +129,15 @@ interface DMSInventoryResponse {
  * out anything without a VIN or year (those would be malformed records
  * the 3rd-party platforms would reject anyway).
  */
+/** The website's own Coming Soon picture, the one DealerCenter gets from Railway too. */
+export const COMING_SOON_PICTURE = "https://www.loveautogroup.net/images/coming-soon.png";
+
+/** A car's feed photos, or the Coming Soon picture when it has none. */
+export function withComingSoonPicture(photos: FeedPhoto[] | undefined | null): FeedPhoto[] {
+  const real = (photos ?? []).filter((p) => p && p.url);
+  return real.length > 0 ? real : [{ url: COMING_SOON_PICTURE, isPrimary: true }];
+}
+
 // R2 photo host rewrite moved to shared/photoHost.ts (2026-08) so the
 // website's own VDP rendering (src/lib/dmsInventory.ts) uses the identical
 // fix instead of maintaining a second, drifted copy — see that module's
@@ -237,13 +246,20 @@ export async function fetchInventory(): Promise<FeedVehicle[]> {
       // hero) on the assumption that the bake had replaced it; the bake
       // lives on its own column, so every feed shipped one photo fewer than
       // the DMS holds. Staff meeting 2026-09-05, owner: keep the count.
-      photos: (
-        v.bakedHeroUrl && (v.photos?.length ?? 0) > 0
-          ? [{ url: v.bakedHeroUrl, isPrimary: true }, ...(v.photos ?? [])]
-          : v.bakedHeroUrl
-          ? [{ url: v.bakedHeroUrl, isPrimary: true }]
-          : v.photos
-      )?.map((p) => ({ ...p, url: rewritePhotoHost(p.url) ?? p.url })),
+      //
+      // A car with no photos (Coming Soon, or listed before its photos are in)
+      // gets the Coming Soon picture instead of a blank image, which Google
+      // refuses (owner 2026-12-04: Coming Soon is listed "same as a regular
+      // retail vehicle"). DealerCenter gets the same picture from Railway.
+      photos: withComingSoonPicture(
+        (
+          v.bakedHeroUrl && (v.photos?.length ?? 0) > 0
+            ? [{ url: v.bakedHeroUrl, isPrimary: true }, ...(v.photos ?? [])]
+            : v.bakedHeroUrl
+            ? [{ url: v.bakedHeroUrl, isPrimary: true }]
+            : v.photos
+        )?.map((p) => ({ ...p, url: rewritePhotoHost(p.url) ?? p.url })),
+      ),
       // Drop a description that quotes a price contradicting the real one,
       // e.g. "priced to move at $7,999" still sitting on a car that was cut
       // to $5,999.99. See shared/descriptionGuard.ts.
