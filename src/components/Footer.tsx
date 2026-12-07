@@ -1,5 +1,6 @@
 "use client";
 
+import XmasDeco from "@/components/xmas/XmasDeco";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -55,7 +56,8 @@ export default function Footer() {
       : SITE_CONFIG.phoneRaw;
 
   return (
-    <footer className="bg-brand-navy text-white" role="contentinfo">
+    <footer className="lag-footer bg-brand-navy text-white" role="contentinfo">
+      <XmasDeco kind="strand" className="xm-row" opts={{ swags: 7, sag: 16, size: 0.8, spacing: 52, offset: 1 }} />
       {/*
         Redesign 2026-09 — the CTA band. "Get a quote" and "Chat with us"
         used to be floating pills fighting Text Us for the same corner on
@@ -183,6 +185,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <p className="xm-only xm-closed-hours mt-3 text-[12.5px]">{t.xmas.closedDay}</p>
             <p className="mt-3 text-[12.5px] text-ink-300">{t.footer.byAppointment}</p>
           </div>
 

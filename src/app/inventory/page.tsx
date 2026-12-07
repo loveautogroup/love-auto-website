@@ -14,7 +14,7 @@ import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Browse Our Full Used Car Inventory | Love Auto Group",
-  description: `Browse our Villa Park, IL inventory of used cars from ${SITE_CONFIG.priceRange.text}. Lexus, Subaru, Acura, Mazda. No dealer fees, free CARFAX on marked vehicles.`,
+  description: `Browse our Villa Park, IL inventory of used cars from ${SITE_CONFIG.priceRange.text}. Lexus, Subaru, Acura, Mazda. No dealer fees. Free CARFAX on all vehicles.`,
   // hreflang must be reciprocal or search engines ignore it — /es/inventory/
   // points back here. See src/lib/localeRoutes.ts.
   alternates: {
@@ -74,7 +74,7 @@ export default function InventoryPage() {
           arrives from the DMS but now drives nothing: the price-drop and
           price-reduced pills came off too on his next word. */}
 
-      <div className="pt-4">
+      <div className="lag-trust-wrap pt-4">
         <VDPTrustStrip />
       </div>
 

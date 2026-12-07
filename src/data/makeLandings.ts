@@ -72,8 +72,8 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
       {
         heading: "What Buying a Used Subaru From Love Auto Group Looks Like",
         body: [
-          "CVT health, head gasket condition (a known wear item on certain model years), AWD coupling fluid, and timing chain tensioner are all things Subaru owners actually need to know about, and we're glad to walk through them with you before you buy. We share full Carfax reports for free on vehicles that show the badge, and we'll talk through any service history flags openly before you sign anything.",
-          "We're a Carfax Advantage Dealer, which means our reporting compliance is verified by Carfax and you can pull a free vehicle history report directly from any Subaru listing that shows the badge.",
+          "CVT health, head gasket condition (a known wear item on certain model years), AWD coupling fluid, and timing chain tensioner are all things Subaru owners actually need to know about, and we're glad to walk through them with you before you buy. We share full Carfax reports for free on every vehicle, and we'll talk through any service history flags openly before you sign anything.",
+          "We're a Carfax Advantage Dealer, which means our reporting compliance is verified by Carfax and you can pull a free vehicle history report directly from any Subaru listing.",
         ],
       },
       {
@@ -120,7 +120,7 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
       {
         heading: "What to Know Before You Buy a Used Lexus",
         body: [
-          "Lexus vehicles share Toyota's reputation for needing very little non-routine work, but used examples are still worth knowing about before you buy. Hybrid battery state-of-health matters most on hybrid models (the single most expensive component on a used hybrid Lexus, and the one most worth asking about), the transmission cooler lines are worth checking on the RX, and the air-suspension components are the item to watch on the LX and GX. We pull a full Carfax report on every car, available for you to see service history and accident records yourself on the ones that show the badge.",
+          "Lexus vehicles share Toyota's reputation for needing very little non-routine work, but used examples are still worth knowing about before you buy. Hybrid battery state-of-health matters most on hybrid models (the single most expensive component on a used hybrid Lexus, and the one most worth asking about), the transmission cooler lines are worth checking on the RX, and the air-suspension components are the item to watch on the LX and GX. We pull a full Carfax report on every car, available for you to see service history and accident records yourself on every vehicle.",
           "The ones we list are ones we'd recommend to family.",
         ],
       },
@@ -216,7 +216,7 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
       {
         heading: "What to Know on a Used Mazda",
         body: [
-          "The items that matter on the platform: SkyActiv engine carbon-buildup signs (a known long-term wear pattern on direct-injection turbo engines), AWD transfer case fluid on CX-5 and CX-9 models, infotainment system functionality, and full Carfax history. As a Carfax Advantage Dealer, we provide a free Carfax report on the vehicles that show the badge.",
+          "The items that matter on the platform: SkyActiv engine carbon-buildup signs (a known long-term wear pattern on direct-injection turbo engines), AWD transfer case fluid on CX-5 and CX-9 models, infotainment system functionality, and full Carfax history. As a Carfax Advantage Dealer, we provide a free Carfax report on every vehicle.",
         ],
       },
       {
@@ -263,7 +263,7 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
       {
         heading: "What to Know on a Used Honda",
         body: [
-          "Honda's reliability reputation is real but not unconditional. The platform-specific items worth knowing: CVT health and fluid condition (especially on Civic and CR-V), VTC actuator function (Civic L15B7 turbo engines), AC compressor on early Pilot model years, and full transmission service records when available. As a Carfax Advantage Dealer, we provide a free Carfax report on the Hondas that show the badge.",
+          "Honda's reliability reputation is real but not unconditional. The platform-specific items worth knowing: CVT health and fluid condition (especially on Civic and CR-V), VTC actuator function (Civic L15B7 turbo engines), AC compressor on early Pilot model years, and full transmission service records when available. As a Carfax Advantage Dealer, we provide a free Carfax report on every Honda.",
         ],
       },
       {
@@ -308,7 +308,7 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
         heading: "What's on the Lot",
         body: [
           "Our SUV inventory rotates weekly. Compact crossovers (Subaru Forester, Honda CR-V, Mazda CX-5, Toyota RAV4 when we can get them at auction) are the highest-volume segment. Midsize SUVs (Subaru Outback wagon-SUV, Lexus RX, Acura RDX) make up the luxury-leaning side. Three-row family SUVs (Honda Pilot, Acura MDX, occasional Toyota Highlander) move quickly when they hit the lot.",
-          "We're a Carfax Advantage Dealer, so SUVs that show the CARFAX badge come with a free Carfax history report you can pull directly from the listing — accident history, service records, ownership chain, the full picture.",
+          "We're a Carfax Advantage Dealer, so every SUV comes with a free Carfax history report you can pull directly from the listing — accident history, service records, ownership chain, the full picture.",
         ],
       },
       {
@@ -340,7 +340,7 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
     filterValue: "sedan",
     title: "Used Sedans for Sale in Villa Park, IL | Love Auto Group",
     description:
-      "Used sedans in Villa Park, IL: Honda Accord, Toyota Camry, Lexus ES, Acura TLX. Free Carfax on marked cars. In DuPage County since 2014.",
+      "Used sedans in Villa Park, IL: Honda Accord, Toyota Camry, Lexus ES, Acura TLX. Free CARFAX on all vehicles. In DuPage County since 2014.",
     hero:
       "Commuter-ready used sedans with the highest resale value, lowest cost of ownership, and most efficient fuel economy in the market.",
     intro:
@@ -362,7 +362,7 @@ export const MAKE_LANDINGS: MakeLandingContent[] = [
       {
         heading: "Carfax Standard",
         body: [
-          "Every used sedan in our inventory comes with a free Carfax history report on the ones that show the badge. We're a Carfax Advantage Dealer, so that report is free from any marked listing on our site, no email required.",
+          "Every used sedan in our inventory comes with a free Carfax history report on every vehicle. We're a Carfax Advantage Dealer, so that report is free from any marked listing on our site, no email required.",
         ],
       },
       {

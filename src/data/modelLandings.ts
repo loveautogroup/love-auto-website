@@ -75,7 +75,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     brandSlug: "subaru",
     title: "Used Subaru Forester Villa Park IL | Love Auto Group",
     description:
-      "Used Subaru Forester for sale near Villa Park, IL. We have sold 23 since 2018. No dealer fees, free CARFAX on marked cars. Call 630-359-3643.",
+      "Used Subaru Forester for sale near Villa Park, IL. We have sold 23 since 2018. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
     stats: {
       soldSince2018: 23,
       soldSince2024: 17,
@@ -113,7 +113,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     brandSlug: "subaru",
     title: "Used Subaru Crosstrek Villa Park IL | Love Auto Group",
     description:
-      "Used Subaru Crosstrek (XV Crosstrek) for sale near Villa Park, IL. 22 sold since 2018. No dealer fees, free CARFAX on marked cars. 630-359-3643.",
+      "Used Subaru Crosstrek (XV Crosstrek) for sale near Villa Park, IL. 22 sold since 2018. No dealer fees. Free CARFAX on all vehicles. 630-359-3643.",
     stats: {
       soldSince2018: 22,
       soldSince2024: 21,
@@ -151,7 +151,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     brandSlug: "subaru",
     title: "Used Subaru Outback Villa Park IL | Love Auto Group",
     description:
-      "Used Subaru Outback for sale near Villa Park, IL. We have sold 18 since 2018. No dealer fees, free CARFAX on marked cars. Call 630-359-3643.",
+      "Used Subaru Outback for sale near Villa Park, IL. We have sold 18 since 2018. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
     stats: {
       soldSince2018: 18,
       soldSince2024: 12,

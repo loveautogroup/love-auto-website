@@ -8,6 +8,7 @@
  * Replaces the old GoogleReviewsBadge "full" variant on the homepage.
  */
 
+import XmasDeco from "@/components/xmas/XmasDeco";
 import { REAL_GOOGLE_REVIEWS } from "@/data/realGoogleReviews";
 import { getGoogleReviews, type GoogleReviewSnippet } from "@/lib/google-reviews";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -70,9 +71,10 @@ export default async function HomepageReviewWall() {
 
   return (
     <section
-      className="bg-brand-navy py-16"
+      className="lag-reviews bg-brand-navy py-16"
       aria-labelledby="reviews-wall-heading"
     >
+      <XmasDeco kind="strand" className="xm-row" opts={{ swags: 7, sag: 16, size: 0.8, spacing: 52, offset: 2 }} />
       <div className="max-w-7xl mx-auto px-4">
 
         {/* Header */}

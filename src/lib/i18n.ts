@@ -33,7 +33,7 @@ export const translations = {
     },
     header: {
       browseInventory: "Browse Inventory",
-      freeCarfax: "Free CARFAX on marked cars",
+      freeCarfax: "Free CARFAX on all vehicles",
       hours: "Tue–Sat 2PM–6PM | Appointments available outside of office hours",
     },
     footer: {
@@ -42,7 +42,7 @@ export const translations = {
       byAppointment: "Appointments available outside of office hours. Call 630-359-3643.",
       contactUs: "Contact Us",
       about:
-        "Independent dealer in Villa Park, IL, 20 miles from Chicago. Since 2014. Carefully selected inventory, no dealer fees, free CARFAX on marked vehicles.",
+        "Independent dealer in Villa Park, IL, 20 miles from Chicago. Since 2014. Carefully selected inventory, no dealer fees, free CARFAX on all vehicles.",
       rights: "All rights reserved.",
       privacy: "Privacy Policy",
       terms: "Terms",
@@ -52,7 +52,7 @@ export const translations = {
       headline: "Great cars. Fair prices.",
       headlineSub: "No dealer fees.",
       subtext:
-        "Independent since 2014. Carefully selected cars, and we ship anywhere in the U.S.",
+        "Carefully selected cars. We ship anywhere in the U.S.",
       cta: "Browse Inventory",
       ctaFinancing: "Apply for Financing",
       pills: {
@@ -546,7 +546,7 @@ export const translations = {
       inspectedTitle: "Free CARFAX Report",
       inspectedSub: "Accident & service history available",
       reconditionedTitle: "No Dealer Fees",
-      reconditionedSub: "Just tax, title & license",
+      reconditionedSub: "Only tax and registration",
       cleanTitleTitle: "Clean Title",
       cleanTitleSub: "Title status from our records",
       vin: "VIN",
@@ -564,9 +564,16 @@ export const translations = {
     },
     vdpTrustStrip: {
       inspected: "Carefully Selected",
-      inspectedSuffix: "Free CARFAX on Marked Vehicles",
+      inspectedSuffix: "Free CARFAX on All Vehicles",
       noFees: "No Hidden Fees",
       noFeesSuffix: "All Credit Welcome · Same-Day Title & Plates",
+    },
+    // Christmas theme 2026 (shown only while <html> has the "xmas" class,
+    // through Dec 26 Central). Owner, 2026-12-08.
+    xmas: {
+      headline: "Merry Christmas",
+      headlineSub: "from Love Auto.",
+      closedDay: "Closed Christmas Day (Fri Dec 25)",
     },
     carfaxButton: {
       showMeArrow: "Show Me the Carfax →",
@@ -601,7 +608,7 @@ export const translations = {
     vdpChrome: {
       conditionNotes: "Condition notes",
       noDealerFees: "No dealer fees",
-      noDealerFeesSuffix: "— just tax, title & license",
+      noDealerFeesSuffix: "— only tax and registration",
       shipsAnywhere: "Ships anywhere in the U.S.",
       nationwideDelivery: "Nationwide delivery available",
       call: "Call",
@@ -631,10 +638,10 @@ export const translations = {
       videoBody: "A look at some of the buyers who chose Love Auto Group.",
       whyHeading: "Why Love Auto Group?",
       inspectedTitle: "Free CARFAX Reports",
-      inspectedBody: "Every vehicle that shows the CARFAX badge comes with a free history report: accident history, service records, and title status, ready before you ask.",
+      inspectedBody: "Every vehicle comes with a free CARFAX history report with its accident history, service records and title status, ready before you ask.",
       pricingTitle: "Transparent Pricing",
       pricingBody: "Our prices are competitive and clearly listed. No hidden fees, no pressure tactics. Just deals that respect your time and budget.",
-      familyTitle: "In Business Since 2014",
+      familyTitle: "Since 2014",
       familyBody: "We are not a big corporate dealer group. We know our customers by name, and our reputation is everything. That is why we do it right.",
       accreditedHeading: "Accredited & Recognized",
       sellEyebrow: "Selling Your Car?",
@@ -671,9 +678,8 @@ export const translations = {
       onTheLotMoreTail: "? See what we carry and how to reach us.",
       viewAll: "View All \u2192",
       aboutHeading: "An Independent Car Dealership in Villa Park, IL",
-      aboutP1: "Love Auto Group is a small, independent car dealership at 735 N Yale Ave, Unit A in Villa Park \u2014 about 20 miles west of Chicago. We have been in business since 2014. No franchise banner, no acre of balloons, no handoff to a finance office. You deal directly with the people who found the car and priced it.",
       aboutP2Lead: "Most of our lot is makes \u2014",
-      aboutP2Tail: ", Lexus, Honda, Acura, Toyota, Mazda \u2014 because they hold up. A free Carfax report is available on every vehicle that shows the badge. If a car is not good enough to put our name on, we do not sell it.",
+      aboutP2Tail: ", Lexus, Honda, Acura, Toyota, Mazda \u2014 because they hold up. A free CARFAX report is available on every vehicle. If a car is not good enough to put our name on, we do not sell it.",
       aboutP3: "We charge no dealer fees. Your price is the number on the listing plus what the state requires. If you are comparing car dealerships in Villa Park or anywhere in DuPage County, come walk the lot \u2014 or start with the pages below.",
       moreAboutUs: "More about us \u2192",
       browseInventory: "Browse the inventory \u2192",
@@ -712,7 +718,7 @@ export const translations = {
     },
     header: {
       browseInventory: "Ver Inventario",
-      freeCarfax: "Carfax gratis en autos marcados",
+      freeCarfax: "Carfax gratis en todos los vehículos",
       hours:
         "Mar–Sáb 2PM–6PM | Citas disponibles fuera del horario de oficina",
     },
@@ -722,7 +728,7 @@ export const translations = {
       byAppointment: "Citas disponibles fuera del horario de oficina. Llama al 630-359-3643.",
       contactUs: "Contáctenos",
       about:
-        "Concesionario independiente en Villa Park, IL, a 20 millas de Chicago. En el negocio desde 2014. Inventario cuidadosamente seleccionado, sin cargos de concesionario, Carfax gratis en vehículos marcados.",
+        "Concesionario independiente en Villa Park, IL, a 20 millas de Chicago. En el negocio desde 2014. Inventario cuidadosamente seleccionado, sin cargos de concesionario, Carfax gratis en todos los vehículos.",
       rights: "Todos los derechos reservados.",
       areasServed: "Áreas Que Atendemos",
       privacy: "Política de Privacidad",
@@ -732,7 +738,7 @@ export const translations = {
       headline: "Autos excelentes. Precios justos.",
       headlineSub: "Sin cargos de concesionario.",
       subtext:
-        "Independiente desde 2014. Autos cuidadosamente seleccionados, y enviamos a cualquier parte de EE. UU.",
+        "Autos cuidadosamente seleccionados. Enviamos a cualquier parte de EE. UU.",
       cta: "Ver Inventario",
       ctaFinancing: "Solicitar Financiamiento",
       pills: {
@@ -1200,7 +1206,7 @@ export const translations = {
       inspectedTitle: "Reporte Carfax Gratis",
       inspectedSub: "Historial de accidentes y servicio disponible",
       reconditionedTitle: "Sin Cargos de Concesionario",
-      reconditionedSub: "Solo impuestos, título y placas",
+      reconditionedSub: "Solo impuestos y registro",
       cleanTitleTitle: "Título Limpio",
       cleanTitleSub: "Estado del título según nuestros registros",
       vin: "VIN",
@@ -1218,9 +1224,14 @@ export const translations = {
     },
     vdpTrustStrip: {
       inspected: "Cuidadosamente Seleccionado",
-      inspectedSuffix: "Carfax Gratis en Vehículos Marcados",
+      inspectedSuffix: "Carfax Gratis en Todos los Vehículos",
       noFees: "Sin Cuotas Ocultas",
       noFeesSuffix: "Todo Crédito Bienvenido · Título y Placas el Mismo Día",
+    },
+    xmas: {
+      headline: "Feliz Navidad",
+      headlineSub: "de Love Auto.",
+      closedDay: "Cerrado el día de Navidad (viernes 25 de dic.)",
     },
     carfaxButton: {
       showMeArrow: "Ver el Carfax →",
@@ -1255,7 +1266,7 @@ export const translations = {
     vdpChrome: {
       conditionNotes: "Notas de condición",
       noDealerFees: "Sin cuotas del concesionario",
-      noDealerFeesSuffix: "— solo impuestos, título y placas",
+      noDealerFeesSuffix: "— solo impuestos y registro",
       shipsAnywhere: "Enviamos a cualquier parte de EE. UU.",
       nationwideDelivery: "Entrega a nivel nacional disponible",
       call: "Llamar",
@@ -1285,10 +1296,10 @@ export const translations = {
       videoBody: "Algunos de los compradores que eligieron Love Auto Group.",
       whyHeading: "\u00bfPor qu\u00e9 Love Auto Group?",
       inspectedTitle: "Reportes CARFAX Gratis",
-      inspectedBody: "Cada veh\u00edculo que muestra el distintivo CARFAX incluye un reporte de historial gratis: historial de accidentes, registros de servicio y estado del t\u00edtulo, listo antes de que preguntes.",
+      inspectedBody: "Cada vehículo incluye un reporte de historial CARFAX gratis con su historial de accidentes, registros de servicio y estado del título, listo antes de que preguntes.",
       pricingTitle: "Precios Transparentes",
       pricingBody: "Nuestros precios son justos y claros. Sin cargos escondidos, sin presi\u00f3n de venta. Solo ofertas que respetan tu tiempo y tu dinero.",
-      familyTitle: "En el Negocio Desde 2014",
+      familyTitle: "Desde 2014",
       familyBody: "No somos una gran cadena de concesionarios. Conocemos a nuestros clientes por su nombre, y nuestra reputaci\u00f3n lo es todo. Por eso hacemos las cosas bien.",
       accreditedHeading: "Acreditados y Reconocidos",
       sellEyebrow: "\u00bfVendes tu Auto?",
@@ -1325,9 +1336,8 @@ export const translations = {
       onTheLotMoreTail: "? Mira lo que vendemos y cómo llegar.",
       viewAll: "Ver Todos \u2192",
       aboutHeading: "Un Concesionario Independiente en Villa Park, IL",
-      aboutP1: "Love Auto Group es un concesionario peque\u00f1o e independiente en 735 N Yale Ave, Unit A, en Villa Park, a unas 20 millas al oeste de Chicago. Llevamos en el negocio desde 2014. Sin letrero de franquicia, sin un mar de globos y sin que te manden a una oficina de financiamiento. Tratas directamente con las personas que encontraron el auto y le pusieron el precio.",
       aboutP2Lead: "La mayor parte de nuestro lote:",
-      aboutP2Tail: ", Lexus, Honda, Acura, Toyota y Mazda, porque duran. Los que muestran el distintivo incluyen un reporte Carfax gratis. Si un auto no es lo bastante bueno para llevar nuestro nombre, no lo vendemos.",
+      aboutP2Tail: ", Lexus, Honda, Acura, Toyota y Mazda, porque duran. Todos incluyen un reporte CARFAX gratis. Si un auto no es lo bastante bueno para llevar nuestro nombre, no lo vendemos.",
       aboutP3: "No cobramos cargos de concesionario. Tu precio es el de la lista más lo que exige el estado. Si est\u00e1s comparando concesionarios en Villa Park o en cualquier parte del condado de DuPage, ven a recorrer el lote o empieza por las p\u00e1ginas de abajo.",
       moreAboutUs: "M\u00e1s sobre nosotros \u2192",
       browseInventory: "Explora el inventario \u2192",

@@ -12,6 +12,7 @@
  * when featuredVehicles.length === 0. page.tsx renders <HomeFeaturedGrid /> only.
  */
 
+import XmasDeco from "@/components/xmas/XmasDeco";
 import Link from "next/link";
 import { useInventory } from "@/lib/useInventory";
 import { sortWithFeaturedFirst } from "@/data/merchandising";
@@ -38,7 +39,8 @@ export default function HomeFeaturedGrid() {
   if (featuredVehicles.length === 0) return null;
 
   return (
-    <section className="bg-ink-100 py-14 sm:py-20" aria-labelledby="featured-heading">
+    <section className="lag-featured bg-ink-100 py-14 sm:py-20" aria-labelledby="featured-heading">
+      <XmasDeco kind="strand" className="xm-row" opts={{ swags: 7, sag: 16, size: 0.8, spacing: 52 }} />
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink-200 pb-6 mb-10">
           <div>
@@ -46,7 +48,8 @@ export default function HomeFeaturedGrid() {
               Current Inventory
             </p>
             <h2 id="featured-heading" className="font-heading font-extrabold text-brand-gray-900 text-[clamp(1.65rem,3.2vw,2.5rem)] leading-[1.04]">
-              On the lot now
+              <span className="xm-off">On the lot now</span>
+              <span className="xm-only">On the lot for Christmas</span>
             </h2>
           </div>
           <Link

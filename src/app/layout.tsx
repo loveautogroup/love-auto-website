@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
+import "./xmas.css";
 
-import TopBanner from "@/components/TopBanner";
+import XmasSwitch from "@/components/xmas/XmasSwitch";
+import XmasPageSnow from "@/components/xmas/XmasPageSnow";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees, just tax, title and license. Free Carfax on marked cars.",
+    "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees. Only tax and registration. Free CARFAX on all vehicles.",
   keywords: [
     "used cars Villa Park IL",
     "used car dealership Villa Park",
@@ -63,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Love Auto Group | Used Car Dealership in Villa Park, IL",
     description:
-      "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees, just tax, title and license. Free Carfax on marked cars.",
+      "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees. Only tax and registration. Free CARFAX on all vehicles.",
     url: "https://www.loveautogroup.net",
     siteName: "Love Auto Group",
     locale: "en_US",
@@ -86,7 +88,7 @@ export const metadata: Metadata = {
     creator: "@loveautogroup",
     title: "Love Auto Group | Used Car Dealership in Villa Park, IL",
     description:
-      "Independent dealer in Villa Park, IL. No dealer fees, free Carfax on marked vehicles. Since 2014.",
+      "Independent dealer in Villa Park, IL. No dealer fees. Free CARFAX on all vehicles. Since 2014.",
     images: ["https://www.loveautogroup.net/og-image.png"],
   },
   verification: {
@@ -113,6 +115,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${inter.className} ${montserrat.variable}`} suppressHydrationWarning>
       <body className="bg-brand-gray-50 text-brand-gray-900 antialiased">
+        <XmasSwitch />
         <ReviewsProvider value={googleReviews}>
         <BadgeConfigProvider value={badgeConfig}>
         <LanguageProvider>
@@ -121,10 +124,12 @@ export default async function RootLayout({
           Skip to main content
         </a>
         <LocalBusinessSchema />
-        <TopBanner />
+        {/* The red top bar (TopBanner) is gone: owner, 2026-12-07, asked whether it
+            should come back after Christmas: "no". */}
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <XmasPageSnow />
         {/* Redesign 2026-09: the corner is ONE flat action now (Text Us).
             "Get a quote" and "Chat with us" moved into the footer CTA band —
             see Footer.tsx. ChatWidget still mounts globally (its polling

@@ -4,7 +4,7 @@
  * Trust strip — displayed on the VDP, homepage, and inventory page.
  *
  * Two credibility pillars for Love Auto Group:
- *   1. Carefully Selected · Free CARFAX on Marked Vehicles
+ *   1. Free CARFAX on All Vehicles (Carefully Selected dropped, owner 2026-12-08)
  *   2. No Hidden Fees · All Credit Welcome · Same-Day Title & Plates
  *
  * The middle pillar, "Family-Owned Independent Dealer · Over a Decade in
@@ -52,29 +52,44 @@ export default function VDPTrustStrip({ vehicle }: VDPTrustStripProps = {}) {
   );
   const carfaxOk = !vehicle || overlay.carfax === true;
 
+  // Owner, 2026-12-08: four statements, much bigger; "Carefully Selected"
+  // dropped and the CARFAX line reads "on All Vehicles". Split into two groups
+  // so a narrow screen breaks the line between groups, never mid-statement.
+  // During the Christmas theme (html.xmas) a gold star replaces the thin rule.
+  const items = [
+    ...(carfaxOk ? [t.vdpTrustStrip.inspectedSuffix] : []),
+    t.vdpTrustStrip.noFees,
+    ...t.vdpTrustStrip.noFeesSuffix.split("·").map((s) => s.trim()).filter(Boolean),
+  ];
+  const half = Math.ceil(items.length / 2);
+  const groups = [items.slice(0, half), items.slice(half)].filter((g) => g.length);
+  const sep = (key: string, mid = false) => (
+    <span key={key} className={`lag-trust-sep${mid ? " lag-trust-mid" : ""}`} aria-hidden="true">
+      <span className="lag-trust-rule" />
+      <svg className="lag-trust-star" viewBox="-12 -12 24 24">
+        <path d="M0 -11 L3.2 -3.6 L11 -3.4 L4.9 1.6 L6.9 9.4 L0 5 L-6.9 9.4 L-4.9 1.6 L-11 -3.4 L-3.2 -3.6 Z" fill="#f2b705" stroke="#b07a06" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M0 -11 L3.2 -3.6 L0 0 Z M11 -3.4 L4.9 1.6 L0 0 Z M6.9 9.4 L0 5 L0 0 Z M-6.9 9.4 L-4.9 1.6 L0 0 Z M-11 -3.4 L-3.2 -3.6 L0 0 Z" fill="#ffe27a" />
+      </svg>
+    </span>
+  );
+
   return (
-    <section aria-label="Love Auto Group trust pillars" className="bg-brand-navy mb-4">
+    <section aria-label="Love Auto Group trust pillars" className="lag-trust bg-brand-navy mb-4">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-wrap items-center justify-center gap-x-0 gap-y-1.5 py-3">
-          <span className="px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white/90 whitespace-nowrap">
-            {t.vdpTrustStrip.inspected}
-            {carfaxOk && (
-              <span className="hidden md:inline text-ink-400 font-semibold">
-                {" "}
-                &middot; {t.vdpTrustStrip.inspectedSuffix}
+        <div className="lag-trust-row">
+          {groups.map((g, gi) => (
+            <span key={`g${gi}`} className="contents">
+              {gi > 0 && sep("mid", true)}
+              <span className="lag-trust-group">
+                {g.map((item, ii) => (
+                  <span key={item} className="contents">
+                    {ii > 0 && sep(`s${gi}-${ii}`)}
+                    <span className="lag-trust-item">{item}</span>
+                  </span>
+                ))}
               </span>
-            )}
-          </span>
-
-          <span className="hidden sm:inline-block w-px h-3.5 bg-white/[.14]" aria-hidden="true" />
-
-          <span className="px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white/90 whitespace-nowrap">
-            {t.vdpTrustStrip.noFees}
-            <span className="hidden md:inline text-ink-400 font-semibold">
-              {" "}
-              &middot; {t.vdpTrustStrip.noFeesSuffix}
             </span>
-          </span>
+          ))}
         </div>
       </div>
     </section>

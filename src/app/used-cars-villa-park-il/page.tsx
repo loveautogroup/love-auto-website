@@ -34,7 +34,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What are the best used car dealerships in Villa Park, Illinois?",
-    answer: `Love Auto Group has been in business since 2014 and serves Villa Park and the surrounding DuPage County area. We have a ${SITE_CONFIG.reviews.google.rating}-star rating on Google. A free CARFAX report is included on the cars that show the CARFAX badge.`,
+    answer: `Love Auto Group has been in business since 2014 and serves Villa Park and the surrounding DuPage County area. We have a ${SITE_CONFIG.reviews.google.rating}-star rating on Google. A free CARFAX report is included on every vehicle.`,
   },
   {
     question: "What used cars does Love Auto Group have in Villa Park?",
@@ -120,8 +120,8 @@ export default async function UsedCarsVillaParkPage() {
             Ave, Unit A in Villa Park, IL. We sell used cars and SUVs near
             Lombard and across DuPage County. Most of our stock is Lexus,
             Subaru, Acura, Mazda and Honda, usually priced from{" "}
-            {SITE_CONFIG.priceRange.text}. We charge no dealer fees and cars
-            that show the CARFAX badge come with a free CARFAX report. We are
+            {SITE_CONFIG.priceRange.text}. We charge no dealer fees. Every vehicle
+            comes with a free CARFAX report. We are
             open Tuesday to Saturday from 2 to 6 PM and other times by
             appointment.
           </p>
@@ -153,7 +153,7 @@ export default async function UsedCarsVillaParkPage() {
             Used Cars For Sale in Villa Park Right Now
           </h2>
           <p className="mt-2 text-brand-gray-500">
-            {liveLine} A free CARFAX report comes with the ones that show the badge.
+            {liveLine} A free CARFAX report comes with every vehicle.
           </p>
         </div>
         <LivePreviewGrid />

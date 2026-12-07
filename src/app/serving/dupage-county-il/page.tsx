@@ -41,7 +41,7 @@ const FAQS = [
   {
     question: "What kinds of used cars do you sell?",
     answer:
-      `We carry Subaru, Lexus, Acura, Honda, Toyota, and Mazda. Inventory is typically priced from around ${SITE_CONFIG.priceRange.text}, with most vehicles in the 2013 to 2018 model years and 80,000 to 140,000 mile range. A free Carfax is available on the ones that show the badge.`,
+      `We carry Subaru, Lexus, Acura, Honda, Toyota, and Mazda. Inventory is typically priced from around ${SITE_CONFIG.priceRange.text}, with most vehicles in the 2013 to 2018 model years and 80,000 to 140,000 mile range. A free CARFAX report comes with every vehicle.`,
   },
   {
     question: "Why buy from a small DuPage County dealer instead of a big-name lot?",
@@ -237,8 +237,8 @@ export default function DuPageCountyPage() {
         <p className="text-brand-gray-700 leading-relaxed mb-4">
           Inventory typically prices from around {SITE_CONFIG.priceRange.text}, with most
           vehicles in the 2013 to 2018 model years and 80,000 to 140,000 mile
-          range. We&apos;re a Carfax Advantage Dealer, so vehicles that show the
-          CARFAX badge come with a free report you can pull yourself. Our
+          range. We&apos;re a Carfax Advantage Dealer, so every vehicle comes
+          with a free CARFAX report you can pull yourself. Our
           home base is Villa Park, so if you are starting there, see our page
           on{" "}
           <Link

@@ -82,7 +82,7 @@ const FAQS = [
 export const metadata: Metadata = {
   title: "Used Subaru Dealer in Villa Park, IL | Love Auto Group",
   description:
-    "Used Subaru Forester, Outback and Crosstrek for the western Chicago suburbs, from our Villa Park, IL lot. Free Carfax on marked cars, no dealer fees.",
+    "Used Subaru Forester, Outback and Crosstrek for the western Chicago suburbs, from our Villa Park, IL lot. Free CARFAX on all vehicles. No dealer fees.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Used Subaru Dealer in Villa Park, IL | Love Auto Group",
@@ -169,7 +169,7 @@ export default function UsedSubaruNearChicagoPage() {
             Love Auto Group is an independent dealer in Villa Park and has
             been in business since 2014. Subaru
             is one of the makes we know best, and a free Carfax report is
-            available on every vehicle that shows the badge.
+            available on every vehicle.
           </p>
 
           <h2>The Value Sweet Spot: 2014 to 2018 Subarus</h2>

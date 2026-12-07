@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   title:
     "Where to Buy a Used Lexus in DuPage County | Love Auto Group",
   description:
-    "Used Lexus RX 350, ES, IS and GX in DuPage County. Independent dealer in Villa Park, IL. In business since 2014. Free Carfax on marked cars. (630) 359-3643.",
+    "Used Lexus RX 350, ES, IS and GX in DuPage County. Independent dealer in Villa Park, IL. In business since 2014. Free CARFAX on all vehicles. (630) 359-3643.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Where to Buy a Used Lexus in DuPage County | Love Auto Group",
@@ -159,7 +159,7 @@ export default function UsedLexusDuPageCountyPage() {
             Love Auto Group is an independent dealer in Villa Park and has
             been in business since 2014. Lexus is
             one of the makes we know best, and a free Carfax report is
-            available on every vehicle that shows the badge.
+            available on every vehicle.
           </p>
 
           <h2>The Value Sweet Spot: 2010 to 2017 Lexus</h2>

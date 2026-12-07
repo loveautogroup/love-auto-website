@@ -47,7 +47,7 @@ export default function HomePage() {
       <HomeHero />
 
       {/* Trust ticker — 3 credibility pillars, visible on every page */}
-      <div className="pt-4">
+      <div className="lag-trust-wrap pt-4">
         <VDPTrustStrip />
       </div>
 
@@ -384,6 +384,9 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+              <p className="xm-only xm-closed-hours mt-3 text-sm">
+                <T path={["xmas", "closedDay"]} />
+              </p>
               <p className="mt-3 text-sm text-brand-gray-500">
                 <T path={["homePage", "byAppointment"]} />
               </p>
@@ -454,9 +457,6 @@ export default function HomePage() {
           >
             <T path={["homePage", "aboutHeading"]} />
           </h2>
-          <p className="text-brand-gray-700 leading-relaxed mb-4">
-            <T path={["homePage", "aboutP1"]} />
-          </p>
           <p className="text-brand-gray-700 leading-relaxed mb-4">
             <T path={["homePage", "aboutP2Lead"]} />{" "}
             <Link href="/brands/subaru/" className="text-brand-red hover:underline">

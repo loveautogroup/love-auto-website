@@ -18,7 +18,7 @@ import BookVisitForm from "./BookVisitForm";
 const PAGE_URL = "https://www.loveautogroup.net/book-a-visit/";
 const TITLE = "Book a Visit | Love Auto Group, Villa Park IL";
 const DESCRIPTION =
-  "Request a visit to Love Auto Group in Villa Park, IL. Pick a day and time and we'll call or text to confirm. No dealer fees. Free CARFAX on marked cars.";
+  "Request a visit to Love Auto Group in Villa Park, IL. Pick a day and time and we'll call or text to confirm. No dealer fees. Free CARFAX on all vehicles.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -121,8 +121,8 @@ export default function BookAVisitPage() {
             </div>
 
             <ul className="text-sm text-brand-gray-700 space-y-2 border-l-2 border-brand-red pl-4">
-              <li>No dealer fees. Just tax, title and license.</li>
-              <li>Free CARFAX on cars marked with the CARFAX badge.</li>
+              <li>No dealer fees. Only tax and registration.</li>
+              <li>Free CARFAX on all vehicles.</li>
             </ul>
           </aside>
         </div>

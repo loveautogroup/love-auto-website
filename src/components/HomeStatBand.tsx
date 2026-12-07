@@ -18,7 +18,7 @@ export default function HomeStatBand() {
   const googleReviews = useReviews();
 
   return (
-    <section className="bg-brand-navy text-white">
+    <section className="lag-statband bg-brand-navy text-white">
       <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4">
         <div className="px-4 py-10 sm:py-14 text-center border-t sm:border-t-0 border-white/[.14] first:border-t-0">
           <div className="font-heading font-extrabold text-[clamp(1.5rem,2.6vw,2.4rem)] text-brand-red">

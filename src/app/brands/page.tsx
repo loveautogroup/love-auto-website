@@ -25,7 +25,7 @@ const PAGE_URL = `${BASE}/brands/`;
 export const metadata: Metadata = {
   title: "Browse Used Cars by Brand | Love Auto Group",
   description:
-    "Used Honda, Subaru, Lexus, Acura and Mazda at Love Auto Group in Villa Park, IL. Independent dealer since 2014. Free Carfax on marked cars.",
+    "Used Honda, Subaru, Lexus, Acura and Mazda at Love Auto Group in Villa Park, IL. Independent dealer since 2014. Free CARFAX on all vehicles.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Browse Used Cars by Brand | Love Auto Group",

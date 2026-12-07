@@ -124,7 +124,7 @@ export const BRANDS: BrandContent[] = [
     displayName: "Subaru",
     metaTitle: "Used Subaru Near Chicago | Villa Park, IL | Love Auto Group",
     metaDescription:
-      "Used Subaru Forester, Outback, Crosstrek and Legacy near Chicago. Independent dealer in Villa Park, IL. Free Carfax on marked cars, no dealer fees.",
+      "Used Subaru Forester, Outback, Crosstrek and Legacy near Chicago. Independent dealer in Villa Park, IL. Free CARFAX on all vehicles. No dealer fees.",
     hero:
       "AWD-ready Subarus near Chicago. Serving Villa Park and the western suburbs. In business since 2014.",
     body: [
@@ -192,7 +192,7 @@ export const BRANDS: BrandContent[] = [
       "Looking for a used Lexus in the Chicago suburbs? Love Auto Group is an independent used Lexus dealer in Villa Park, IL, central to DuPage County and the western suburbs. We've been buying and selling RX, ES, IS, and GX models since 2014. Lexus is one of the makes we specialize in, alongside Subaru, Acura, Honda, Toyota, and Mazda.",
       "The Lexus RX is the most reliable mid-size luxury SUV ever built, and the ES is the closest thing to a Toyota Avalon wearing a tailored suit. Both are platforms that hold up well past 200,000 miles when serviced properly. That is why we keep them in regular rotation on our lot.",
       "{{STOCK}} We focus on the 2010 to 2017 model years, where prices have come down from new but the cars still feel current inside. Most are in the 90,000 to 130,000 mile range, which on a Lexus is barely broken in. Buyers come to us from across the Chicago suburbs, including Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, Wheaton, Naperville, and Hinsdale, plus drive-ins from Chicago itself.",
-      "Every used Lexus on our lot has been carefully selected before it gets a price tag. We pull a free Carfax on every vehicle and review it before listing. We are a Carfax Advantage Dealer, and vehicles that show the CARFAX badge come with that report ready to pull before you ask.",
+      "Every used Lexus on our lot has been carefully selected before it gets a price tag. We pull a free Carfax on every vehicle and review it before listing. We are a Carfax Advantage Dealer, and every vehicle comes with that report ready to pull before you ask.",
       "The Lexus models we see most often: the RX 350 (third-generation 2010 to 2015 is the value sweet spot), the ES 350, the IS 250 and IS 300, and the occasional GX 460 for buyers who want a body-on-frame Lexus SUV with real off-road ability. If you are looking for a specific model or trim, call (630) 359-3643 and we will let you know when one lands.",
     ],
     faqs: [
@@ -219,7 +219,7 @@ export const BRANDS: BrandContent[] = [
       {
         question: "What should I check before buying a used Lexus?",
         answer:
-          "Service history first. Lexus owners who follow the maintenance schedule produce cars that go 250,000 miles without drama. Owners who skip services produce expensive problems. We pull a Carfax on every Lexus, review the service record before listing; the suspension air struts on GX models are a known wear point worth checking. Carfax Advantage Dealer status means the report is ready to pull on vehicles that show the badge.",
+          "Service history first. Lexus owners who follow the maintenance schedule produce cars that go 250,000 miles without drama. Owners who skip services produce expensive problems. We pull a Carfax on every Lexus, review the service record before listing; the suspension air struts on GX models are a known wear point worth checking. Carfax Advantage Dealer status means the report is ready to pull on every vehicle.",
       },
       {
         question: "Where can I buy a used Lexus in the Chicago suburbs?",

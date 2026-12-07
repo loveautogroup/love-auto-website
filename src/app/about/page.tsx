@@ -8,7 +8,7 @@ import AboutHero from "./AboutHero";
 export const metadata: Metadata = {
   title: "About Love Auto Group, Used Cars in Villa Park IL",
   description:
-    "Independent dealer in Villa Park, IL. In business since 2014. Every vehicle carefully selected, no dealer fees, free CARFAX on marked vehicles.",
+    "Independent dealer in Villa Park, IL. In business since 2014. Every vehicle carefully selected, no dealer fees, free CARFAX on all vehicles.",
   alternates: { canonical: "https://www.loveautogroup.net/about/" },
 };
 
@@ -68,9 +68,9 @@ export default function AboutPage() {
                 Free CARFAX Reports
               </h3>
               <p className="text-brand-gray-600 text-sm leading-relaxed">
-                Every vehicle that shows the CARFAX badge comes with a free
-                history report: accident history, service records, and
-                title status, ready before you ask.
+                Every vehicle comes with a free CARFAX history report with
+                its accident history, service records and title status,
+                ready before you ask.
               </p>
             </div>
             <div className="border-r border-b border-ink-200 p-6">

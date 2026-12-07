@@ -109,8 +109,8 @@ export default async function ModelPage({
             records for this lot go back to 2018, and in that time we have
             sold {m.stats.soldSince2018} used {name}s. The ones we have sold
             since 2024 were mostly {m.stats.typicalYears} models with{" "}
-            {m.stats.typicalMiles}. We charge no dealer fees, and cars that
-            show the CARFAX badge come with a free CARFAX report. Call
+            {m.stats.typicalMiles}. We charge no dealer fees. Every vehicle
+            comes with a free CARFAX report. Call
             630-359-3643 or text 312-925-7520.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">

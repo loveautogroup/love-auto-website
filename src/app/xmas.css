@@ -1,0 +1,162 @@
+/*
+ * Trust line + Christmas 2026 theme.
+ *
+ * PART 1 (permanent): the trust line under the hero, owner 2026-12-08:
+ * "make this much bigger", four statements, "Carefully Selected" dropped.
+ *
+ * PART 2 (Christmas only): everything below is scoped to html.xmas. The class
+ * is added by XmasSwitch before the page paints, and only until the end of
+ * Dec 26 Central, so after that the site looks normal with no deploy.
+ * Approved look: Love Auto Group/Brand/christmas-mocks-2026-12 (mock 3).
+ * No tree, no gifts, no Santa hat, no photo credits (owner rulings).
+ */
+
+/* ===== PART 1: trust line (permanent) ===== */
+.lag-trust-row { display: flex; align-items: center; justify-content: center; gap: 0 22px; padding: 18px 0 20px; }
+.lag-trust-group { display: inline-flex; align-items: center; gap: 0 22px; }
+.lag-trust-item { font-family: var(--font-heading); font-weight: 800; font-size: 19px; line-height: 1.2; color: #fff; white-space: nowrap; text-align: center; }
+.lag-trust-sep { display: inline-flex; align-items: center; }
+.lag-trust-rule { display: block; width: 1px; height: 18px; background: rgba(255, 255, 255, .22); }
+.lag-trust-star { display: none; width: 24px; height: 24px; filter: drop-shadow(0 1px 1px rgba(120, 80, 0, .35)); }
+@media (max-width: 1279px) {
+  .lag-trust-row { flex-direction: column; gap: 10px; }
+  .lag-trust-mid { display: none; }
+}
+@media (max-width: 700px) {
+  .lag-trust-row { gap: 4px; padding: 14px 0 16px; }
+  .lag-trust-group { flex-direction: column; gap: 4px; }
+  .lag-trust-sep { display: none; }
+  .lag-trust-item { font-size: 16px; white-space: normal; }
+}
+
+/* ===== PART 2: Christmas (html.xmas only) ===== */
+
+/* Text that exists in two versions: .xm-only shows during the theme, .xm-off otherwise */
+html:not(.xmas) .xm-only { display: none !important; }
+html.xmas .xm-off { display: none !important; }
+
+/* Decoration hosts are invisible outside the theme */
+.xm-deco, .xm-page-snow, .xm-bow { display: none; }
+html.xmas .xm-deco { display: block; position: absolute; left: 0; right: 0; line-height: 0; pointer-events: none; }
+html.xmas .xm-deco svg { display: block; overflow: visible; }
+html.xmas .xm-drift-svg, html.xmas .xm-pines-svg, html.xmas .xm-eaves-svg { width: 100%; height: 100%; }
+
+/* Snow over the whole site: above section backgrounds, under the content */
+html.xmas body { background: #e9eff5; }
+html.xmas .xm-page-snow { display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 1; }
+html.xmas main > section, html.xmas footer { position: relative; }
+html.xmas main > section > *:not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]):not(.xm-deco),
+html.xmas main > div > *:not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]):not(.xm-deco),
+html.xmas main > article > *:not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]):not(.xm-deco),
+html.xmas footer > *:not([class*="absolute"]):not([class*="fixed"]):not(.xm-deco) { position: relative; z-index: 2; }
+
+/* Lights twinkle */
+@keyframes xm-twinkle { 0%, 100% { opacity: .85; } 45% { opacity: .25; } 60% { opacity: .95; } }
+@keyframes xm-glass { 0%, 100% { opacity: 1; } 45% { opacity: .62; } }
+html.xmas .xm-bulb .glow { opacity: .8; animation: xm-twinkle 2.8s ease-in-out infinite; animation-delay: var(--d); }
+html.xmas .xm-bulb .glass { animation: xm-glass 2.8s ease-in-out infinite; animation-delay: var(--d); }
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .xm-bulb .glow, html.xmas .xm-bulb .glass { animation: none; }
+}
+
+/* Header: roof snow and a string of big bulbs hanging under it, gone once the header condenses */
+html.xmas .xm-header-deco { position: absolute; left: 0; right: 0; top: 100%; height: 0; pointer-events: none; transition: opacity .2s; }
+html.xmas .xm-header-deco.is-condensed { opacity: 0; }
+html.xmas .xm-header-eaves { top: 0; height: 48px; }
+html.xmas .xm-header-strand { top: 12px; }
+/* phone strip shows the whole "Free CARFAX on all vehicles" */
+html.xmas header .leading-tight { font-size: 11px; }
+
+/* Hero: red field, far pines, falling snow, snowbank */
+html.xmas .lag-hero { background: #b91c1c; min-height: 470px; }
+html.xmas .xm-hero-pines { bottom: 56px; height: 120px; z-index: 1; }
+html.xmas .xm-hero-snow { top: 0; bottom: 0; z-index: 2; }
+html.xmas .xm-hero-snow canvas { display: block; }
+html.xmas .xm-hero-drift { bottom: -1px; height: 80px; z-index: 3; }
+html.xmas .lag-hero-wrap { z-index: 4; padding-top: 112px; padding-bottom: 96px; }
+html.xmas .lag-hero-copy { border-left-color: #fff; max-width: 760px; }
+html.xmas .lag-hero-copy > p:first-child { color: #fff; opacity: .9; }
+html.xmas .lag-hero h1 { font-size: clamp(2.2rem, 3.3vw, 3.1rem); }
+html.xmas .lag-hero-copy > p.text-ink-300 { color: #fde2e2; margin-top: 10px; font-size: 15px; }
+html.xmas .lag-hero-cta { background: #fff; color: #b91c1c; }
+html.xmas .lag-hero-cta:hover { background: #fde2e2; }
+html.xmas .lag-hero .xm-closed { margin-top: 14px; font-size: 14px; font-weight: 700; color: #ffd24a; letter-spacing: .02em; }
+html.xmas .lag-hero .xm-closed::before { content: "\2605"; margin-right: 8px; }
+@media (max-width: 700px) {
+  html.xmas .lag-hero { min-height: 0; }
+  html.xmas .lag-hero-wrap { padding-top: 118px; padding-bottom: 92px; }
+  html.xmas .lag-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.3rem); }
+  html.xmas .xm-hero-pines { bottom: 34px; height: 90px; }
+  html.xmas .xm-hero-drift { height: 64px; }
+}
+
+/* Inventory page hero: the same red field, pines and snow (mock 3) */
+html.xmas .lag-invhero { background: #b91c1c; padding-top: 150px; padding-bottom: 110px; }
+html.xmas .xm-inv-pines { bottom: 40px; height: 110px; z-index: 1; }
+html.xmas .lag-invhero .text-brand-gray-300 { color: #fde2e2; }
+@media (max-width: 700px) { html.xmas .lag-invhero { padding-top: 120px; padding-bottom: 90px; } }
+
+/* Every other page: room under the header for the hanging lights */
+html.xmas main > section:first-of-type:is(.bg-brand-navy, [class~="bg-[#0a0a0a]"]):not(.lag-hero):not(.lag-invhero) { padding-top: 130px; }
+html.xmas main:not(:has(> section:first-of-type:is(.lag-hero, .lag-invhero, .bg-brand-navy, [class~="bg-[#0a0a0a]"]))) { padding-top: 100px; }
+
+/* Trust line on snow, a gold Christmas star between statements */
+html.xmas .lag-trust-wrap { padding-top: 0; }
+html.xmas .lag-trust { background: #f6f9fc; margin-bottom: 0; }
+html.xmas .lag-trust-item { color: #0f172a; font-size: 21px; }
+html.xmas .lag-trust-rule { display: none; }
+html.xmas .lag-trust-star { display: block; }
+@media (max-width: 700px) {
+  html.xmas .lag-trust-row { align-items: center; }
+  html.xmas .lag-trust-group { align-items: flex-start; width: 280px; }
+  html.xmas .lag-trust-item { font-size: 17px; text-align: left; }
+  html.xmas .lag-trust-item::before { content: "\2605"; color: #f2b705; margin-right: 8px; }
+}
+
+/* Section colours: dark ones turn pine green, the $0 dealer fees band turns red,
+   light ones a cool snow white */
+html.xmas main > section:is(.lag-featured, .bg-brand-navy, [class~="bg-[#0a0a0a]"]):not(.lag-hero):not(.lag-invhero):not(.lag-statband),
+html.xmas footer.lag-footer { background: #0f3d26; }
+html.xmas main > section.lag-statband { background: #b91c1c; }
+html.xmas main > section:is(.bg-white, .bg-ink-100, .bg-brand-gray-50):not(.lag-featured) { background: #e9eff5; }
+html.xmas :is(main > section.bg-brand-navy:not(.lag-invhero), main > section[class~="bg-[#0a0a0a]"]:not(.lag-hero), .lag-featured, footer.lag-footer) :is([class~="bg-brand-navy"], [class~="bg-[#0a0a0a]"], [class~="bg-ink-950"]):not(article *) { background-color: transparent; }
+html.xmas :is(main > section.bg-brand-navy:not(.lag-invhero), main > section[class~="bg-[#0a0a0a]"]:not(.lag-hero), .lag-featured) [class*="text-brand-red"]:not(a):not(button):not(article *) { color: #ffd24a; }
+html.xmas .lag-statband [class*="text-brand-red"], html.xmas .lag-statband [class*="text-red"] { color: #fff; }
+html.xmas .lag-statband [class*="text-ink"], html.xmas .lag-statband [class*="text-brand-gray"] { color: #fde2e2; }
+
+/* Featured cars: pine field, lights across the top, heading in white */
+html.xmas .lag-featured { padding-top: 110px; overflow: hidden; }
+html.xmas .lag-featured h2, html.xmas .lag-featured :is(h2, a):not(article *) { color: #fff; }
+html.xmas .lag-featured .border-ink-200 { border-color: rgba(255, 255, 255, .18); }
+html.xmas .xm-row { top: 40px; z-index: 4; }
+html.xmas .lag-reviews { padding-top: 96px; overflow: hidden; }
+@media (max-width: 700px) {
+  html.xmas .lag-featured { padding-top: 96px; }
+  html.xmas .xm-row { top: 30px; }
+}
+
+/* Snowbanks where a dark section meets a light one */
+html.xmas main > :not(:is(.lag-featured, .lag-statband, .bg-brand-navy, [class~="bg-[#0a0a0a]"])) + section:is(.lag-featured, .lag-statband, .bg-brand-navy, [class~="bg-[#0a0a0a]"]):not(.lag-hero):not(.lag-invhero)::before,
+html.xmas footer.lag-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 44px; z-index: 3; pointer-events: none;
+  background: url("/xmas/bank-light.svg") center / 100% 100% no-repeat; transform: scaleY(-1);
+}
+html.xmas main > .lag-trust-wrap + section.lag-featured::before { background-image: url("/xmas/bank-snow.svg"); }
+html.xmas main > section:is(.lag-featured, .lag-statband, .bg-brand-navy, [class~="bg-[#0a0a0a]"]):not(.lag-hero):not(.lag-invhero):has(+ :not(:is(.lag-featured, .lag-statband, .bg-brand-navy, [class~="bg-[#0a0a0a]"])))::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 54px; z-index: 3; pointer-events: none;
+  background: url("/xmas/bank-light.svg") center / 100% 100% no-repeat;
+}
+html.xmas footer.lag-footer { padding-top: 96px; }
+
+/* Car cards: snow resting on top and a real gift bow (CC0 photo) */
+html.xmas article.lag-card { overflow: visible; }
+html.xmas .xm-cap { top: -28px; height: 30px; z-index: 5; }
+html.xmas .xm-bow { display: block; position: absolute; left: 50%; top: -62px; width: 82px; height: auto; transform: translateX(-50%) rotate(-6deg); filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .35)); z-index: 6; pointer-events: none; }
+html.xmas .grid:has(> .lag-card), html.xmas .grid:has(> * > .lag-card) { padding-top: 36px; row-gap: 76px; }
+@media (max-width: 700px) {
+  html.xmas .xm-bow { width: 72px; top: -54px; }
+}
+
+/* Closed Christmas Day, next to each list of opening hours */
+html.xmas .xm-closed-hours { font-weight: 700; color: #dc2626; }
+html.xmas footer .xm-closed-hours { color: #f87171; }

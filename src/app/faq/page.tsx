@@ -32,7 +32,7 @@ const faqs = [
   {
     question: "Do you charge dealer fees?",
     answer:
-      "No. You pay the listed price plus tax, title and license. We do not add a doc fee or any other dealer fee.",
+      "No. We do not add a doc fee or any other dealer fee. On top of the listed price you pay only tax and registration.",
   },
   {
     question: "Can I use my own bank or credit union?",
@@ -57,12 +57,12 @@ const faqs = [
   {
     question: "Do you provide vehicle history reports?",
     answer:
-      "Yes. Cars that show the CARFAX badge on their page come with a free CARFAX report you can open right there. For any other car on our lot, just ask and we will provide a vehicle history report.",
+      "Yes. Every vehicle comes with a free CARFAX report. Open it right on the car's page. If a car's report is not up yet, just ask and we will send it.",
   },
   {
     question: "How do you price your vehicles?",
     answer:
-      "We price every car against what similar cars are selling for in the area, and the price is listed on every car's page. You pay that price plus tax, title and license. There are no dealer fees and no hidden charges.",
+      "We price every car against what similar cars are selling for in the area, and the price is listed on every car's page. There are no dealer fees and no hidden charges. On top of that price you pay only tax and registration.",
   },
   {
     question: "Can I buy a vehicle online and have it delivered?",

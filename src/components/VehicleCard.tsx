@@ -1,5 +1,6 @@
 "use client";
 
+import XmasDeco from "@/components/xmas/XmasDeco";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -213,10 +214,16 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
   return (
     <article
       className="
-        group relative
+        lag-card group relative
         bg-white overflow-hidden
       "
     >
+      {/* Christmas 2026: snow resting on the card and a real gift bow (CC0
+          photo). Both sit above the photo, never on it, and show only while
+          <html> has "xmas". */}
+      <XmasDeco kind="cap" className="xm-cap" opts={{ seed: 21 + (String(vehicle.vin ?? vehicle.id).charCodeAt(5) || 0) % 40 }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="xm-bow" src="/xmas/bow.webp" alt="" width={200} height={166} loading="lazy" decoding="async" aria-hidden="true" />
       {/* Photo + full overlay (compact-scaled) */}
       {/* 3:2 box — matches the VDP hero so the baked badge layer crops
           identically on cards and detail pages (Session 17). */}

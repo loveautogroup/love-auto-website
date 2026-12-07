@@ -1,5 +1,6 @@
 "use client";
 
+import XmasDeco from "@/components/xmas/XmasDeco";
 import { useEffect, useState } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import Link from "next/link";
@@ -29,7 +30,7 @@ function CarfaxWordmark() {
     <span
       className="inline-flex items-center bg-white border border-[#1A1919] px-1.5 py-0.5"
       role="img"
-      aria-label="Free Carfax report on vehicles that show the badge"
+      aria-label="Free CARFAX report on all vehicles"
     >
       <Image
         src="/brand/carfax-logo.svg"
@@ -95,6 +96,12 @@ export default function Header() {
 
   return (
     <header className="bg-brand-navy text-white sticky top-0 z-50 border-b border-white/[.14]">
+      {/* Christmas 2026: roof snow and a string of big bulbs hanging under the
+          header (hidden once the header condenses on scroll). */}
+      <div className={`xm-header-deco ${condensed ? "is-condensed" : ""}`} aria-hidden="true">
+        <XmasDeco kind="eaves" className="xm-header-eaves" opts={{ height: 48 }} />
+        <XmasDeco kind="strand" className="xm-header-strand" opts={{ swags: 4, sag: 40, size: 1.3, spacing: 46, offset: 1 }} />
+      </div>
       {/* Top bar — address, hours, reviews, phone, language. Hairline
           verticals instead of a bg pill, uppercase micro-label sizing. */}
       <div
@@ -136,7 +143,7 @@ export default function Header() {
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
               onClick={() => trackPhoneClick("header_credibility_strip")}
-              className="text-brand-red-light hover:text-white font-bold tracking-[0.02em]"
+              className="text-brand-red-light hover:text-white font-bold tracking-[0.02em] whitespace-nowrap"
             >
               {SITE_CONFIG.phone}
             </a>
@@ -153,7 +160,7 @@ export default function Header() {
         <div className="flex items-center gap-2 min-w-0">
           <CarfaxWordmark />
           <span className="text-ink-400">·</span>
-          <span className="text-ink-300 font-semibold uppercase tracking-[0.06em] truncate">{t.header.freeCarfax}</span>
+          <span className="text-ink-300 font-semibold uppercase tracking-[0.03em] leading-tight">{t.header.freeCarfax}</span>
         </div>
         <LanguageSwitcher />
       </div>
