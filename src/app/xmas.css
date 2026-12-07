@@ -150,6 +150,13 @@ html.xmas footer.lag-footer { padding-top: 96px; }
 
 /* Car cards: snow resting on top and a real gift bow (CC0 photo) */
 html.xmas article.lag-card { overflow: visible; }
+/* On the dark green and pale blue grounds the white card shows as a frame, so
+   the text needs room inside it (it ran flush to the edges and the price
+   touched the right side). The red hover rule keeps working on top. */
+html.xmas article.lag-card > div:last-child { padding: 16px 18px 20px !important; }
+@media (max-width: 700px) {
+  html.xmas article.lag-card > div:last-child { padding: 14px 14px 18px !important; }
+}
 html.xmas .xm-cap { top: -28px; height: 30px; z-index: 5; }
 html.xmas .xm-bow { display: block; position: absolute; left: 50%; top: -62px; width: 82px; height: auto; transform: translateX(-50%) rotate(-6deg); filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .35)); z-index: 6; pointer-events: none; }
 html.xmas .grid:has(> .lag-card), html.xmas .grid:has(> * > .lag-card) { padding-top: 36px; row-gap: 76px; }
