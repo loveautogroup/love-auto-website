@@ -12,6 +12,9 @@ const BULB: Record<string, string> = { red: "#ff3b30", white: "#fff3c8", gold: "
 /** The theme switches itself off after Dec 26 (end of the day, Central). */
 export const XMAS_END_UTC = Date.UTC(2026, 11, 27, 6, 0, 0);
 
+/** Fired on window when the theme is switched after the page loaded (SiteSettingsSync). */
+export const XMAS_EVENT = "lag:xmas";
+
 export function xmasOn(): boolean {
   return typeof document !== "undefined" && document.documentElement.classList.contains("xmas");
 }

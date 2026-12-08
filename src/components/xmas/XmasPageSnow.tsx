@@ -8,14 +8,16 @@
  */
 
 import { useEffect, useRef } from "react";
-import { snow, xmasOn } from "@/lib/xmasDraw";
+import { snow } from "@/lib/xmasDraw";
+import { useXmasOn } from "@/lib/useXmasOn";
 
 export default function XmasPageSnow() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const on = useXmasOn();
   useEffect(() => {
     const c = ref.current;
-    if (!c || !xmasOn()) return;
+    if (!c || !on) return;
     return snow(c, { fixed: true, density: 0.45, maxR: 3, speed: 0.75, wind: 0.22, seed: 99, shadow: true });
-  }, []);
+  }, [on]);
   return <canvas ref={ref} aria-hidden="true" className="xm-page-snow" />;
 }

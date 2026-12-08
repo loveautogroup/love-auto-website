@@ -130,7 +130,7 @@ export default function WaitlistForm() {
         await fetch("/api/vehicle-alerts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email.trim(), make: (make || "any").toLowerCase(), locale, website: "", startedAt: startedAt.current }),
+          body: JSON.stringify({ email: email.trim(), firstName: firstName || undefined, make: (make || "any").toLowerCase(), locale, website: "", startedAt: startedAt.current }),
         });
       } catch {
         /* the lead is already in; the alert is a bonus */

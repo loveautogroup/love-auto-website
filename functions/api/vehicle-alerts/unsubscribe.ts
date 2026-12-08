@@ -57,6 +57,10 @@ export const onRequestGet: PagesFunction<Env> = async (ctx) => {
         const sub = JSON.parse(raw) as { token?: string };
         if (sub.token === token) {
           await ctx.env.LEADS.delete(k.name);
+          // A note for the DMS (owner, 2026-12-08: "we should be saving subscribers
+          // info!"): its hourly copy reads valertunsub:{make}:{email} to record the
+          // exact day this person left. No token, IP or browser is kept.
+          await ctx.env.LEADS.put(`valertunsub:${k.name.slice("valert:".length)}`, JSON.stringify({ at: new Date().toISOString() }));
           removed++;
         }
       } catch {

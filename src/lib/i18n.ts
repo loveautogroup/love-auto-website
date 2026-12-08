@@ -136,6 +136,8 @@ export const translations = {
       title: "New Arrival Alerts",
       blurb: "Tell us what you're looking for and we'll email you when one arrives.",
       emailPlaceholder: "Your email",
+      // Optional first name (owner, 2026-12-08: first name only, optional).
+      firstNamePlaceholder: "First name (optional)",
       // Was borrowed from the filters namespace, which no longer exists.
       makeLabel: "Make",
       anyMake: "Any make",
@@ -822,6 +824,7 @@ export const translations = {
       title: "Alertas de Nuevos Vehículos",
       blurb: "Dinos qué buscas y te enviaremos un correo cuando llegue.",
       emailPlaceholder: "Tu correo electrónico",
+      firstNamePlaceholder: "Nombre (opcional)",
       makeLabel: "Marca",
       anyMake: "Cualquier marca",
       button: "Avísame",

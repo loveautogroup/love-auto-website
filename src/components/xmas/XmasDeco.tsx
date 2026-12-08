@@ -8,7 +8,8 @@
  */
 
 import { useEffect, useRef } from "react";
-import { cap, drift, eaves, pines, snow, strand, xmasOn } from "@/lib/xmasDraw";
+import { cap, drift, eaves, pines, snow, strand } from "@/lib/xmasDraw";
+import { useXmasOn } from "@/lib/useXmasOn";
 import type { DriftOpts, PinesOpts, SnowOpts, StrandOpts } from "@/lib/xmasDraw";
 
 type Props =
@@ -22,10 +23,15 @@ type Props =
 export default function XmasDeco(props: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const opts = JSON.stringify(props.opts ?? {});
+  const on = useXmasOn();
 
   useEffect(() => {
     const host = ref.current;
-    if (!host || !xmasOn()) return;
+    if (!host) return;
+    if (!on) {
+      host.replaceChildren();
+      return;
+    }
     const o = JSON.parse(opts);
     host.replaceChildren();
     if (props.kind === "snow") {
@@ -53,7 +59,7 @@ export default function XmasDeco(props: Props) {
     });
     ro.observe(host);
     return () => ro.disconnect();
-  }, [props.kind, opts]);
+  }, [props.kind, opts, on]);
 
   return <div ref={ref} aria-hidden="true" className={`xm-deco xm-${props.kind} ${props.className ?? ""}`} />;
 }

@@ -5,6 +5,8 @@ import "./xmas.css";
 
 import XmasSwitch from "@/components/xmas/XmasSwitch";
 import XmasPageSnow from "@/components/xmas/XmasPageSnow";
+import NoticeBanner from "@/components/NoticeBanner";
+import SiteSettingsSync from "@/components/SiteSettingsSync";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -126,10 +128,14 @@ export default async function RootLayout({
         <LocalBusinessSchema />
         {/* The red top bar (TopBanner) is gone: owner, 2026-12-07, asked whether it
             should come back after Christmas: "no". */}
+        {/* A notice typed in the DMS (Website > Notice banner), only while one
+            is saved and before its end date. */}
+        <NoticeBanner />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
         <XmasPageSnow />
+        <SiteSettingsSync />
         {/* Redesign 2026-09: the corner is ONE flat action now (Text Us).
             "Get a quote" and "Chat with us" moved into the footer CTA band —
             see Footer.tsx. ChatWidget still mounts globally (its polling

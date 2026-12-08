@@ -24,6 +24,8 @@ interface Env {
 
 interface AlertInput {
   email?: string;
+  /** Optional first name (owner, 2026-12-08). The DMS keeps it with the sign-up. */
+  firstName?: string;
   make?: string;
   locale?: string;
   website?: string; // honeypot
@@ -77,10 +79,23 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
   const make = (body.make ?? "any").trim().toLowerCase() || "any";
   if (!/^[a-z0-9][a-z0-9 -]{1,19}$/.test(make)) return bad("Invalid make.");
 
+  // Letters, spaces, apostrophes, hyphens and periods only; anything else is dropped.
+  const rawName = typeof body.firstName === "string" ? body.firstName.trim().slice(0, 60) : "";
+  const firstName = /^[\p{L}][\p{L} '.-]*$/u.test(rawName) ? rawName : null;
+
   const key = `valert:${make}:${email}`;
   const existing = await ctx.env.LEADS.get(key);
   if (existing) {
-    // Already subscribed — idempotent success, keep the original token.
+    // Already subscribed — idempotent success, keep the original token. A first
+    // name given now is added when the record has none.
+    if (firstName) {
+      try {
+        const rec = JSON.parse(existing) as Record<string, unknown>;
+        if (!rec.firstName) await ctx.env.LEADS.put(key, JSON.stringify({ ...rec, firstName }));
+      } catch {
+        /* malformed record — leave it */
+      }
+    }
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
@@ -91,6 +106,7 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
   const sub = {
     email,
     make,
+    firstName,
     locale: body.locale === "es" ? "es" : "en",
     token,
     createdAt: new Date().toISOString(),

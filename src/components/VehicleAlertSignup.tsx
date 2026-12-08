@@ -27,6 +27,7 @@ export default function VehicleAlertSignup({ defaultMake = "" }: { defaultMake?:
   const { makes: lotMakes } = useInventoryFacets();
   const MAKES = uniqueSorted([...HOUSE_MAKES, ...lotMakes]);
   const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
   const [make, setMake] = useState(defaultMake.toLowerCase());
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errMsg, setErrMsg] = useState<string | null>(null);
@@ -49,6 +50,7 @@ export default function VehicleAlertSignup({ defaultMake = "" }: { defaultMake?:
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.trim(),
+          firstName: firstName.trim() || undefined,
           make: make || "any",
           locale,
           website: "", // honeypot stays empty for humans
@@ -91,6 +93,17 @@ export default function VehicleAlertSignup({ defaultMake = "" }: { defaultMake?:
           </option>
         ))}
       </select>
+      {/* First name, optional (owner, 2026-12-08). Saved with the sign-up in the DMS. */}
+      <input
+        type="text"
+        value={firstName}
+        onChange={(e) => setFirstName(e.target.value)}
+        placeholder={a.firstNamePlaceholder}
+        aria-label={a.firstNamePlaceholder}
+        autoComplete="given-name"
+        maxLength={60}
+        className="w-full border border-ink-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-red"
+      />
       <input
         type="email"
         required
