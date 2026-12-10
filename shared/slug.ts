@@ -97,3 +97,35 @@ export function vehicleSlug(v: VehicleForSlug): string {
     }-${slugify(idForSlug)}`
   );
 }
+
+/**
+ * A car's address changes when its name changes in the DMS (a trim is added
+ * or corrected), and the old address then 404s. Search Console showed it on
+ * 2026-12-10 for two cars still for sale: stock 11438
+ * (2015-lexus-ct-200h-11438 became 2015-lexus-ct-200h-f-sport-11438) and
+ * stock 11415. The old Lexus address had earned Google clicks.
+ *
+ * Every auto slug starts with the model year and ends with the stock number,
+ * so an unknown slug that shares both with a car in the live feed is that
+ * car's old address. Returns the car's current slug, or null.
+ *
+ * Four or more trailing digits only, so a model number at the end of an old
+ * stock-less slug (…-rc-350) is never read as a stock number.
+ */
+export function findRenamedVehicleSlug(
+  vehicles: readonly VehicleForSlug[],
+  requestedSlug: string
+): string | null {
+  const requested = requestedSlug.trim().toLowerCase();
+  const m = /^(\d{4})-.+-(\d{4,})$/.exec(requested);
+  if (!m) return null;
+  const [, year, stock] = m;
+  for (const v of vehicles) {
+    const current = vehicleSlug(v);
+    if (current === requested) continue;
+    if (current.startsWith(`${year}-`) && current.endsWith(`-${stock}`)) {
+      return current;
+    }
+  }
+  return null;
+}

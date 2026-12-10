@@ -27,7 +27,7 @@
  * VDP bridge) compute the same slug for the same VIN.
  */
 
-import { vehicleSlug, titleCase } from "../../shared/slug";
+import { vehicleSlug, titleCase, findRenamedVehicleSlug } from "../../shared/slug";
 import { displayCase, dedupeTrim } from "../../shared/displayCase";
 import { escapeHtml, escapeUrl } from "../../shared/escapeHtml";
 import { rewritePhotoHost } from "../../shared/photoHost";
@@ -561,6 +561,18 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     // generateStaticParams emit — no slug drift between modules.
     const match = vehicles.find((v) => vehicleSlug(v) === slug);
     if (!match) {
+      // An old address for a car that is still in the feed: its name (and so
+      // its slug) changed in the DMS. Send it to the car's current page so a
+      // Google click never lands on a 404 (stock 11438 and 11415, Search
+      // Console 2026-12-10). Year and stock number must both match.
+      const renamed = findRenamedVehicleSlug(vehicles, slug);
+      if (renamed) {
+        const from = new URL(context.request.url);
+        const to = new URL(`/inventory/${renamed}/`, from);
+        to.search = from.search;
+        return Response.redirect(to.toString(), 301);
+      }
+
       // Not in the live feed. Before falling back, ask whether this slug
       // is one the dealership has RETIRED — sold, archived, or returned to
       // the auction. Those are the URLs Google keeps re-crawling and
