@@ -46,7 +46,7 @@ const FAQS = [
   {
     question: "How long do used Lexus RX 350s last?",
     answer:
-      "The RX 350 with the 2GR-FE 3.5L V6 routinely runs past 250,000 miles when serviced properly. It is the same engine family used in Toyota Highlanders and Camrys, just with better insulation, better interior materials, and slightly different tuning. We focus on third-generation 2010 to 2015 RX 350s in the 90,000 to 130,000 mile range, which on this platform is barely broken in. The fourth-generation 2016 to 2022 RX 350 is also reliable but commands a premium that does not always reflect a meaningful difference in long-term durability.",
+      "The RX 350 with the 2GR-FE 3.5L V6 routinely runs past 250,000 miles when serviced properly. It is the same engine family used in Toyota Highlanders and Camrys, just with better insulation, better interior materials, and slightly different tuning. The fourth-generation 2016 to 2022 RX 350 is also reliable but commands a premium that does not always reflect a meaningful difference in long-term durability.",
   },
   {
     question: "Is a used Lexus a good winter car for the Chicago suburbs?",
@@ -177,12 +177,10 @@ export default function UsedLexusDuPageCountyPage() {
           </p>
 
           <p>
-            We typically stock used Lexus in this range, focused on 90,000
-            to 130,000 miles. That sounds high to first-time buyers, but
-            on a Lexus, 100,000 miles is barely broken in if the previous
-            owner kept up with service. The Carfax tells us whether they
-            did. We pull a free Carfax on every vehicle and review it
-            before listing.
+            On a Lexus, high miles are not a deal breaker if the previous
+            owner kept up with service. The Carfax shows whether they did.
+            We pull a free Carfax on every vehicle and review it before
+            listing.
           </p>
 
           <h2>Models We Keep in Rotation</h2>
