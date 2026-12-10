@@ -91,7 +91,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
       {
         question: "What does a used Subaru Forester cost at Love Auto Group?",
         answer:
-          "The Foresters we have sold since 2024 were mostly 2010 to 2018 models with about 145,000 to 180,000 miles. Cars we have in stock today are listed on this page, and you pay the price shown plus tax, title, and license.",
+          "The Foresters we have sold since 2024 were mostly 2010 to 2018 models with about 145,000 to 180,000 miles. Cars we have in stock today are listed on this page. There are no dealer fees.",
       },
       {
         question: "Does a used Forester with high miles make sense?",
@@ -129,7 +129,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
       {
         question: "What does a used Subaru Crosstrek cost at Love Auto Group?",
         answer:
-          "The Crosstreks we have sold since 2024 were mostly 2013 to 2017 models with about 135,000 to 170,000 miles. Cars we have in stock today are listed on this page, and you pay the price shown plus tax, title, and license.",
+          "The Crosstreks we have sold since 2024 were mostly 2013 to 2017 models with about 135,000 to 170,000 miles. Cars we have in stock today are listed on this page. There are no dealer fees.",
       },
       {
         question: "Is the XV Crosstrek the same car as the Crosstrek?",
@@ -167,7 +167,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
       {
         question: "What does a used Subaru Outback cost at Love Auto Group?",
         answer:
-          "The Outbacks we have sold since 2024 were mostly 2013 to 2017 models with about 135,000 to 200,000 miles. Cars we have in stock today are listed on this page, and you pay the price shown plus tax, title, and license.",
+          "The Outbacks we have sold since 2024 were mostly 2013 to 2017 models with about 135,000 to 200,000 miles. Cars we have in stock today are listed on this page. There are no dealer fees.",
       },
       {
         question: "Outback or Forester?",

@@ -145,8 +145,8 @@ export default async function ModelPage({
           <>
             <p className="text-brand-gray-700 mb-4">
               We have {onLot.length} {name}
-              {onLot.length === 1 ? "" : "s"} in stock today. You pay the price
-              shown plus tax, title, and license.
+              {onLot.length === 1 ? "" : "s"} in stock today. There are no dealer
+              fees.
             </p>
             <ul className="space-y-2">
               {onLot.map((v) => (

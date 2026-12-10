@@ -12,7 +12,7 @@ const faqs = [
   {
     question: "What types of vehicles does Love Auto Group sell?",
     answer:
-      "We're an independent used car dealer in Villa Park, IL. We focus on Japanese makes like Lexus, Subaru, Acura, Honda, Toyota and Mazda, and we also carry other makes. Most of our cars are priced between $4,500 and $100,000.",
+      "We're an independent used car dealer in Villa Park, IL. We sell used cars and SUVs from many makes. Lexus, Subaru, Acura, Honda, Toyota and Mazda are regulars on our lot. Most of our cars are priced between $4,500 and $100,000.",
   },
   {
     question: "Do you offer financing?",
@@ -73,11 +73,6 @@ const faqs = [
     question: "What do I need to bring to purchase a vehicle?",
     answer:
       "Bring a valid driver's license and proof of insurance. If you're financing, we'll walk you through any additional paperwork. If you're paying cash or with a cashier's check, that's all you need.",
-  },
-  {
-    question: "Why does Love Auto Group focus on Japanese makes?",
-    answer:
-      "Japanese makes like Lexus, Subaru, Acura, Honda and Mazda consistently rank high in reliability and hold their value well over time. Over a decade of buying and selling these specific brands, we've learned exactly what to look for and what to avoid on each model. That expertise lets us price competitively and stand behind every vehicle with confidence.",
   },
   {
     question: "Do you have AWD cars for Illinois winters?",

@@ -14,7 +14,7 @@ const FAQS = [
   {
     question: "What kinds of cars do you look at?",
     answer:
-      "We look at any make and model. We especially like Japanese makes such as Subaru, Lexus, Honda, Acura, Mazda and Toyota. Whether we make an offer depends on the car, its condition and what we see in the local market.",
+      "We look at any make and model. Subaru, Lexus, Honda, Acura, Mazda and Toyota are the cars we buy most often. Whether we make an offer depends on the car, its condition and what we see in the local market.",
   },
   {
     question: "Can I trade in my car instead of selling it?",
@@ -146,12 +146,11 @@ export default function SellYourCarPage() {
           What We Buy
         </h2>
         <p className="mb-6">
-          We look at any make and model. Japanese makes are what we know best,
-          so Subaru, Lexus, Honda, Acura, Mazda and Toyota are the cars we
-          are most likely to want. A car with high mileage or a mechanical
-          problem is still worth sending us. Whether we make an offer depends
-          on the car and its condition, and we will tell you plainly if it is
-          not a fit for us.
+          We look at any make and model. Subaru, Lexus, Honda, Acura, Mazda
+          and Toyota are the cars we buy most often. A car with high mileage
+          or a mechanical problem is still worth sending us. Whether we make
+          an offer depends on the car and its condition. We will tell you
+          plainly if it is not a fit for us.
         </p>
 
         <h2 className="font-heading font-extrabold text-2xl text-brand-gray-900 mb-3">
