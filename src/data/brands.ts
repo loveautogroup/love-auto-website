@@ -185,26 +185,36 @@ export const BRANDS: BrandContent[] = [
     displayName: "Lexus",
     metaTitle: "Used Lexus Near Chicago | Villa Park, IL | Love Auto Group",
     metaDescription:
-      "Used Lexus RX 350, ES, IS and GX in the Chicago suburbs. Independent dealer in Villa Park, IL serving DuPage County. Free Carfax. (630) 359-3643.",
+      "Used Lexus ES, RX, GS and IS near Villa Park, IL. Mostly 2008 to 2015 models. No dealer fees. Free CARFAX on all vehicles. (630) 359-3643.",
     hero:
       "Used Lexus in the Chicago suburbs. Serving Villa Park and DuPage County. In business since 2014.",
     body: [
-      "Looking for a used Lexus in the Chicago suburbs? Love Auto Group is an independent used Lexus dealer in Villa Park, IL, central to DuPage County and the western suburbs. We've been buying and selling RX, ES, IS, and GX models since 2014. Lexus is one of the makes we specialize in, alongside Subaru, Acura, Honda, Toyota, and Mazda.",
+      "Looking for a used Lexus in the Chicago suburbs? Love Auto Group is an independent used Lexus dealer in Villa Park, IL, central to DuPage County and the western suburbs. We have been buying and selling Lexus since 2014.",
       "The Lexus RX is the most reliable mid-size luxury SUV ever built, and the ES is the closest thing to a Toyota Avalon wearing a tailored suit. Both are platforms that hold up well past 200,000 miles when serviced properly. That is why we keep them in regular rotation on our lot.",
-      "{{STOCK}} We focus on the 2010 to 2017 model years, where prices have come down from new but the cars still feel current inside. Most are in the 90,000 to 130,000 mile range, which on a Lexus is barely broken in. Buyers come to us from across the Chicago suburbs, including Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, Wheaton, Naperville, and Hinsdale, plus drive-ins from Chicago itself.",
-      "Every used Lexus on our lot has been carefully selected before it gets a price tag. We pull a free Carfax on every vehicle and review it before listing. We are a Carfax Advantage Dealer, and every vehicle comes with that report ready to pull before you ask.",
-      "The Lexus models we see most often: the RX 350 (third-generation 2010 to 2015 is the value sweet spot), the ES 350, the IS 250 and IS 300, and the occasional GX 460 for buyers who want a body-on-frame Lexus SUV with real off-road ability. If you are looking for a specific model or trim, call (630) 359-3643 and we will let you know when one lands.",
+      "{{STOCK}} Most of the Lexus we carry are 2008 to 2015 models with about 140,000 to 210,000 miles. Buyers come to us from across the Chicago suburbs. That includes Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, Wheaton, Naperville and Hinsdale. We also get drive-ins from Chicago itself.",
+      "Every used Lexus on our lot has been carefully selected before it gets a price tag. We pull a free Carfax on every vehicle and review it before listing. We are a Carfax Advantage Dealer. Every vehicle comes with that report ready to pull before you ask.",
+      "The Lexus models we carry most often are the ES, the RX, the GS and the IS. We also get the occasional LS, RC, GX and older SC. If you are looking for a specific model or trim, call (630) 359-3643 and we will let you know when one lands.",
     ],
     faqs: [
       {
+        question: "What does a used Lexus cost at Love Auto Group?",
+        answer:
+          "Most of the Lexus we carry are 2008 to 2015 models with about 140,000 to 210,000 miles. Cars we have in stock today are listed on this page with their prices. There are no dealer fees.",
+      },
+      {
+        question: "What if you do not have the Lexus I want right now?",
+        answer:
+          "Join the waitlist and tell us the model, years and budget you want. We will contact you when a matching car comes in.",
+      },
+      {
         question: "Are Lexus parts more expensive than Toyota parts?",
         answer:
-          "Some are, most are not. The drivetrain on a Lexus RX or ES is essentially identical to the Toyota Highlander or Avalon, so engine, transmission, suspension, and brake parts price the same. Where it gets pricier is interior trim, leather, and Lexus-specific exterior body panels. For routine service, a Lexus costs about the same as the equivalent Toyota.",
+          "Some are, most are not. The drivetrain on a Lexus RX or ES is essentially identical to the Toyota Highlander or Avalon, so engine, transmission, suspension and brake parts price the same. Where it gets pricier is interior trim, leather and Lexus-specific exterior body panels. For routine service, a Lexus costs about the same as the equivalent Toyota.",
       },
       {
         question: "How long do used Lexus RX 350s last?",
         answer:
-          "The RX 350 with the 2GR-FE 3.5L V6 routinely runs past 250,000 miles when serviced properly. It is the same engine family used in Toyota Highlanders and Camrys, just with better insulation and a nicer interior. We focus on third-gen 2010 to 2015 RX 350s in the 90,000 to 130,000 mile range, which on this platform is barely broken in.",
+          "The RX 350 with the 2GR-FE 3.5L V6 routinely runs past 250,000 miles when serviced properly. It is the same engine family used in Toyota Highlanders and Camrys, just with better insulation and a nicer interior.",
       },
       {
         question: "Is a used Lexus a good winter car?",
@@ -224,12 +234,12 @@ export const BRANDS: BrandContent[] = [
       {
         question: "Where can I buy a used Lexus in the Chicago suburbs?",
         answer:
-          "Love Auto Group at 735 N Yale Ave in Villa Park is an independent used Lexus dealer central to the western Chicago suburbs and DuPage County. We're a small specialist lot, not a franchise store, which means lower overhead and lower prices on the same drivetrains the franchise dealers sell. Buyers come to us regularly from Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, Wheaton, Naperville, and Hinsdale. Call (630) 359-3643 or browse current Lexus inventory below.",
+          "Love Auto Group at 735 N Yale Ave in Villa Park is an independent used Lexus dealer central to the western Chicago suburbs and DuPage County. We're a small specialist lot, not a franchise store, which means lower overhead and lower prices on the same drivetrains the franchise dealers sell. Buyers come to us regularly from Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, Wheaton, Naperville and Hinsdale. Call (630) 359-3643 or browse current Lexus inventory below.",
       },
       {
         question: "Independent vs franchise Lexus dealer in the Chicago suburbs?",
         answer:
-          "Franchise Lexus dealers in the Chicago suburbs (Westmont, Naperville, Schaumburg, Arlington Heights) carry L/Certified Pre-Owned inventory with a 161-point inspection and a manufacturer-backed warranty, which is the right call if you want a current-generation Lexus with factory backing. We're a smaller independent option focused on 2010 to 2017 RX, ES, IS, and GX models. Same drivetrains the franchise stores recondition, lower price point because we don't carry franchise overhead.",
+          "Franchise Lexus dealers in the Chicago suburbs (Westmont, Naperville, Schaumburg, Arlington Heights) carry L/Certified Pre-Owned inventory with a 161-point inspection and a manufacturer-backed warranty, which is the right call if you want a current-generation Lexus with factory backing. We're a smaller independent option. The Lexus we sell are mostly 2008 to 2015 ES, RX, GS and IS models. They have the same drivetrains the franchise stores sell, at a lower price because we don't carry franchise overhead.",
       },
     ],
     relatedLinks: [

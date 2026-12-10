@@ -105,10 +105,8 @@ export default async function ModelPage({
           </h1>
           <p className="mt-4 text-lg md:text-xl text-ink-300 max-w-3xl">
             Love Auto Group is an independent used car dealer at 735 N Yale
-            Ave, Unit A in Villa Park, IL, in business since 2014. Our sales
-            records for this lot go back to 2018, and in that time we have
-            sold {m.stats.soldSince2018} used {name}s. The ones we have sold
-            since 2024 were mostly {m.stats.typicalYears} models with{" "}
+            Ave, Unit A in Villa Park, IL, in business since 2014. Most of
+            the {name}s we carry are {m.stats.typicalYears} models with{" "}
             {m.stats.typicalMiles}. We charge no dealer fees. Every vehicle
             comes with a free CARFAX report. Call
             630-359-3643 or text 312-925-7520.
@@ -256,9 +254,9 @@ export default async function ModelPage({
             Want to see a {name}?
           </h2>
           <p className="text-ink-300 mb-6">
-            Stop in at 735 N Yale Ave, Unit A, or call 630-359-3643 or text
-            312-925-7520. Tue to Sat 2 to 6 PM, and other times by
-            appointment.
+            Stop in at 735 N Yale Ave, Unit A. You can also call
+            630-359-3643 or text 312-925-7520. Open Tue to Sat 2 to 6 PM.
+            Other times by appointment.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

@@ -5,6 +5,7 @@ import {
   FAQSchema,
 } from "@/components/StructuredData";
 import { SITE_CONFIG } from "@/lib/constants";
+import { MODEL_LANDINGS } from "@/data/modelLandings";
 import { TrackedPhoneLink } from "@/components/TrackedLink";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 import { lastUpdated, GUIDE_PATHS, GUIDE_FALLBACK_ISO } from "@/lib/lastUpdated";
@@ -46,7 +47,7 @@ const FAQS = [
   {
     question: "Is a used Subaru a good winter car for the Chicago suburbs?",
     answer:
-      "Yes. Chicago winters get unplowed side streets, salt slop, and the occasional foot of snow overnight. Subaru's symmetrical all-wheel drive runs full-time, sends power to all four wheels by default, and adjusts torque before the wheels slip. Combined with 8.7 inches of ground clearance on the Forester and Outback, the result is a car that handles a Chicago suburbs winter without drama. We sell more Foresters in November and December than any other month for exactly this reason.",
+      "Yes. Chicago winters get unplowed side streets, salt slop, and the occasional foot of snow overnight. Subaru's symmetrical all-wheel drive runs full-time, sends power to all four wheels by default, and adjusts torque before the wheels slip. Combined with 8.7 inches of ground clearance on the Forester and Outback, the result is a car that handles a Chicago suburbs winter without drama.",
   },
   {
     question: "Should I worry about Subaru head gasket failures?",
@@ -208,6 +209,12 @@ export default function UsedSubaruNearChicagoPage() {
             Trims to know: base, Premium (the value pick), Limited
             (leather, sunroof), and Touring (everything).
           </p>
+          <p>
+            <Link href="/used/subaru-forester/">
+              See the used Subaru Foresters on our lot now
+            </Link>
+            .
+          </p>
 
           <h3>Subaru Outback (2015 to 2018)</h3>
           <p>
@@ -218,6 +225,12 @@ export default function UsedSubaruNearChicagoPage() {
             to 27. The Outback is the right call for a buyer with a long
             commute on the toll roads.
           </p>
+          <p>
+            <Link href="/used/subaru-outback/">
+              See the used Subaru Outbacks on our lot now
+            </Link>
+            .
+          </p>
 
           <h3>Subaru Crosstrek (2014 to 2017)</h3>
           <p>
@@ -226,6 +239,12 @@ export default function UsedSubaruNearChicagoPage() {
             Ground clearance is 8.7 inches, the same as the Forester,
             which makes it more capable than its size suggests. The 2.0L
             four-cylinder is leisurely but reliable.
+          </p>
+          <p>
+            <Link href="/used/subaru-crosstrek/">
+              See the used Subaru Crosstreks on our lot now
+            </Link>
+            .
           </p>
 
           <h3>Subaru Legacy (2014 to 2018)</h3>
@@ -343,6 +362,21 @@ export default function UsedSubaruNearChicagoPage() {
                 </div>
               </Link>
             </li>
+            {MODEL_LANDINGS.filter((m) => m.brandSlug === "subaru").map((m) => (
+              <li key={m.slug}>
+                <Link
+                  href={`/used/${m.slug}/`}
+                  className="block bg-white border border-ink-200 p-4 hover:border-brand-red transition-colors"
+                >
+                  <div className="font-semibold text-brand-gray-900">
+                    Used {m.make} {m.model}
+                  </div>
+                  <div className="text-sm text-brand-gray-500 mt-0.5">
+                    Prices and what is on our lot now
+                  </div>
+                </Link>
+              </li>
+            ))}
             <li>
               <Link
                 href="/serving/dupage-county-il/"

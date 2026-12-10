@@ -4,6 +4,7 @@ import MakeLandingInventory from "@/components/MakeLandingInventory";
 import { TrackedPhoneLink } from "@/components/TrackedLink";
 import { BreadcrumbSchema, ItemListSchema } from "@/components/StructuredData";
 import { sampleInventory } from "@/data/inventory";
+import { MODEL_LANDINGS } from "@/data/modelLandings";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 import T from "@/components/T";
 
@@ -104,15 +105,36 @@ export default function MakeLandingPage({ content }: MakeLandingPageProps) {
             )}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {content.models.map((model) => (
-              <div key={model.name} className="flex gap-3">
-                <span className="font-bold text-brand-red text-lg shrink-0">›</span>
-                <div>
-                  <p className="font-semibold text-brand-gray-900">{model.name}</p>
-                  <p className="text-sm text-brand-gray-600">{model.pitch}</p>
+            {content.models.map((model) => {
+              // A model with its own page (/used/subaru-forester/ etc.) links
+              // there. Anna's Subaru finding: the model pages had almost no
+              // links pointing at them, so Google had little reason to rank them.
+              const landing = isBodyStyle
+                ? undefined
+                : MODEL_LANDINGS.find(
+                    (x) =>
+                      x.make.toLowerCase() === content.make.toLowerCase() &&
+                      x.modelMatch.test(model.name),
+                  );
+              return (
+                <div key={model.name} className="flex gap-3">
+                  <span className="font-bold text-brand-red text-lg shrink-0">›</span>
+                  <div>
+                    {landing ? (
+                      <Link
+                        href={`/used/${landing.slug}/`}
+                        className="font-semibold text-brand-red hover:underline"
+                      >
+                        Used {landing.make} {landing.model}
+                      </Link>
+                    ) : (
+                      <p className="font-semibold text-brand-gray-900">{model.name}</p>
+                    )}
+                    <p className="text-sm text-brand-gray-600">{model.pitch}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

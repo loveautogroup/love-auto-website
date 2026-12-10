@@ -19,6 +19,10 @@
  *     price is the only real price on record.
  *
  * These figures are a snapshot. Re-run the same pull before changing them.
+ *
+ * The sold counts (soldSince2018 / soldSince2024) are kept for reference
+ * only. Owner ruling 2026-12-10: no sales counts on the website. Pages show
+ * the typical years and miles of what we carry, never how many we sold.
  */
 
 export interface ModelFaq {
@@ -50,7 +54,7 @@ export interface ModelLanding {
 
 const townsFaq = (make: string, model: string): ModelFaq => ({
   question: `Do you sell used ${make} ${model}s to buyers from Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison and Wheaton?`,
-  answer: `Yes. Love Auto Group is at 735 N Yale Ave, Unit A in Villa Park, IL. Buyers regularly come to us from Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, and Wheaton, and most of those are a short drive. If you want to be sure a ${model} is here before you make the trip, call 630-359-3643 or text 312-925-7520.`,
+  answer: `Yes. Love Auto Group is at 735 N Yale Ave, Unit A in Villa Park, IL. Buyers regularly come to us from Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison and Wheaton. Most of those are a short drive. If you want to be sure a ${model} is here before you make the trip, call 630-359-3643 or text 312-925-7520.`,
 });
 
 const noFeesFaq: ModelFaq = {
@@ -75,7 +79,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     brandSlug: "subaru",
     title: "Used Subaru Forester Villa Park IL | Love Auto Group",
     description:
-      "Used Subaru Forester for sale near Villa Park, IL. We have sold 23 since 2018. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
+      "Used Subaru Forester for sale near Villa Park, IL. Mostly 2010 to 2018 models. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
     stats: {
       soldSince2018: 23,
       soldSince2024: 17,
@@ -84,14 +88,9 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     },
     faqs: [
       {
-        question: "How many used Subaru Foresters has Love Auto Group sold?",
-        answer:
-          "Our sales records for the Villa Park lot go back to 2018. Since then we have sold 23 used Subaru Foresters, 17 of them since the start of 2024.",
-      },
-      {
         question: "What does a used Subaru Forester cost at Love Auto Group?",
         answer:
-          "The Foresters we have sold since 2024 were mostly 2010 to 2018 models with about 145,000 to 180,000 miles. Cars we have in stock today are listed on this page. There are no dealer fees.",
+          "Most of the Foresters we carry are 2010 to 2018 models with about 145,000 to 180,000 miles. Cars we have in stock today are listed on this page with their prices. There are no dealer fees.",
       },
       {
         question: "Does a used Forester with high miles make sense?",
@@ -113,7 +112,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     brandSlug: "subaru",
     title: "Used Subaru Crosstrek Villa Park IL | Love Auto Group",
     description:
-      "Used Subaru Crosstrek (XV Crosstrek) for sale near Villa Park, IL. 22 sold since 2018. No dealer fees. Free CARFAX on all vehicles. 630-359-3643.",
+      "Used Subaru Crosstrek (XV Crosstrek) for sale near Villa Park, IL. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
     stats: {
       soldSince2018: 22,
       soldSince2024: 21,
@@ -122,14 +121,9 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     },
     faqs: [
       {
-        question: "How many used Subaru Crosstreks has Love Auto Group sold?",
-        answer:
-          "Our sales records for the Villa Park lot go back to 2018. Since then we have sold 22 used Subaru Crosstreks, counting the earlier XV Crosstrek name, and 21 of them since the start of 2024.",
-      },
-      {
         question: "What does a used Subaru Crosstrek cost at Love Auto Group?",
         answer:
-          "The Crosstreks we have sold since 2024 were mostly 2013 to 2017 models with about 135,000 to 170,000 miles. Cars we have in stock today are listed on this page. There are no dealer fees.",
+          "Most of the Crosstreks we carry are 2013 to 2017 models with about 135,000 to 170,000 miles. Cars we have in stock today are listed on this page with their prices. There are no dealer fees.",
       },
       {
         question: "Is the XV Crosstrek the same car as the Crosstrek?",
@@ -151,7 +145,7 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     brandSlug: "subaru",
     title: "Used Subaru Outback Villa Park IL | Love Auto Group",
     description:
-      "Used Subaru Outback for sale near Villa Park, IL. We have sold 18 since 2018. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
+      "Used Subaru Outback for sale near Villa Park, IL. Mostly 2013 to 2017 models. No dealer fees. Free CARFAX on all vehicles. Call 630-359-3643.",
     stats: {
       soldSince2018: 18,
       soldSince2024: 12,
@@ -160,19 +154,14 @@ export const MODEL_LANDINGS: ModelLanding[] = [
     },
     faqs: [
       {
-        question: "How many used Subaru Outbacks has Love Auto Group sold?",
-        answer:
-          "Our sales records for the Villa Park lot go back to 2018. Since then we have sold 18 used Subaru Outbacks, 12 of them since the start of 2024.",
-      },
-      {
         question: "What does a used Subaru Outback cost at Love Auto Group?",
         answer:
-          "The Outbacks we have sold since 2024 were mostly 2013 to 2017 models with about 135,000 to 200,000 miles. Cars we have in stock today are listed on this page. There are no dealer fees.",
+          "Most of the Outbacks we carry are 2013 to 2017 models with about 135,000 to 200,000 miles. Cars we have in stock today are listed on this page with their prices. There are no dealer fees.",
       },
       {
         question: "Outback or Forester?",
         answer:
-          "Both have all-wheel drive. The Outback is longer and has more cargo room, and it rides more like a wagon. The Forester is taller, with a more upright seating position and a boxier back end. Come drive both if you can, since the seating position is the main difference people notice.",
+          "Both have all-wheel drive. The Outback is longer and has more cargo room. It rides more like a wagon. The Forester is taller, with a more upright seating position and a boxier back end. Come drive both if you can, since the seating position is the main difference people notice.",
       },
       noFeesFaq,
       townsFaq("Subaru", "Outback"),

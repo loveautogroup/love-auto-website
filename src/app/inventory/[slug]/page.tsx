@@ -23,6 +23,7 @@ import VDPVinSignal from "@/components/VDPVinSignal";
 import VDPTracker from "@/components/VDPTracker";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 import { BRANDS } from "@/data/brands";
+import { MODEL_LANDINGS } from "@/data/modelLandings";
 import T from "@/components/T";
 import {
   VDPLivePrice,
@@ -160,6 +161,17 @@ export default async function VehicleDetailPage({
     (b) => b.displayName.toLowerCase() === vehicle.make.toLowerCase(),
   );
 
+  // The model's own page (/used/subaru-forester/ etc.), when we have one. It
+  // sits between the brand page and the car in the breadcrumb, so every
+  // Forester, Crosstrek or Outback page links to its model page. Anna's
+  // finding: Subaru searches see us at spots 8-9 with no clicks.
+  const modelLanding = MODEL_LANDINGS.find(
+    (x) =>
+      x.make.toLowerCase() === vehicle.make.toLowerCase() &&
+      typeof vehicle.model === "string" &&
+      x.modelMatch.test(vehicle.model.trim()),
+  );
+
   // Prices render EXACTLY as priced (supersedes E3's floor — see VDPLivePrice).
   const priceHasCents = Math.round(vehicle.price * 100) % 100 !== 0;
   const formattedPrice = new Intl.NumberFormat("en-US", {
@@ -269,6 +281,9 @@ export default async function VehicleDetailPage({
           ...(brand
             ? [{ name: `Used ${brand.displayName}`, url: `https://www.loveautogroup.net/brands/${brand.slug}/` }]
             : []),
+          ...(modelLanding
+            ? [{ name: `Used ${modelLanding.make} ${modelLanding.model}`, url: `https://www.loveautogroup.net/used/${modelLanding.slug}/` }]
+            : []),
           {
             name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
             url: `https://www.loveautogroup.net/inventory/${vehicle.slug}/`,
@@ -320,6 +335,9 @@ export default async function VehicleDetailPage({
         trail={[
           ...(brand
             ? [{ label: `Used ${brand.displayName}`, href: `/brands/${brand.slug}/` }]
+            : []),
+          ...(modelLanding
+            ? [{ label: `Used ${modelLanding.model}`, href: `/used/${modelLanding.slug}/` }]
             : []),
           { label: `${vehicle.year} ${vehicle.make} ${vehicle.model}` },
         ]}
