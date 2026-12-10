@@ -37,6 +37,7 @@ import {
   DEALER,
   type FeedVehicle,
 } from "../../_lib/feed";
+import { rewritePhotoHost } from "../../../shared/photoHost";
 
 interface Env {
   MERCHANDISING: KVNamespace;
@@ -154,7 +155,18 @@ function renderVehicleAdsCsv(vehicles: FeedVehicle[]): string {
   ];
 
   const rows = vehicles.map((v) => {
-    const photos = v.photos ?? [];
+    // RAW PHOTOS ONLY (owner, 2026-12-10, applying for Vehicle Ads).
+    // fetchInventory() puts the branded baked hero in slot 0 for every
+    // feed. Google's vehicle ads image policy bans logos, dealer names,
+    // contact info and promotional overlays, which is exactly what the
+    // bake adds, so this feed drops it and leads with the raw hero.
+    // Every other feed keeps the branded photo.
+    const bakedUrl = v.bakedHeroUrl
+      ? rewritePhotoHost(v.bakedHeroUrl) ?? v.bakedHeroUrl
+      : null;
+    const photos = (v.photos ?? []).filter(
+      (p) => p.url !== bakedUrl && p.url !== v.bakedHeroUrl
+    );
     const heroUrl = photos[0]?.url ?? "";
     const additional = photos
       .slice(1, 1 + MAX_ADDITIONAL_IMAGES)
