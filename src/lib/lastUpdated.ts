@@ -17,9 +17,34 @@ export interface LastUpdated {
   date: Date;
 }
 
+let shallowCache: boolean | undefined;
+
+/**
+ * Cloudflare Pages builds from a depth-1 clone. There, `git log -1 -- <file>`
+ * answers with the one commit it has, so every file looks changed on the day
+ * of the latest push (the sitemap showed both guides "changed" on 2026-12-10
+ * when their last real change was 2026-12-07). Treat a shallow clone as "no
+ * history" and use the fallback date instead.
+ */
+function isShallowClone(): boolean {
+  if (shallowCache !== undefined) return shallowCache;
+  try {
+    shallowCache =
+      execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+        timeout: 5000,
+      }).trim() !== "false";
+  } catch {
+    shallowCache = true;
+  }
+  return shallowCache;
+}
+
 export function lastUpdated(repoRelativePath: string, fallbackIso: string): LastUpdated {
   let iso = fallbackIso;
   try {
+    if (isShallowClone()) throw new Error("shallow clone: no per-file history");
     const out = execFileSync(
       "git",
       ["log", "-1", "--format=%cs", "--", repoRelativePath],
@@ -43,5 +68,9 @@ export const GUIDE_PATHS = {
   lexus: "src/app/buying-guides/used-lexus-dupage-county/page.tsx",
 } as const;
 
-/** Last date the guide copy was confirmed, used only when git is unavailable. */
-export const GUIDE_FALLBACK_ISO = "2026-10-13";
+/**
+ * Last date the guide copy changed, used whenever git history is unavailable,
+ * which includes every Cloudflare Pages build (depth-1 clone). Bump it in the
+ * same commit as any real change to either guide's copy.
+ */
+export const GUIDE_FALLBACK_ISO = "2026-12-07";

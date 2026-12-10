@@ -142,7 +142,9 @@ const KNOWN_DEAD_SLUGS = new Set<string>([
 export interface IndexableVehicle {
   slug: string;
   vin: string;
-  lastModified: Date;
+  /** Day the car went into stock. Absent when unknown: the sitemap then
+   *  leaves <lastmod> out rather than claiming "changed today". */
+  lastModified?: Date;
   heroImageUrl?: string;
 }
 
@@ -150,7 +152,7 @@ export interface IndexableVehicle {
  * The single, protected list of vehicles that should be publicly indexed —
  * union of seed-known slugs and the live DMS list, filtered to
  * INDEXABLE_STATUSES, KNOWN_DEAD_SLUGS, and the KV hidden overlay.
- * lastModified prefers DMS dateInStock when available. Soft-fails to
+ * lastModified is the DMS dateInStock, or absent when unknown. Soft-fails to
  * seed-only on a DMS error — never throws.
  *
  * Found in the website audit: sitemap-vehicles.xml used to read
@@ -187,7 +189,7 @@ export async function resolveIndexableVehicles(): Promise<IndexableVehicle[]> {
     bySlug.set(v.slug, {
       slug: v.slug,
       vin: v.vin,
-      lastModified: new Date(),
+      lastModified: undefined,
       heroImageUrl: v.images?.[0],
     });
   }
@@ -195,7 +197,7 @@ export async function resolveIndexableVehicles(): Promise<IndexableVehicle[]> {
     if (!INDEXABLE_STATUSES.has(v.status)) continue;
     if (KNOWN_DEAD_SLUGS.has(v.slug)) continue;
     if (hiddenVins.has(v.vin.toUpperCase())) continue;
-    let stamp = new Date();
+    let stamp: Date | undefined;
     if (v.dateInStock) {
       const d = new Date(v.dateInStock);
       if (!isNaN(d.getTime())) stamp = d;
@@ -209,6 +211,37 @@ export async function resolveIndexableVehicles(): Promise<IndexableVehicle[]> {
   }
 
   return Array.from(bySlug.values());
+}
+
+/**
+ * When the lot last changed: the newest of every car's in-stock date and sale
+ * date. The public feed carries recently sold cars too, so a sale moves this
+ * date the same way an arrival does. Pages that list cars (home, inventory,
+ * make and model pages) use it as their sitemap <lastmod>.
+ *
+ * Returns undefined when the feed can't be read, so the sitemap leaves
+ * <lastmod> out instead of stamping the build time on every page, which
+ * teaches Google to ignore the dates (owner asked for real dates, 2026-12-10).
+ */
+export async function latestInventoryChange(): Promise<Date | undefined> {
+  let live: SyncedVehicle[] = [];
+  try {
+    live = await fetchDmsInventory();
+  } catch {
+    return undefined;
+  }
+  // A date more than a day ahead is bad data, not a change.
+  const ceiling = Date.now() + 24 * 60 * 60 * 1000;
+  let newest: number | undefined;
+  for (const v of live) {
+    for (const raw of [v.dateInStock, v.soldDate]) {
+      if (!raw) continue;
+      const t = new Date(raw).getTime();
+      if (isNaN(t) || t > ceiling) continue;
+      if (newest === undefined || t > newest) newest = t;
+    }
+  }
+  return newest === undefined ? undefined : new Date(newest);
 }
 
 interface DmsPhoto {

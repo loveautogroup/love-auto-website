@@ -41,7 +41,7 @@
  */
 
 import type { MetadataRoute } from "next";
-import { resolveIndexableVehicles } from "@/lib/dmsInventory";
+import { resolveIndexableVehicles, latestInventoryChange } from "@/lib/dmsInventory";
 import { lastUpdated, GUIDE_PATHS, GUIDE_FALLBACK_ISO } from "@/lib/lastUpdated";
 
 // Required for static export.
@@ -56,67 +56,73 @@ import {
 const BASE = "https://www.loveautogroup.net";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  // <lastmod> policy (2026-12-10): a date only where we know it. Pages that
+  // list cars carry the day the lot last changed (an arrival or a sale).
+  // Every other page leaves <lastmod> out. Before this, 44 URLs carried the
+  // build time, so every build claimed every page changed "today", and Google
+  // learns to ignore a sitemap whose dates are always today. The build runs
+  // from a depth-1 clone, so per-file git dates aren't available either.
+  const lot = await latestInventoryChange();
 
   // ── Static marketing/info pages ──────────────────────────────────
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${BASE}/`,                       lastModified: now, changeFrequency: "daily",   priority: 1.0 },
-    { url: `${BASE}/inventory/`,             lastModified: now, changeFrequency: "daily",   priority: 0.9 },
-    { url: `${BASE}/financing/`,             lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/about/`,                 lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/faq/`,                   lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/contact/`,               lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/book-a-visit/`,          lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/sell-your-car/`,         lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/waitlist/`,              lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/reviews/`,               lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/privacy-policy/`,        lastModified: now, changeFrequency: "yearly",  priority: 0.2 },
-    { url: `${BASE}/terms/`,                 lastModified: now, changeFrequency: "yearly",  priority: 0.2 },
+    { url: `${BASE}/`,                       lastModified: lot, changeFrequency: "daily",   priority: 1.0 },
+    { url: `${BASE}/inventory/`,             lastModified: lot, changeFrequency: "daily",   priority: 0.9 },
+    { url: `${BASE}/financing/`,             changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/about/`,                 changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/faq/`,                   changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/contact/`,               changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/book-a-visit/`,          changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/sell-your-car/`,         changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/waitlist/`,              changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/reviews/`,               changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/privacy-policy/`,        changeFrequency: "yearly",  priority: 0.2 },
+    { url: `${BASE}/terms/`,                 changeFrequency: "yearly",  priority: 0.2 },
   ];
 
   // ── SEO landing pages — make + body style + service area + Carfax ──
   const landingPages: MetadataRoute.Sitemap = [
     // Makes — independent dealer positioning
-    { url: `${BASE}/inventory/used-subaru/`,   lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${BASE}/inventory/used-lexus/`,    lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${BASE}/inventory/used-acura/`,    lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${BASE}/inventory/used-mazda/`,    lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${BASE}/inventory/used-honda/`,    lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
+    { url: `${BASE}/inventory/used-subaru/`,   lastModified: lot, changeFrequency: "weekly",  priority: 0.8 },
+    { url: `${BASE}/inventory/used-lexus/`,    lastModified: lot, changeFrequency: "weekly",  priority: 0.8 },
+    { url: `${BASE}/inventory/used-acura/`,    lastModified: lot, changeFrequency: "weekly",  priority: 0.8 },
+    { url: `${BASE}/inventory/used-mazda/`,    lastModified: lot, changeFrequency: "weekly",  priority: 0.8 },
+    { url: `${BASE}/inventory/used-honda/`,    lastModified: lot, changeFrequency: "weekly",  priority: 0.8 },
     // Body styles
-    { url: `${BASE}/inventory/used-suvs/`,     lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/inventory/used-sedans/`,   lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/inventory/used-suvs/`,     lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/inventory/used-sedans/`,   lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
     // Brand landing pages — short-form variants at /brands/{slug}/, content
     // from Mark's 5-brand rewrite (task #19). Distinct from the longer-form
     // /inventory/used-{slug}/ pages above. /brands/ is the parent index hub.
-    { url: `${BASE}/brands/`,                  lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/brands/honda/`,            lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/brands/subaru/`,           lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/brands/lexus/`,            lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/brands/acura/`,            lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/brands/mazda/`,            lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE}/brands/toyota/`,           lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/`,                  changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/honda/`,            lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/subaru/`,           lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/lexus/`,            lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/acura/`,            lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/mazda/`,            lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/brands/toyota/`,           lastModified: lot, changeFrequency: "weekly",  priority: 0.7 },
     // Service areas — adjacent towns within 10 miles
-    { url: `${BASE}/serving/lombard-il/`,         lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/elmhurst-il/`,        lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/oak-brook-il/`,       lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/glen-ellyn-il/`,      lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/addison-il/`,         lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/lombard-il/`,         lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/elmhurst-il/`,        lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/oak-brook-il/`,       lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/glen-ellyn-il/`,      lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/addison-il/`,         lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
     // 2026-07-27 (Anna gap-zone) — these four town pages have existed in
     // SERVICE_AREAS and built fine, but were never listed here. GSC URL
     // Inspection reported all four as "URL is unknown to Google": never
     // discovered, never crawled, zero impressions. Sitemap omission was the
     // only cause. Wheaton alone is a 53k-population town.
-    { url: `${BASE}/serving/wheaton-il/`,         lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/westmont-il/`,        lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/lisle-il/`,           lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/serving/downers-grove-il/`,   lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/wheaton-il/`,         lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/westmont-il/`,        lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/lisle-il/`,           lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/serving/downers-grove-il/`,   lastModified: lot, changeFrequency: "monthly", priority: 0.7 },
     // County hub — 2026-05-02, closes the AEO Q4 gap (every engine missed
     // us on "best used car dealer in DuPage County")
-    { url: `${BASE}/serving/dupage-county-il/`,   lastModified: now, changeFrequency: "weekly",  priority: 0.85 },
+    { url: `${BASE}/serving/dupage-county-il/`,   changeFrequency: "weekly",  priority: 0.85 },
     // Buying guides — 2026-05-02, closes the AEO Q5 / Q6 gaps (every
     // engine surfaces only franchise dealers on Subaru-near-Chicago and
     // Lexus-in-Chicago-suburbs queries)
-    { url: `${BASE}/buying-guides/`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/buying-guides/`, changeFrequency: "monthly", priority: 0.7 },
     // Only these two guides exist under src/app/buying-guides/ (checked
     // 2026-11-12). lastModified is the real git date of each guide, not "now".
     { url: `${BASE}/buying-guides/used-subaru-near-chicago/`,  lastModified: lastUpdated(GUIDE_PATHS.subaru, GUIDE_FALLBACK_ISO).date, changeFrequency: "monthly", priority: 0.8 },
@@ -124,16 +130,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 2026-05-05 — closes the AEO Q8 gap (engines were returning JDM importers
     // for "used car dealer near Chicago" instead of independent US-market dealers)
     // Differentiator landing
-    { url: `${BASE}/free-carfax-villa-park/`,  lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/free-carfax-villa-park/`,  changeFrequency: "monthly", priority: 0.7 },
     // Geo keyword landing — "used cars villa park il" cluster (pos 12.3, 360 imp)
     // Created 2026-06-03. Targets: "used cars villa park il", "used cars villa park",
     // "villa park car dealerships", "villa park dealership". Exact-match URL
     // mirrors Premium Motors' title-tag strategy that holds #1-2 for this cluster.
-    { url: `${BASE}/used-cars-villa-park-il/`, lastModified: now, changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/used-cars-villa-park-il/`, lastModified: lot, changeFrequency: "weekly",  priority: 0.9 },
     // Model landing pages (/used/{make}-{model}/), grounded in our sales history.
-    { url: `${BASE}/used/subaru-forester/`,  lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/used/subaru-crosstrek/`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/used/subaru-outback/`,   lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/used/subaru-forester/`,  lastModified: lot, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/used/subaru-crosstrek/`, lastModified: lot, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/used/subaru-outback/`,   lastModified: lot, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   // ── Per-vehicle VDPs ─────────────────────────────────────────────
@@ -187,7 +193,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // a page's <head> is unavailable to the crawler for any reason.
   const spanishPages: MetadataRoute.Sitemap = LOCALIZED_PATHS.map((path) => ({
     url: `${BASE}${toSpanishPath(path)}`,
-    lastModified: now,
+    // LOCALIZED_PATHS is the homepage plus /inventory, both of which list cars.
+    lastModified: lot,
     changeFrequency: "daily" as const,
     priority: 0.9,
     alternates: {
