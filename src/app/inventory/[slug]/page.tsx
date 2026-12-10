@@ -22,6 +22,7 @@ import VDPTextUsLink from "@/components/VDPTextUsLink";
 import VDPVinSignal from "@/components/VDPVinSignal";
 import VDPTracker from "@/components/VDPTracker";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
+import { BRANDS } from "@/data/brands";
 import T from "@/components/T";
 import {
   VDPLivePrice,
@@ -151,6 +152,14 @@ export default async function VehicleDetailPage({
   // it is not for sale, so nothing on the page may invite a purchase.
   const isSold = vehicle.status === "sold";
 
+  // The make's brand page (/brands/subaru/ etc.), when we have one. It goes in
+  // the breadcrumb so every car page links to its brand page: Anna's 12-07
+  // report had /brands/subaru/ at spots 8-9 for Subaru searches near
+  // Countryside, and internal links are what move a page onto page 1.
+  const brand = BRANDS.find(
+    (b) => b.displayName.toLowerCase() === vehicle.make.toLowerCase(),
+  );
+
   // Prices render EXACTLY as priced (supersedes E3's floor — see VDPLivePrice).
   const priceHasCents = Math.round(vehicle.price * 100) % 100 !== 0;
   const formattedPrice = new Intl.NumberFormat("en-US", {
@@ -257,6 +266,9 @@ export default async function VehicleDetailPage({
         items={[
           { name: "Home", url: "https://www.loveautogroup.net/" },
           { name: "Inventory", url: "https://www.loveautogroup.net/inventory/" },
+          ...(brand
+            ? [{ name: `Used ${brand.displayName}`, url: `https://www.loveautogroup.net/brands/${brand.slug}/` }]
+            : []),
           {
             name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
             url: `https://www.loveautogroup.net/inventory/${vehicle.slug}/`,
@@ -305,7 +317,12 @@ export default async function VehicleDetailPage({
       {/* Breadcrumb */}
       <SiteBreadcrumb
         includeInventory
-        trail={[{ label: `${vehicle.year} ${vehicle.make} ${vehicle.model}` }]}
+        trail={[
+          ...(brand
+            ? [{ label: `Used ${brand.displayName}`, href: `/brands/${brand.slug}/` }]
+            : []),
+          { label: `${vehicle.year} ${vehicle.make} ${vehicle.model}` },
+        ]}
       />
 
       {/* pb-32 on mobile gives clearance for the fixed Call/Text/Calc bar
@@ -390,9 +407,6 @@ export default async function VehicleDetailPage({
                     </svg>
                     <span className="text-xs font-semibold text-green-800">
                       <T path={["vdpChrome", "noDealerFees"]} />
-                    </span>
-                    <span className="text-xs text-green-700">
-                      {" "}<T path={["vdpChrome", "noDealerFeesSuffix"]} />
                     </span>
                   </div>
                 )}

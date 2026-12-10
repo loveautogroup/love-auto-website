@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees. Only tax and registration. Free CARFAX on all vehicles.",
+    "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees. Free CARFAX on all vehicles.",
   keywords: [
     "used cars Villa Park IL",
     "used car dealership Villa Park",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Love Auto Group | Used Car Dealership in Villa Park, IL",
     description:
-      "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees. Only tax and registration. Free CARFAX on all vehicles.",
+      "Used car dealer in Villa Park, IL. Subaru, Lexus, Honda, Acura and Mazda. No dealer fees. Free CARFAX on all vehicles.",
     url: "https://www.loveautogroup.net",
     siteName: "Love Auto Group",
     locale: "en_US",

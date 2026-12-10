@@ -121,7 +121,7 @@ export default function BookAVisitPage() {
             </div>
 
             <ul className="text-sm text-brand-gray-700 space-y-2 border-l-2 border-brand-red pl-4">
-              <li>No dealer fees. Only tax and registration.</li>
+              <li>No dealer fees.</li>
               <li>Free CARFAX on all vehicles.</li>
             </ul>
           </aside>

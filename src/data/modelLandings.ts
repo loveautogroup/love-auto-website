@@ -56,7 +56,7 @@ const townsFaq = (make: string, model: string): ModelFaq => ({
 const noFeesFaq: ModelFaq = {
   question: "Do you charge dealer fees?",
   answer:
-    "No. We charge no dealer fees. You pay the price on the car plus the Illinois tax, title, and license charges that the state requires.",
+    "No. We charge no dealer fee, doc fee or prep fee. If a charge ever shows up on your paperwork that nobody explained to you first, stop and ask.",
 };
 
 const waitlistFaq = (model: string, article: "a" | "an"): ModelFaq => ({

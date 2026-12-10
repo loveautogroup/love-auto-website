@@ -32,7 +32,7 @@ const faqs = [
   {
     question: "Do you charge dealer fees?",
     answer:
-      "No. We do not add a doc fee or any other dealer fee. On top of the listed price you pay only tax and registration.",
+      "No. We do not add a doc fee or any other dealer fee.",
   },
   {
     question: "Can I use my own bank or credit union?",
@@ -62,7 +62,7 @@ const faqs = [
   {
     question: "How do you price your vehicles?",
     answer:
-      "We price every car against what similar cars are selling for in the area, and the price is listed on every car's page. There are no dealer fees and no hidden charges. On top of that price you pay only tax and registration.",
+      "We price every car against what similar cars are selling for in the area, and the price is listed on every car's page. There are no dealer fees and no hidden charges.",
   },
   {
     question: "Can I buy a vehicle online and have it delivered?",

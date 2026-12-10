@@ -301,12 +301,16 @@ export const translations = {
         // held back until Diane reviews it — a claim about competitors' fees
         // is a materially higher advertising bar than a claim about ours.
         //
+        // Owner 2026-11-11 and 2026-12-10: never add "you pay the price plus tax,
+        // title and license" (or "only tax and registration"). "No dealer
+        // fees" stands on its own.
+        //
         // No dollar figures for title/registration on purpose: those are set
         // by the state and change, and a hardcoded number in copy is exactly
         // the drift that put a stale tax rate on printed forms for months.
         feesQ: "Are there any dealer fees on this {model}?",
         feesA:
-          "No. We charge no dealer fee, no doc fee, and no prep fee — on this {model} or anything else on the lot. The advertised price is the price of the car. On top of it you pay Illinois sales tax, title, and registration, which are set by the state and go to the Secretary of State, not to us. If a charge ever shows up on your paperwork that nobody explained to you first, stop and ask.",
+          "No. We charge no dealer fee, doc fee or prep fee on this {model} or anything else on the lot. If a charge ever shows up on your paperwork that nobody explained to you first, stop and ask.",
         locationQ: "Where can I see this {model} in person?",
         locationA:
           "We're at 735 N Yale Ave, Unit A, Villa Park, IL 60181 — easy to reach from Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison, and the broader DuPage County area. Test drives are walk-in friendly during business hours (Tuesday through Saturday, 2 to 6 PM), and appointments are available outside of office hours; call (630) 359-3643 to confirm the vehicle is on the lot before you head over.",
@@ -548,7 +552,7 @@ export const translations = {
       inspectedTitle: "Free CARFAX Report",
       inspectedSub: "Accident & service history available",
       reconditionedTitle: "No Dealer Fees",
-      reconditionedSub: "Only tax and registration",
+      reconditionedSub: "No doc fee. No prep fee.",
       cleanTitleTitle: "Clean Title",
       cleanTitleSub: "Title status from our records",
       vin: "VIN",
@@ -610,7 +614,6 @@ export const translations = {
     vdpChrome: {
       conditionNotes: "Condition notes",
       noDealerFees: "No dealer fees",
-      noDealerFeesSuffix: "— only tax and registration",
       shipsAnywhere: "Ships anywhere in the U.S.",
       nationwideDelivery: "Nationwide delivery available",
       call: "Call",
@@ -969,7 +972,7 @@ export const translations = {
           "Este {model} tiene un precio de {price}. Trabajamos con varios prestamistas, incluyendo opciones para compradores con crédito imperfecto. Nuestra calculadora rápida en esta página muestra los pagos mensuales según el pago inicial, el plazo y el nivel de crédito — o visítenos y hacemos una aprobación real en unos 15 minutos.",
         feesQ: "¿Hay cargos de concesionario en este {model}?",
         feesA:
-          "No. No cobramos cargos de concesionario, ni de documentación, ni de preparación — ni en este {model} ni en ningún otro vehículo del lote. El precio anunciado es el precio del auto. Además de eso, usted paga el impuesto sobre la venta de Illinois, el título y la placa, que fija el estado y se pagan a la Secretaría de Estado, no a nosotros. Si alguna vez aparece un cargo en su documentación que nadie le explicó antes, deténgase y pregunte.",
+          "No. No cobramos cargos de concesionario, ni de documentación, ni de preparación — ni en este {model} ni en ningún otro vehículo del lote. Si alguna vez aparece un cargo en su documentación que nadie le explicó antes, deténgase y pregunte.",
         locationQ: "¿Dónde puedo ver este {model} en persona?",
         locationA:
           "Estamos en 735 N Yale Ave, Unit A, Villa Park, IL 60181 — de fácil acceso desde Lombard, Elmhurst, Oak Brook, Glen Ellyn, Addison y el área del condado de DuPage. Las pruebas de manejo no requieren cita durante el horario de atención (martes a sábado, de 2 a 6 PM), y hay citas disponibles fuera del horario de oficina; llame al (630) 359-3643 para confirmar que el vehículo está en el lote antes de venir.",
@@ -1209,7 +1212,7 @@ export const translations = {
       inspectedTitle: "Reporte Carfax Gratis",
       inspectedSub: "Historial de accidentes y servicio disponible",
       reconditionedTitle: "Sin Cargos de Concesionario",
-      reconditionedSub: "Solo impuestos y registro",
+      reconditionedSub: "Sin cargo de documentación ni de preparación.",
       cleanTitleTitle: "Título Limpio",
       cleanTitleSub: "Estado del título según nuestros registros",
       vin: "VIN",
@@ -1269,7 +1272,6 @@ export const translations = {
     vdpChrome: {
       conditionNotes: "Notas de condición",
       noDealerFees: "Sin cuotas del concesionario",
-      noDealerFeesSuffix: "— solo impuestos y registro",
       shipsAnywhere: "Enviamos a cualquier parte de EE. UU.",
       nationwideDelivery: "Entrega a nivel nacional disponible",
       call: "Llamar",

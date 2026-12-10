@@ -165,7 +165,6 @@ export default function SellYourCarPage() {
             <strong>Trade in.</strong> If you are buying a car from our lot,
             the value of your trade goes toward the price of the car you
             choose, and it all happens in one visit. We charge no dealer fees.
-            Buyers pay only tax and registration on top of the price.
           </li>
           <li>
             <strong>Sell outright.</strong> If you only want to sell, we can
