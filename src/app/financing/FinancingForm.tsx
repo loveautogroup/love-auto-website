@@ -13,7 +13,8 @@
  * IMPORTANT LEGAL NOTES (Diane):
  *   - FCRA credit authorization checkbox is REQUIRED (mirrors the
  *     DealerCenter (a)/(b)/(c) authorization language).
- *   - TCPA consent for SMS is REQUIRED (explicit opt-in checkbox).
+ *   - TCPA consent for SMS is OPTIONAL since 2026-12-12 (owner; carriers
+ *     reject a forced box). Unticked sends consents.textUpdates=false.
  *   - Privacy notice acknowledgment REQUIRED (ECOA / GLBA).
  *   - The DMS endpoint logs IP + user-agent as the consent audit trail.
  */
@@ -1271,13 +1272,12 @@ export default function FinancingForm() {
         <label className="flex items-start gap-2 text-xs text-brand-gray-700 leading-relaxed">
           <input
             type="checkbox"
-            required
             checked={values.tcpaConsent}
             onChange={(e) => update("tcpaConsent", e.target.checked)}
             className="w-4 h-4 mt-0.5 shrink-0"
           />
           <span>
-            <span className="font-semibold">Text message consent (required):</span>{" "}
+            <span className="font-semibold">Text message consent (optional):</span>{" "}
             {CONSENT_LANGUAGE[CONSENT_VERSION].tcpa_sms}
           </span>
         </label>

@@ -18,7 +18,7 @@ export default function TermsPage() {
           </h1>
           <span className="mt-4 inline-block w-12 h-[3px] bg-brand-red" aria-hidden="true" />
           <p className="mt-5 text-base sm:text-lg text-ink-300">
-            Last updated: April 17, 2026
+            Last updated: December 12, 2026
           </p>
         </div>
       </section>
@@ -53,11 +53,11 @@ export default function TermsPage() {
             frequently. All vehicles are subject to prior sale.
           </p>
           <p>
-            Prices displayed on this website do not include tax, title,
-            registration, or documentation fees unless explicitly stated. The
-            final purchase price will be determined at the time of sale and may
-            differ from the listed price due to applicable fees, promotions, or
-            corrections.
+            Prices displayed on this website do not include tax, title or
+            registration unless explicitly stated. We do not charge dealer fees
+            or documentation fees. The final purchase price will be determined
+            at the time of sale and may differ from the listed price due to
+            applicable government fees, promotions or corrections.
           </p>
           <p>
             Listings on this website do not constitute a binding offer to sell
@@ -80,6 +80,41 @@ export default function TermsPage() {
             this website are preliminary estimates only. Final offers are
             contingent on in-person inspection of the vehicle and may differ from
             any online estimates.
+          </p>
+
+          <h2 id="text-messages" className="mt-10 mb-4">Text Messages</h2>
+          <p>
+            {SITE_CONFIG.name} texts customers from our store number,{" "}
+            {SITE_CONFIG.phone}. We text you about the inquiry you sent us: a
+            vehicle you asked about, an appointment, paperwork or your
+            purchase. If you also agreed to receive offers, we may send
+            occasional texts about vehicles we think you would like and
+            special offers.
+          </p>
+          <p>
+            We text you only after you contact us first. Offer texts go only
+            to people who checked the text message consent box on our website
+            or replied YES when we asked by text. Consent is not a condition of
+            buying any vehicle or service. We never buy phone lists.
+          </p>
+          <p>
+            Message frequency varies. Message and data rates may apply.
+          </p>
+          <p>
+            To stop texts, reply STOP to any message. We will send one text to
+            confirm and then no more. You can also tell us another way, such as
+            calling {SITE_CONFIG.phone}. To start again, reply START. For help,
+            reply HELP or call {SITE_CONFIG.phone}.
+          </p>
+          <p>
+            Wireless carriers are not liable for delayed or undelivered
+            messages.
+          </p>
+          <p>
+            We never sell or share your mobile number or your text message
+            consent with anyone for their own marketing. Read our{" "}
+            <a href="/privacy-policy/">Privacy Policy</a> to learn how we
+            handle your information.
           </p>
 
           <h2 className="mt-10 mb-4">Intellectual Property</h2>

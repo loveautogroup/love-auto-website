@@ -20,7 +20,9 @@ import { trackFormSubmit, trackLeadContact } from "@/lib/analytics";
  *
  * Honeypot: hidden 'honeypot' field. Bots fill it; humans don't see it.
  *   The DMS silently accepts and drops honeypot-flagged submissions (200, no row).
- * TCPA: marketingOptIn checkbox required by schema.
+ * TCPA: the text consent box is OPTIONAL (owner, 2026-12-12; carriers reject
+ *   a forced box). marketingOptIn=false still sends the inquiry; the DMS
+ *   stores it as "not opted in" and offer texts never go to that person.
  *
  * Phone normalization: user may type any US format; we normalize to E.164
  *   (+1XXXXXXXXXX) before sending so the DMS regex validates cleanly.
@@ -143,11 +145,6 @@ export default function LeadForm({
       setError(t.leadForm.errPhone);
       return;
     }
-    if (!values.marketingOptIn) {
-      setError(t.leadForm.errConsent);
-      return;
-    }
-
     setSubmitting(true);
     setError(null);
 
@@ -363,7 +360,6 @@ export default function LeadForm({
       <label className="flex items-start gap-2 text-xs text-brand-gray-700 cursor-pointer select-none">
         <input
           type="checkbox"
-          required
           className="mt-0.5 h-4 w-4 border-brand-gray-300 text-brand-red focus:ring-brand-red"
           checked={values.marketingOptIn}
           onChange={(e) => update("marketingOptIn", e.target.checked)}

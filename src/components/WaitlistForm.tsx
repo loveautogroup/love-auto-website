@@ -75,7 +75,6 @@ export default function WaitlistForm() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setErr(w.needEmail);
     const e164 = toE164(phone);
     if (!e164) return setErr(w.needPhone);
-    if (!consent) return setErr(w.needConsent);
     const num = (s: string) => (s.trim() ? Number(s) : null);
     const wants = {
       make: make || null,

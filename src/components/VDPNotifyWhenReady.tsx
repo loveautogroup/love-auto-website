@@ -82,7 +82,6 @@ export default function VDPNotifyWhenReady({ vin, seedImages, year, make, model,
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setErr(n.needEmail);
     const e164 = toE164(phone);
     if (!e164) return setErr(n.needPhone);
-    if (!consent) return setErr(n.needConsent);
 
     setState("sending");
     try {

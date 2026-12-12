@@ -50,8 +50,8 @@
  *   - per-IP rate limit on the test-drive path in the proxy (LEADS KV), on
  *     top of the DMS's own 5-per-10-min limit.
  *
- * CONSENT: the DMS lead schema requires marketingOptIn === true, so the same
- * TCPA checkbox LeadForm uses is required here. As of v3-2026-08-sms
+ * CONSENT: the same TCPA checkbox LeadForm uses, OPTIONAL since 2026-12-12
+ * (an unticked box sends marketingOptIn=false; the DMS accepts it). As of v3-2026-08-sms
  * (Diane's ruling, approved by Jeremiah 2026-08-03 -- "yes for v3"),
  * language lives IN the version key -- v3-2026-08-sms-en / -es are separate
  * registry rows, each hashed from its own rendered string, so the Spanish
@@ -374,11 +374,6 @@ export default function TestDriveForm({
       setError(td.errTime);
       return;
     }
-    if (!optIn) {
-      setError(td.errConsent);
-      return;
-    }
-
     setSending(true);
     setError(null);
 
@@ -710,7 +705,6 @@ export default function TestDriveForm({
       <label className="flex items-start gap-2 text-xs text-brand-gray-700 cursor-pointer select-none">
         <input
           type="checkbox"
-          required
           className="mt-0.5 h-4 w-4 rounded border-brand-gray-300 text-brand-red focus:ring-brand-red"
           checked={optIn}
           onChange={(e) => setOptIn(e.target.checked)}

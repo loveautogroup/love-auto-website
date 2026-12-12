@@ -221,7 +221,6 @@ export default function BookVisitForm() {
     if (!time) return setError("Please pick a time.");
     if (wantsOther && !otherTime)
       return setError("Please enter the time you would like.");
-    if (!optIn) return setError("Please check the box so we can contact you.");
 
     setSending(true);
     setError(null);
@@ -536,7 +535,6 @@ export default function BookVisitForm() {
       <label className="flex items-start gap-2 text-xs text-brand-gray-700 cursor-pointer">
         <input
           type="checkbox"
-          required
           className="mt-0.5 h-4 w-4 shrink-0 rounded border-brand-gray-300 text-brand-red focus:ring-brand-red"
           checked={optIn}
           onChange={(e) => setOptIn(e.target.checked)}
