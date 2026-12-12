@@ -11,6 +11,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { IL_CHICAGO_RATE, IL_RATE, outTheDoor, placeForZip, type Plates } from "@/lib/outTheDoor";
 import { SITE_CONFIG } from "@/lib/constants";
 import { useGlobalTextPhone } from "@/data/useMerchandising";
+import { trackPhoneClick, trackTextClick } from "@/lib/analytics";
 
 const dashes = (raw: string) => raw.replace(/^1?(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3");
 
@@ -170,11 +171,11 @@ export default function VDPOutTheDoor({ vehiclePrice, className = "" }: { vehicl
             <p className="text-xs text-brand-gray-700">{place.kind === "out_of_state" ? c.oos(place.state) : null}</p>
             <p className="text-sm text-brand-gray-900">
               {c.call}{" "}
-              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="font-semibold text-brand-red underline">{SITE_CONFIG.phone}</a>
+              <a href={`tel:${SITE_CONFIG.phoneRaw}`} onClick={() => trackPhoneClick("vdp_out_the_door")} className="font-semibold text-brand-red underline">{SITE_CONFIG.phone}</a>
               {textRaw ? (
                 <>
                   {" "}{c.text}{" "}
-                  <a href={`sms:${textRaw}`} className="font-semibold text-brand-red underline">{dashes(textRaw)}</a>
+                  <a href={`sms:${textRaw}`} onClick={() => trackTextClick("vdp_out_the_door")} className="font-semibold text-brand-red underline">{dashes(textRaw)}</a>
                 </>
               ) : null}
             </p>

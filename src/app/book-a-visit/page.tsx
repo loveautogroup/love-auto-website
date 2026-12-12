@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
-import { TrackedPhoneLink } from "@/components/TrackedLink";
+import { TrackedPhoneLink, TrackedTextLink } from "@/components/TrackedLink";
 import { SITE_CONFIG } from "@/lib/constants";
 import BookVisitForm from "./BookVisitForm";
 
@@ -110,12 +110,13 @@ export default function BookAVisitPage() {
                   630-359-3643
                 </TrackedPhoneLink>{" "}
                 or text{" "}
-                <a
+                <TrackedTextLink
+                  location="book_a_visit"
                   href="sms:3129257520"
                   className="text-brand-red font-semibold hover:underline"
                 >
                   312-925-7520
-                </a>
+                </TrackedTextLink>
                 .
               </p>
             </div>

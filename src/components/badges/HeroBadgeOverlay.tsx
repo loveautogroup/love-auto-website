@@ -24,6 +24,7 @@
  */
 
 import { useId } from "react";
+import { trackPhoneClick } from "@/lib/analytics";
 
 export type HeroBadgeStatus = "available" | "pending" | "sold";
 
@@ -265,7 +266,7 @@ export default function HeroBadgeOverlay({
 
       {/* CALL / ASK ABOUT SIMILAR CARS. */}
       {phoneHref ? (
-        <a href={phoneHref} onClick={stop} aria-label={`Call Love Auto Group at ${phone}`}
+        <a href={phoneHref} onClick={(e) => { stop(e); trackPhoneClick("photo_hero_call"); }} aria-label={`Call Love Auto Group at ${phone}`}
           className="transition-transform duration-150 hover:scale-[1.04]"
           style={{ ...phoneStyle, pointerEvents: "auto", transformOrigin: "right center" }}>
           {phoneInner}

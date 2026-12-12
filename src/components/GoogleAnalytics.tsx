@@ -14,6 +14,10 @@
  * different Measurement ID for the loveautogroup.net web stream.
  */
 
+// Google Ads tag: conversion counting only (call, text and form taps). The tag
+// ID and conversion labels live in src/lib/analytics.ts. Same gtag.js, no second script.
+import { GOOGLE_ADS_TAG_ID } from "@/lib/analytics";
+
 const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-1LHF81EF2G";
 
@@ -32,6 +36,8 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: true });
+// Ads: conversion counting only, no remarketing audiences (owner asked only for counting).
+gtag('config', '${GOOGLE_ADS_TAG_ID}', { allow_ad_personalization_signals: false });
 `,
         }}
       />

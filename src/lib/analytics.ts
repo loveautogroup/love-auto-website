@@ -53,6 +53,27 @@ function gtag(...args: unknown[]) {
   pushCommand(...args);
 }
 
+/**
+ * Google Ads conversion labels (account created 2026-12-12). These are public
+ * page values, not secrets. Each one is a `send_to` of "<tag id>/<label>" and
+ * is set to count "One" per ad click, so firing on every tap is safe.
+ * The AW-... tag itself is configured once in GoogleAnalytics.tsx.
+ */
+export const GOOGLE_ADS_TAG_ID = 'AW-18098423584';
+export const GOOGLE_ADS_CONVERSIONS = {
+  /** "Website call button tap" */
+  phone: `${GOOGLE_ADS_TAG_ID}/34NtCNHp4ModEKCOgLZD`,
+  /** "Website text button tap" */
+  text: `${GOOGLE_ADS_TAG_ID}/90GGCM7p4ModEKCOgLZD`,
+  /** "Website form sent" */
+  form: `${GOOGLE_ADS_TAG_ID}/KhMcCJfo4ModEKCOgLZD`,
+} as const;
+
+/** Fire one Google Ads conversion. Same dataLayer queueing as sendEvent. */
+function sendAdsConversion(sendTo: string) {
+  gtag('event', 'conversion', { send_to: sendTo });
+}
+
 export function sendEvent(name: string, params?: Record<string, unknown>) {
   // Omit the third slot entirely when there are no params, so the queued
   // command matches a plain gtag('event', name) call.
@@ -118,11 +139,13 @@ export function trackLeadTradeIn() {
 /** Phone number click — pass location like 'header', 'footer', 'vdp', 'contact' */
 export function trackPhoneClick(location: string) {
   sendEvent('click_phone', { click_location: location });
+  sendAdsConversion(GOOGLE_ADS_CONVERSIONS.phone);
 }
 
 /** Text/SMS link click — pass location like 'header', 'vdp_sidebar', 'text_us_button' */
 export function trackTextClick(location: string) {
   sendEvent('click_text', { click_location: location });
+  sendAdsConversion(GOOGLE_ADS_CONVERSIONS.text);
 }
 
 /** Get directions click */
@@ -130,9 +153,15 @@ export function trackDirectionsClick() {
   sendEvent('click_directions');
 }
 
-/** Generic form submission (fires alongside the specific lead event) */
+/**
+ * Generic form submission (fires alongside the specific lead event).
+ * Every call site runs only after the server accepted the form, so this is
+ * also where the Google Ads "Website form sent" conversion fires. Keep it
+ * that way: never call trackFormSubmit on attempt.
+ */
 export function trackFormSubmit(formType: string) {
   sendEvent('form_submit', { form_type: formType });
+  sendAdsConversion(GOOGLE_ADS_CONVERSIONS.form);
 }
 
 /** Inventory filter interaction — pass the active filters */
