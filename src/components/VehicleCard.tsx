@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Vehicle } from "@/lib/types";
+import { vehicleTitle } from "@/lib/vehicleTitle";
 import { SITE_CONFIG } from "@/lib/constants";
 import { useInventory } from "@/lib/useInventory";
 import { useLanguage } from "@/context/LanguageContext";
@@ -322,7 +323,7 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
               href={`/inventory/${vehicle.slug}`}
               className="before:absolute before:inset-0 before:z-[2] before:content-['']"
             >
-              {vehicle.year} {vehicle.make} {vehicle.model}
+              {vehicleTitle(vehicle)}
             </Link>
           </h3>
           {/* Jeremiah, 2026-09-15: a sold car's price never shows again —
@@ -340,7 +341,6 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
             </span>
           )}
         </div>
-        <p className="text-sm text-brand-gray-500 mt-0.5">{vehicle.trim}</p>
 
         <hr className="border-t border-ink-200 my-3" />
 

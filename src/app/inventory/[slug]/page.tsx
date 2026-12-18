@@ -5,6 +5,7 @@ import { resolveVehicle, vehicleStaticParams } from "@/lib/vdpRoute";
 import { VehicleSchema, BreadcrumbSchema } from "@/components/StructuredData";
 import { applyPhotoOrder } from "@/data/photoOrder";
 import { SITE_CONFIG } from "@/lib/constants";
+import { vehicleTitle } from "@/lib/vehicleTitle";
 import { TrackedPhoneLink } from "@/components/TrackedLink";
 import VDPLivePhotos from "@/components/VDPLivePhotos";
 import VDPNotifyWhenReady from "@/components/VDPNotifyWhenReady";
@@ -285,7 +286,7 @@ export default async function VehicleDetailPage({
             ? [{ name: `Used ${modelLanding.make} ${modelLanding.model}`, url: `https://www.loveautogroup.net/used/${modelLanding.slug}/` }]
             : []),
           {
-            name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
+            name: vehicleTitle(vehicle),
             url: `https://www.loveautogroup.net/inventory/${vehicle.slug}/`,
           },
         ]}
@@ -304,7 +305,7 @@ export default async function VehicleDetailPage({
               Sold
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-base font-semibold sm:text-lg">
-              This {vehicle.year} {vehicle.make} {vehicle.model} found its new owner.
+              This {vehicleTitle(vehicle)} found its new owner.
             </p>
             <p className="mx-auto mt-1 max-w-2xl text-sm text-white/80 sm:text-base">
               It is no longer available — but we usually have something close.
@@ -339,7 +340,7 @@ export default async function VehicleDetailPage({
           ...(modelLanding
             ? [{ label: `Used ${modelLanding.model}`, href: `/used/${modelLanding.slug}/` }]
             : []),
-          { label: `${vehicle.year} ${vehicle.make} ${vehicle.model}` },
+          { label: vehicleTitle(vehicle) },
         ]}
       />
 
@@ -369,7 +370,7 @@ export default async function VehicleDetailPage({
               <div className="min-w-0">
                 <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
                   <span className="text-base sm:text-lg font-bold text-brand-gray-900">
-                    {vehicle.year} {vehicle.make} {vehicle.model}
+                    {vehicleTitle(vehicle)}
                   </span>
                   {vehicle.price > 0 && (
                     <span className="text-2xl font-bold text-brand-red leading-none">
@@ -489,9 +490,8 @@ export default async function VehicleDetailPage({
                     {/* h2, not h1 (SEO 2026-10-13): the mobile title below is the page's
                         one h1; both blocks are in the HTML at every width. */}
                     <h2 className="text-xl font-bold text-brand-gray-900">
-                      {vehicle.year} {vehicle.make} {vehicle.model}
+                      {vehicleTitle(vehicle)}
                     </h2>
-                    <p className="text-sm text-brand-gray-500">{vehicle.trim}</p>
                     {vehicle.vin && (
                       <p className="text-xs text-brand-gray-400 mt-1 font-mono tracking-wide">
                         VIN: {vehicle.vin}
@@ -652,10 +652,7 @@ export default async function VehicleDetailPage({
             {/* Vehicle Title (mobile) */}
             <div className="lg:hidden mt-6 mb-4">
               <h1 className="text-2xl font-bold text-brand-gray-900">
-                {vehicle.year} {vehicle.make} {vehicle.model}{" "}
-                <span className="text-brand-gray-500 font-normal">
-                  {vehicle.trim}
-                </span>
+                {vehicleTitle(vehicle)}
               </h1>
               {vehicle.vin && (
                 <p className="text-xs text-brand-gray-400 mt-1 font-mono tracking-wide">

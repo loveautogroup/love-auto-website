@@ -13,6 +13,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
 import { useInventory } from "@/lib/useInventory";
+import { vehicleTitle } from "@/lib/vehicleTitle";
 import { useVisibleVehicles } from "@/data/useMerchandising";
 
 interface Props {
@@ -164,7 +165,7 @@ export default function SimilarVehiclesCarousel({
               </div>
               <div className="p-3">
                 <h3 className="font-bold text-brand-gray-900 text-sm group-hover:text-brand-red transition-colors">
-                  {v.year} {v.make} {v.model}
+                  {vehicleTitle(v)}
                 </h3>
                 <div className="flex items-baseline justify-between mt-1.5">
                   <span className="text-brand-red font-bold">{price}</span>

@@ -5,6 +5,7 @@ import { TrackedPhoneLink } from "@/components/TrackedLink";
 import { BreadcrumbSchema, FAQSchema } from "@/components/StructuredData";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 import { SITE_CONFIG } from "@/lib/constants";
+import { vehicleTitle } from "@/lib/vehicleTitle";
 import { BRANDS } from "@/data/brands";
 import { fetchDmsInventory } from "@/lib/dmsInventory";
 
@@ -166,7 +167,7 @@ export default async function UsedCarsVillaParkPage() {
                     href={`/inventory/${v.slug}/`}
                     className="text-brand-red hover:underline"
                   >
-                    {v.year} {v.make} {v.model}
+                    {vehicleTitle(v)}
                   </Link>
                   <span className="text-brand-gray-500">
                     {" "}

@@ -15,6 +15,7 @@
 import XmasDeco from "@/components/xmas/XmasDeco";
 import Link from "next/link";
 import { useInventory } from "@/lib/useInventory";
+import { vehicleTitle } from "@/lib/vehicleTitle";
 import { sortWithFeaturedFirst } from "@/data/merchandising";
 import { useVisibleVehicles, useMerchandising } from "@/data/useMerchandising";
 import VehicleCard from "@/components/VehicleCard";
@@ -226,7 +227,7 @@ export function HomeOnTheLot() {
             </div>
             <div className="p-3">
               <h3 className="font-bold text-white text-sm group-hover:text-brand-red-light transition-colors">
-                {v.year} {v.make} {v.model}
+                {vehicleTitle(v)}
               </h3>
               <div className="flex items-baseline justify-between mt-1.5">
                 <span className="text-brand-red-light font-bold">{price}</span>
