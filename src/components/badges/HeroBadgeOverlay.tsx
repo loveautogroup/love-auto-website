@@ -52,6 +52,17 @@ const RED = "#dc2626";
 // blur(8px) at the 1248px design stage = 0.641cqw, so the frost scales too.
 const GLASS = "blur(0.641cqw) saturate(1.2)";
 const glass = { backdropFilter: GLASS, WebkitBackdropFilter: GLASS } as const;
+/**
+ * Every hero badge at 80% of the FINAL size (owner, 2026-12-18: "hero photo
+ * badges 20% smaller"): the top bar with its logo, NO DEALER FEES and the
+ * CARFAX shield, the feature pills, CALL and Google Reviews. Each keeps its
+ * corner and edge margin; only its size shrinks. The Sale Pending plate and
+ * the Sold stamp keep their size. MIRRORED as HERO_BADGE_SCALE in
+ * photo_overlay.py and the other HeroBadgeOverlay.tsx (website / DMS).
+ */
+export const HERO_BADGE_SCALE = 0.8;
+/** A badge size: *n* cqw of the FINAL design, times HERO_BADGE_SCALE. */
+const k = (n: number) => `${+(n * HERO_BADGE_SCALE).toFixed(4)}cqw`;
 const STAR = "12,2 15.1,8.7 22.4,9.5 17,14.5 18.5,21.8 12,18.1 5.5,21.8 7,14.5 1.6,9.5 8.9,8.7";
 
 function GoogleG() {
@@ -69,12 +80,12 @@ function GoogleG() {
 function Stars({ rating }: { rating: number }) {
   const uid = useId().replace(/:/g, "");
   return (
-    <span style={{ display: "flex", alignItems: "center", gap: "0.15cqw" }} aria-hidden="true">
+    <span style={{ display: "flex", alignItems: "center", gap: k(0.15) }} aria-hidden="true">
       {[0, 1, 2, 3, 4].map((i) => {
         const pct = (Math.min(1, Math.max(0, rating - i)) * 100).toFixed(1) + "%";
         const id = `hbs-${uid}-${i}`;
         return (
-          <svg key={i} viewBox="0 0 24 24" style={{ width: "2.1cqw", height: "2.1cqw", display: "block", flex: "none" }}>
+          <svg key={i} viewBox="0 0 24 24" style={{ width: k(2.1), height: k(2.1), display: "block", flex: "none" }}>
             <defs>
               <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
                 <stop offset={pct} stopColor="#FBBC04" />
@@ -91,6 +102,7 @@ function Stars({ rating }: { rating: number }) {
 
 /**
  * The top bar alone: logo (30%), "NO DEALER FEES" (3.8%, FEES brand red) and
+ * (every size times HERO_BADGE_SCALE since 2026-12-18)
  * the CARFAX Advantage Dealer shield on an 85% glass bar. ONE component for
  * the hero (inside HeroBadgeOverlay) and every gallery photo
  * (GalleryBarOverlay) so the two cannot drift. Baked twin: _draw_top_bar in
@@ -103,21 +115,21 @@ export function HeroTopBar({
   return (
     <div
       style={{
-        position: "absolute", left: 0, right: 0, top: 0, height: "12cqw", boxSizing: "content-box",
-        borderBottom: `0.5cqw solid ${RED}`, background: INK, ...glass,
+        position: "absolute", left: 0, right: 0, top: 0, height: k(12), boxSizing: "content-box",
+        borderBottom: `${k(0.5)} solid ${RED}`, background: INK, ...glass,
         display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 2cqw",
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logoSrc} alt="Love Auto Group" style={{ width: "30cqw", height: "auto", flex: "none", display: "block" }} />
-      <span style={{ fontWeight: 900, fontSize: "3.8cqw", lineHeight: 1.219, color: "#fff", whiteSpace: "nowrap" }}>
+      <img src={logoSrc} alt="Love Auto Group" style={{ width: k(30), height: "auto", flex: "none", display: "block" }} />
+      <span style={{ fontWeight: 900, fontSize: k(3.8), lineHeight: 1.219, color: "#fff", whiteSpace: "nowrap" }}>
         NO DEALER <span style={{ color: RED }}>FEES</span>
       </span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={shieldSrc}
         alt="CARFAX Advantage Dealer"
-        style={{ height: "9.4cqw", width: "auto", flex: "none", display: "block", filter: "drop-shadow(0 0.4cqw 1cqw rgba(0,0,0,0.6))" }}
+        style={{ height: k(9.4), width: "auto", flex: "none", display: "block", filter: `drop-shadow(0 ${k(0.4)} ${k(1)} rgba(0,0,0,0.6))` }}
       />
     </div>
   );
@@ -162,7 +174,9 @@ export default function HeroBadgeOverlay({
   const r = Math.round((Number(rating) || 0) * 10) / 10;
   // Up to six since 2026-10-09 (owner), matching badge_pills.MAX_PILLS and the bake.
   const shownPills = status === "available" ? pills.filter(Boolean).slice(0, 6) : [];
-  const ps = pillScale(shownPills.length);
+  // The count shrink and the 2026-12-18 80% together (photo_overlay: s_).
+  const ps = pillScale(shownPills.length) * HERO_BADGE_SCALE;
+  const pk = (n: number) => `${+(n * ps).toFixed(4)}cqw`;
   const sim = status !== "available";
   const stop = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -173,27 +187,28 @@ export default function HeroBadgeOverlay({
     <>
       <span
         style={{
-          width: "4.6cqw", height: "4.6cqw", flex: "none", background: "#fff",
-          borderRadius: "50%", padding: "0.5cqw", boxSizing: "border-box", display: "block",
+          width: k(4.6), height: k(4.6), flex: "none", background: "#fff",
+          borderRadius: "50%", padding: k(0.5), boxSizing: "border-box", display: "block",
         }}
       >
         <GoogleG />
       </span>
-      <span style={{ display: "flex", flexDirection: "column", gap: "0.45cqw" }}>
-        <span style={{ fontWeight: 700, fontSize: "1.8cqw", lineHeight: 1.15, letterSpacing: "0.08em", color: "#fff", whiteSpace: "nowrap" }}>
+      <span style={{ display: "flex", flexDirection: "column", gap: k(0.45) }}>
+        <span style={{ fontWeight: 700, fontSize: k(1.8), lineHeight: 1.15, letterSpacing: "0.08em", color: "#fff", whiteSpace: "nowrap" }}>
           GOOGLE REVIEWS
         </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "0.7cqw" }}>
-          <span style={{ fontWeight: 900, fontSize: "3.3cqw", lineHeight: 1, color: "#fff" }}>{r.toFixed(1)}</span>
+        <span style={{ display: "flex", alignItems: "center", gap: k(0.7) }}>
+          <span style={{ fontWeight: 900, fontSize: k(3.3), lineHeight: 1, color: "#fff" }}>{r.toFixed(1)}</span>
           <Stars rating={r} />
         </span>
       </span>
     </>
   );
   const googleStyle: React.CSSProperties = {
-    position: "absolute", right: "2.2cqw", bottom: "11cqw", height: "7cqw", boxSizing: "border-box",
-    display: "flex", alignItems: "center", gap: "1.2cqw", padding: "0 2cqw 0 1.3cqw",
-    background: INK, ...glass, borderRadius: 99, boxShadow: "0 0.4cqw 1.2cqw rgba(0,0,0,0.533)",
+    // 1% above the phone pill, the gap shrinking with the badges: 2.2 + 8.8 x scale.
+    position: "absolute", right: "2.2cqw", bottom: `${+(2.2 + 8.8 * HERO_BADGE_SCALE).toFixed(4)}cqw`, height: k(7), boxSizing: "border-box",
+    display: "flex", alignItems: "center", gap: k(1.2), padding: `0 ${k(2)} 0 ${k(1.3)}`,
+    background: INK, ...glass, borderRadius: 99, boxShadow: `0 ${k(0.4)} ${k(1.2)} rgba(0,0,0,0.533)`,
     fontFamily: FONT, textDecoration: "none", zIndex: 12,
   };
 
@@ -201,7 +216,7 @@ export default function HeroBadgeOverlay({
     <>
       <span
         style={{
-          fontWeight: 700, fontSize: sim ? "1.7cqw" : "1.9cqw", lineHeight: sim ? 1.15 : 1.1,
+          fontWeight: 700, fontSize: sim ? k(1.7) : k(1.9), lineHeight: sim ? 1.15 : 1.1,
           letterSpacing: "0.06em", color: "#fff", whiteSpace: "nowrap", display: "block",
         }}
       >
@@ -209,8 +224,8 @@ export default function HeroBadgeOverlay({
       </span>
       <span
         style={{
-          fontWeight: 900, fontSize: "3.9cqw", lineHeight: 1.219, letterSpacing: "0.01em", color: "#fff",
-          borderLeft: "0.3cqw solid rgba(255,255,255,0.667)", paddingLeft: "1.8cqw", whiteSpace: "nowrap", display: "block",
+          fontWeight: 900, fontSize: k(3.9), lineHeight: 1.219, letterSpacing: "0.01em", color: "#fff",
+          borderLeft: `${k(0.3)} solid rgba(255,255,255,0.667)`, paddingLeft: k(1.8), whiteSpace: "nowrap", display: "block",
         }}
       >
         {phone}
@@ -218,10 +233,10 @@ export default function HeroBadgeOverlay({
     </>
   );
   const phoneStyle: React.CSSProperties = {
-    position: "absolute", right: "2.2cqw", bottom: "2.2cqw", height: "7.8cqw", boxSizing: "border-box",
-    display: "flex", alignItems: "center", gap: "1.6cqw", padding: `0 3cqw 0 ${sim ? 1.8 : 2}cqw`,
+    position: "absolute", right: "2.2cqw", bottom: "2.2cqw", height: k(7.8), boxSizing: "border-box",
+    display: "flex", alignItems: "center", gap: k(1.6), padding: `0 ${k(3)} 0 ${k(sim ? 1.8 : 2)}`,
     background: "rgba(220,38,38,0.85)", ...glass, borderRadius: 99,
-    boxShadow: "0 0.4cqw 1.2cqw rgba(0,0,0,0.533)", fontFamily: FONT, textDecoration: "none", zIndex: 12,
+    boxShadow: `0 ${k(0.4)} ${k(1.2)} rgba(0,0,0,0.533)`, fontFamily: FONT, textDecoration: "none", zIndex: 12,
   };
 
   return (
@@ -236,14 +251,14 @@ export default function HeroBadgeOverlay({
 
       {/* Feature pills, stacked bottom-left (available cars only). */}
       {shownPills.length > 0 && (
-        <div style={{ position: "absolute", left: "1.8cqw", bottom: "2.2cqw", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: `${0.9 * ps}cqw` }}>
+        <div style={{ position: "absolute", left: "1.8cqw", bottom: "2.2cqw", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: pk(0.9) }}>
           {shownPills.map((p) => (
             <span
               key={p}
               style={{
-                background: INK, ...glass, color: "#fff", fontWeight: 800, fontSize: `${3.1 * ps}cqw`, lineHeight: 1.219,
-                padding: `${0.9 * ps}cqw ${2.4 * ps}cqw ${0.9 * ps}cqw ${1.8 * ps}cqw`, borderRadius: 99, borderLeft: `${1.1 * ps}cqw solid ${RED}`,
-                boxShadow: `0 ${0.3 * ps}cqw ${1 * ps}cqw rgba(0,0,0,0.467)`, whiteSpace: "nowrap", display: "block",
+                background: INK, ...glass, color: "#fff", fontWeight: 800, fontSize: pk(3.1), lineHeight: 1.219,
+                padding: `${pk(0.9)} ${pk(2.4)} ${pk(0.9)} ${pk(1.8)}`, borderRadius: 99, borderLeft: `${pk(1.1)} solid ${RED}`,
+                boxShadow: `0 ${pk(0.3)} ${pk(1)} rgba(0,0,0,0.467)`, whiteSpace: "nowrap", display: "block",
               }}
             >
               {p}
