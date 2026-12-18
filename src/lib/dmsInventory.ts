@@ -296,6 +296,13 @@ interface DmsVehicle extends VehicleSpecFields {
   websiteBadgeEnabled?: boolean | null;
   /** Resolved hero badge pills (FINAL design 2026-10-04; Railway badge_pills.py). PARITY CHAIN. */
   badgePills?: string[];
+  /** The car page's own badge row (Specs & Listing tab, 2026-12-18), separate
+   *  from the hero pills. PARITY CHAIN: Railway public.py website_badges -> DMS
+   *  proxy websiteBadges -> functions/api/inventory.ts -> here. */
+  websiteBadges?: string[];
+  /** Questions buyers ask, answered by the owner for this car (Specs & Listing
+   *  tab). Only answered ones arrive. PARITY CHAIN as websiteBadges; VDPFAQ shows them. */
+  buyerQuestions?: Array<{ q: string; a: string }>;
   /** V2 photo pipeline media shape — optional, absent on older responses. */
   media?: {
     hero_url?: string | null;
@@ -402,6 +409,8 @@ export function adaptDmsVehicle(v: DmsVehicle): SyncedVehicle {
     bakedHeroUrl: rewritePhotoHost(v.bakedHeroUrl) ?? null,
     websiteBadgeEnabled: v.websiteBadgeEnabled !== false,
     badgePills: Array.isArray(v.badgePills) ? v.badgePills : [],
+    websiteBadges: Array.isArray(v.websiteBadges) ? v.websiteBadges.filter((x): x is string => typeof x === "string") : [],
+    buyerQuestions: Array.isArray(v.buyerQuestions) ? v.buyerQuestions.filter((x) => x && typeof x.q === "string" && typeof x.a === "string" && x.q.trim() && x.a.trim()) : [],
     walkaroundUrl: v.media?.walkaround_url ?? null,
     walkaroundPosterUrl: v.media?.walkaround_poster_url ?? null,
     // AS-IS / legal disclosure fields (Diane, 2026-05-12)
@@ -635,6 +644,8 @@ export function syncedToVehicle(s: SyncedVehicle): Vehicle {
     bakedHeroUrl: s.bakedHeroUrl ?? null,
     websiteBadgeEnabled: s.websiteBadgeEnabled !== false,
     badgePills: Array.isArray(s.badgePills) ? s.badgePills : [],
+    websiteBadges: Array.isArray(s.websiteBadges) ? s.websiteBadges : [],
+    buyerQuestions: Array.isArray(s.buyerQuestions) ? s.buyerQuestions : [],
     ...pickSpecFields(s),
   };
 }

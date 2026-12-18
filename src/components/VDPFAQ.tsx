@@ -142,7 +142,13 @@ export default function VDPFAQ({ vehicle }: VDPFAQProps) {
     vehicle.status,
     vehicle.recentlyReduced ?? false
   );
-  const faqs = generateFAQs(vehicle, t.vdp.faq, locale, overlay.carfax === true);
+  // The owner's own answers for this car come first (Specs & Listing tab,
+  // 2026-12-18). English only: they are typed in English, and a Spanish page
+  // emitting English FAQ structured data would misdescribe itself.
+  const own = locale === "es" ? [] : (vehicle.buyerQuestions ?? [])
+    .filter((x) => x && x.q?.trim() && x.a?.trim())
+    .map((x) => ({ question: x.q.trim(), answer: x.a.trim() }));
+  const faqs = [...own, ...generateFAQs(vehicle, t.vdp.faq, locale, overlay.carfax === true)];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (

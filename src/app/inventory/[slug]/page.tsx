@@ -16,6 +16,7 @@ import VDPOutTheDoor from "@/components/VDPOutTheDoor";
 import VDPMarketPrice from "@/components/VDPMarketPrice";
 import MobileCalculatorButton from "@/components/MobileCalculatorButton";
 import VDPFAQ from "@/components/VDPFAQ";
+import VDPHighlights from "@/components/VDPHighlights";
 import VDPReviews from "@/components/VDPReviews";
 import VDPInquireButton from "@/components/VDPInquireButton";
 import VDPTestDriveButton from "@/components/VDPTestDriveButton";
@@ -744,6 +745,10 @@ export default async function VehicleDetailPage({
                 askingPrice={vehicle.price}
               />
             )}
+
+            {/* The car page's own badge row (Specs & Listing tab, 2026-12-18).
+                Separate from the hero pills; nothing on a sold car. */}
+            {!isSold && <VDPHighlights badges={vehicle.websiteBadges} />}
 
             {/* The car's own feature list (owner, 2026-09-15). It replaced the
                 recon checklist, which read the same on every vehicle. Renders

@@ -36,6 +36,10 @@ export interface SyncedVehicle extends VehicleSpecFields {
   websiteBadgeEnabled?: boolean;
   /** Resolved hero badge pills (FINAL design 2026-10-04; Railway badge_pills.py). PARITY CHAIN. */
   badgePills?: string[];
+  /** The car page's own badge row (Specs & Listing tab, 2026-12-18). PARITY CHAIN. */
+  websiteBadges?: string[];
+  /** Answered buyer questions for the car page FAQ (Specs & Listing tab). PARITY CHAIN. */
+  buyerQuestions?: Array<{ q: string; a: string }>;
   stockNumber?: string;
   slug: string;
   year: number;

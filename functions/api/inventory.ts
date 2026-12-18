@@ -133,6 +133,13 @@ interface DmsVehicle extends VehicleSpecFields {
   websiteBadgeEnabled?: boolean | null;
   /** Resolved hero badge pills (FINAL design 2026-10-04; Railway badge_pills.py). PARITY CHAIN. */
   badgePills?: string[];
+  /** The car page's own badge row (Specs & Listing tab, 2026-12-18), separate
+   *  from the hero pills. PARITY CHAIN: Railway public.py website_badges -> DMS
+   *  proxy websiteBadges -> functions/api/inventory.ts -> here. */
+  websiteBadges?: string[];
+  /** Questions buyers ask, answered by the owner for this car (Specs & Listing
+   *  tab). Only answered ones arrive. PARITY CHAIN as websiteBadges; VDPFAQ shows them. */
+  buyerQuestions?: Array<{ q: string; a: string }>;
   // E1: AS-IS disclosure flag + seller-disclosed defects. The DMS mirror
   // emits these camelCase (it converts Railway's as_is/known_issues).
   asIs?: boolean | null;
@@ -186,6 +193,13 @@ interface SyncedVehicle extends VehicleSpecFields {
   websiteBadgeEnabled?: boolean;
   /** Resolved hero badge pills (FINAL design 2026-10-04; Railway badge_pills.py). PARITY CHAIN. */
   badgePills?: string[];
+  /** The car page's own badge row (Specs & Listing tab, 2026-12-18), separate
+   *  from the hero pills. PARITY CHAIN: Railway public.py website_badges -> DMS
+   *  proxy websiteBadges -> functions/api/inventory.ts -> here. */
+  websiteBadges?: string[];
+  /** Questions buyers ask, answered by the owner for this car (Specs & Listing
+   *  tab). Only answered ones arrive. PARITY CHAIN as websiteBadges; VDPFAQ shows them. */
+  buyerQuestions?: Array<{ q: string; a: string }>;
   /** E1 — AS-IS flag + disclosed defects, passed through to the site's
    *  inventoryAdapter (which already declares both fields). */
   asIs?: boolean;
@@ -278,6 +292,8 @@ function adaptDmsVehicle(v: DmsVehicle): SyncedVehicle {
     bakedHeroUrl: rewritePhotoHost(v.bakedHeroUrl) ?? null,
     websiteBadgeEnabled: v.websiteBadgeEnabled !== false,
     badgePills: Array.isArray(v.badgePills) ? v.badgePills : [],
+    websiteBadges: Array.isArray(v.websiteBadges) ? v.websiteBadges.filter((x): x is string => typeof x === "string") : [],
+    buyerQuestions: Array.isArray(v.buyerQuestions) ? v.buyerQuestions.filter((x) => x && typeof x.q === "string" && typeof x.a === "string" && x.q.trim() && x.a.trim()) : [],
     // E1: default asIs to TRUE — every Love Auto vehicle is sold as-is;
     // the flag only goes false if the DMS explicitly says so.
     asIs: v.asIs ?? true,

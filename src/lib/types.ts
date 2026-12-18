@@ -34,6 +34,13 @@ export interface Vehicle extends VehicleSpecFields {
   websiteBadgeEnabled?: boolean;
   /** Resolved hero badge pills (FINAL design 2026-10-04; Railway badge_pills.py). PARITY CHAIN. */
   badgePills?: string[];
+  /** The car page's own badge row (Specs & Listing tab, 2026-12-18), separate
+   *  from the hero pills. PARITY CHAIN: Railway public.py website_badges -> DMS
+   *  proxy websiteBadges -> functions/api/inventory.ts -> here. */
+  websiteBadges?: string[];
+  /** Questions buyers ask, answered by the owner for this car (Specs & Listing
+   *  tab). Only answered ones arrive. PARITY CHAIN as websiteBadges; VDPFAQ shows them. */
+  buyerQuestions?: Array<{ q: string; a: string }>;
   status: "available" | "sale-pending" | "sold" | "coming-soon";
   /** ISO date the car sold. Present only on recently-sold rows — Railway emits
    *  sold cars for 30 days so their VDP keeps working. PARITY CHAIN:
