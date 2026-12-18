@@ -15,17 +15,25 @@ import Link from "next/link";
 import { useInventory } from "@/lib/useInventory";
 import { vehicleTitle } from "@/lib/vehicleTitle";
 import { useVisibleVehicles } from "@/data/useMerchandising";
+import { transmissionKind } from "../../shared/vehicleSpecs";
 
 interface Props {
   currentId: string;
   make: string;
   bodyStyle: string;
+  /** The current car's transmission (composed string and kind). A manual
+   *  and an automatic are different buyers (owner, 2026-12-18: the manual
+   *  #11448 must not be suggested on the automatic #11462). */
+  transmission?: string | null;
+  transmissionType?: string | null;
 }
 
 export default function SimilarVehiclesCarousel({
   currentId,
   make,
   bodyStyle,
+  transmission,
+  transmissionType,
 }: Props) {
   const { t } = useLanguage();
   const v = t.vdp;
@@ -36,12 +44,17 @@ export default function SimilarVehiclesCarousel({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
+  // Manual stays with manual and automatic (CVT included) with automatic.
+  // When this car's kind is known, a suggestion must be known AND the same;
+  // when it is not known, no transmission filter applies.
+  const kind = transmissionKind({ transmissionType, transmission });
   const pool = visible.filter(
     (v) =>
       v.id !== currentId &&
       v.status !== "sold" &&
       v.images &&
-      v.images.length > 0
+      v.images.length > 0 &&
+      (kind === null || transmissionKind(v) === kind)
   );
 
   const sameMake = pool.filter((v) => v.make === make);

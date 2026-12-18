@@ -58,6 +58,7 @@ import { vehicleSlug } from "../../shared/slug";
 import { displayCase, dedupeTrim } from "../../shared/displayCase";
 import { rewritePhotoHost } from "../../shared/photoHost";
 import { safeDescription } from "../../shared/descriptionGuard";
+import { pickSpecFields, type VehicleSpecFields } from "../../shared/vehicleSpecs";
 
 const DMS_URL = "https://dms.loveautogroup.net/api/v1/public/inventory";
 
@@ -91,7 +92,8 @@ interface DmsPhoto {
   isPrimary?: boolean;
 }
 
-interface DmsVehicle {
+/** Spec fields arrive camelCase from the DMS proxy (owner, 2026-12-18). */
+interface DmsVehicle extends VehicleSpecFields {
   id: string | number;
   vin: string;
   stockNumber?: string;
@@ -142,7 +144,8 @@ interface DmsResponse {
   count?: number;
 }
 
-interface SyncedVehicle {
+/** Spec fields: shared/vehicleSpecs.ts. Mirrors src/lib/inventoryAdapter.ts. */
+interface SyncedVehicle extends VehicleSpecFields {
   vin: string;
   stockNumber?: string;
   slug: string;
@@ -282,6 +285,9 @@ function adaptDmsVehicle(v: DmsVehicle): SyncedVehicle {
       typeof v.knownIssues === "string" && v.knownIssues.trim() !== ""
         ? v.knownIssues
         : null,
+    // Spec sheet, Comes with, crash ratings (owner, 2026-12-18). PARITY
+    // CHAIN: the DMS proxy -> here; check-field-parity.mjs reads these.
+    ...pickSpecFields(v),
   };
 }
 

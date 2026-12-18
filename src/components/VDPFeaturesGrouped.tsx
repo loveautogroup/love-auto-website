@@ -1,15 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/context/LanguageContext";
+import { groupFeatures, type FeatureGroup } from "@/lib/featureGroups";
 
 /**
  * Features grouped by category for the VDP Features tab.
  *
- * Takes the free-text features array on each vehicle and bucketizes them
- * into Safety / Comfort / Technology / Drivetrain & Performance / Other
- * using keyword pattern matching. Renders each category as a checkmark
- * list with an icon header (matches Maxim Autos VDP convention).
- *
+ * The grouping rule lives in src/lib/featureGroups.ts so this tab and the
+ * "Features of This Car" card group the same way (owner, 2026-12-18).
  * Uncategorized features fall into "Other" so nothing is dropped.
  */
 
@@ -17,87 +15,41 @@ interface VDPFeaturesGroupedProps {
   features: string[];
 }
 
-interface CategoryDef {
-  key: string;
-  /** Dictionary key under t.vdp — the visible label. */
-  labelKey: "groupSafety" | "groupComfort" | "groupTechnology" | "groupDrivetrain" | "groupConvenience";
-  Icon: () => React.ReactElement;
-  /** Keyword patterns (case-insensitive) used to assign features. */
-  match: RegExp;
-}
+type GroupLabelKey =
+  | "groupSafety"
+  | "groupComfort"
+  | "groupTechnology"
+  | "groupDrivetrain"
+  | "groupConvenience"
+  | "groupOutside"
+  | "groupOther";
 
-const CATEGORIES: CategoryDef[] = [
-  {
-    key: "safety",
-    labelKey: "groupSafety",
-    Icon: SafetyIcon,
-    match:
-      /\b(airbag|safety|abs|brake|stability|traction|blind\s*spot|lane|lanewatch|collision|adaptive cruise|backup|rearview|camera|park\s*assist|tire pressure|rollover|child)\b/i,
-  },
-  {
-    key: "comfort",
-    labelKey: "groupComfort",
-    Icon: ComfortIcon,
-    match:
-      /\b(leather|heated|cooled|ventilated|seat|moonroof|sunroof|panoramic|climate|air conditioning|a\/c|power liftgate|power lift|auto-dim|memory)\b/i,
-  },
-  {
-    key: "tech",
-    labelKey: "groupTechnology",
-    Icon: TechIcon,
-    match:
-      /\b(navigation|nav|bluetooth|sync|infotainment|touchscreen|sirius|xm|satellite|premium audio|harman|pioneer|bose|jbl|apple|android|carplay|usb|wireless|wi-?fi|onstar|safety connect|hands\s*free|premium sound)\b/i,
-  },
-  {
-    key: "drivetrain",
-    labelKey: "groupDrivetrain",
-    Icon: PerformanceIcon,
-    match:
-      /\b(awd|all-wheel|4wd|four-wheel|sh-awd|symmetrical|rwd|fwd|turbo|ecoboost|vtec|v6|v8|hp|horsepower|engine|transmission|automatic|manual|paddle|sport|sentronic|selectshift|select\s*shift|exhaust)\b/i,
-  },
-  {
-    key: "convenience",
-    labelKey: "groupConvenience",
-    Icon: ConvenienceIcon,
-    match:
-      /\b(keyless|push button|remote start|start|cruise control|fog|hid|led|headlamp|headlight|daytime|running|wheel|alloy|chrome|roof rack|roof box|tow|trailer|hitch|cargo)\b/i,
-  },
-];
+/** Dictionary key under t.vdp for each group's visible label. */
+export const GROUP_LABEL: Record<FeatureGroup["key"], GroupLabelKey> = {
+  safety: "groupSafety",
+  tech: "groupTechnology",
+  comfort: "groupComfort",
+  convenience: "groupConvenience",
+  outside: "groupOutside",
+  performance: "groupDrivetrain",
+  other: "groupOther",
+};
 
-interface Bucket {
-  category: CategoryDef;
-  items: string[];
-}
-
-function categorize(features: string[]): { buckets: Bucket[]; other: string[] } {
-  const buckets: Record<string, string[]> = {};
-  const other: string[] = [];
-
-  for (const feature of features) {
-    let placed = false;
-    for (const category of CATEGORIES) {
-      if (category.match.test(feature)) {
-        if (!buckets[category.key]) buckets[category.key] = [];
-        buckets[category.key].push(feature);
-        placed = true;
-        break;
-      }
-    }
-    if (!placed) other.push(feature);
-  }
-
-  const ordered = CATEGORIES
-    .filter((c) => buckets[c.key]?.length)
-    .map((c) => ({ category: c, items: buckets[c.key] }));
-
-  return { buckets: ordered, other };
-}
+export const GROUP_ICON: Record<FeatureGroup["key"], () => React.ReactElement> = {
+  safety: SafetyIcon,
+  tech: TechIcon,
+  comfort: ComfortIcon,
+  convenience: ConvenienceIcon,
+  outside: OutsideIcon,
+  performance: PerformanceIcon,
+  other: OtherIcon,
+};
 
 export default function VDPFeaturesGrouped({ features }: VDPFeaturesGroupedProps) {
   const { t } = useLanguage();
   const v = t.vdp;
-  const { buckets, other } = categorize(features);
-  const totalShown = buckets.reduce((n, b) => n + b.items.length, 0) + other.length;
+  const groups = groupFeatures(features);
+  const totalShown = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
     <div>
@@ -111,47 +63,29 @@ export default function VDPFeaturesGrouped({ features }: VDPFeaturesGroupedProps
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-        {buckets.map(({ category, items }) => (
-          <div key={category.key}>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="text-brand-red">
-                <category.Icon />
+        {groups.map(({ key, items }) => {
+          const Icon = GROUP_ICON[key];
+          return (
+            <div key={key}>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="text-brand-red">
+                  <Icon />
+                </div>
+                <h4 className="text-xs font-bold uppercase tracking-wide text-brand-gray-700">
+                  {v[GROUP_LABEL[key]]}
+                </h4>
               </div>
-              <h4 className="text-xs font-bold uppercase tracking-wide text-brand-gray-700">
-                {v[category.labelKey]}
-              </h4>
+              <ul className="space-y-1.5">
+                {items.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-brand-gray-700">
+                    <Check />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-1.5">
-              {items.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-brand-gray-700">
-                  <Check />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-        {other.length > 0 && (
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="text-brand-red">
-                <OtherIcon />
-              </div>
-              <h4 className="text-xs font-bold uppercase tracking-wide text-brand-gray-700">
-                {v.groupOther}
-              </h4>
-            </div>
-            <ul className="space-y-1.5">
-              {other.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-brand-gray-700">
-                  <Check />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          );
+        })}
       </div>
     </div>
   );
@@ -201,6 +135,14 @@ function ConvenienceIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
       <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" />
+    </svg>
+  );
+}
+
+function OutsideIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
+      <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
     </svg>
   );
 }

@@ -25,8 +25,10 @@
 
 import type { Vehicle } from "@/lib/types";
 import { displayCase, dedupeTrim } from "../../shared/displayCase";
+import { pickSpecFields, type VehicleSpecFields } from "../../shared/vehicleSpecs";
 
-export interface SyncedVehicle {
+/** Spec fields: shared/vehicleSpecs.ts (owner, 2026-12-18). PARITY CHAIN. */
+export interface SyncedVehicle extends VehicleSpecFields {
   vin: string;
   /** Branded baked hero for social/og use; display hero stays raw. */
   bakedHeroUrl?: string | null;
@@ -157,6 +159,7 @@ export function adaptVehicle(v: SyncedVehicle): Vehicle {
     badgePills: Array.isArray(v.badgePills) ? v.badgePills : [],
     asIs: v.asIs ?? true,
     knownIssues: v.knownIssues ?? null,
+    ...pickSpecFields(v),
   };
 }
 

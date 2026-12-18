@@ -1,4 +1,8 @@
-export interface Vehicle {
+import type { VehicleSpecFields } from "../../shared/vehicleSpecs";
+
+/** Spec fields (engineHp, cityMpg, doors, nhtsaRatings...) come from
+ *  VehicleSpecFields: shared/vehicleSpecs.ts, owner 2026-12-18. */
+export interface Vehicle extends VehicleSpecFields {
   id: string;
   slug: string;
   vin: string;

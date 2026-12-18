@@ -21,6 +21,7 @@ import { titleCase, vehicleSlug, SEED_SLUGS_BY_VIN as SHARED_SEED_SLUGS } from "
 import { displayCase, dedupeTrim } from "../../shared/displayCase";
 import { rewritePhotoHost } from "../../shared/photoHost";
 import { safeDescription } from "../../shared/descriptionGuard";
+import { pickSpecFields, type VehicleSpecFields } from "../../shared/vehicleSpecs";
 import inventorySnapshot from "@/data/inventory-snapshot.json";
 import { sampleInventory } from "@/data/inventory";
 
@@ -249,7 +250,8 @@ interface DmsPhoto {
   isPrimary?: boolean;
 }
 
-interface DmsVehicle {
+/** Spec fields arrive camelCase from the DMS proxy: shared/vehicleSpecs.ts. */
+interface DmsVehicle extends VehicleSpecFields {
   id: string | number;
   vin: string;
   stockNumber?: string;
@@ -405,6 +407,8 @@ export function adaptDmsVehicle(v: DmsVehicle): SyncedVehicle {
     // AS-IS / legal disclosure fields (Diane, 2026-05-12)
     asIs: v.as_is ?? true,
     knownIssues: v.known_issues ?? null,
+    // Spec sheet, Comes with, crash ratings (owner, 2026-12-18). PARITY CHAIN.
+    ...pickSpecFields(v),
   };
 }
 
@@ -631,5 +635,6 @@ export function syncedToVehicle(s: SyncedVehicle): Vehicle {
     bakedHeroUrl: s.bakedHeroUrl ?? null,
     websiteBadgeEnabled: s.websiteBadgeEnabled !== false,
     badgePills: Array.isArray(s.badgePills) ? s.badgePills : [],
+    ...pickSpecFields(s),
   };
 }

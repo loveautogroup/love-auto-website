@@ -866,6 +866,8 @@ export default async function VehicleDetailPage({
           currentId={vehicle.id}
           make={vehicle.make}
           bodyStyle={vehicle.bodyStyle ?? ""}
+          transmission={vehicle.transmission}
+          transmissionType={vehicle.transmissionType}
         />
       </article>
     </>

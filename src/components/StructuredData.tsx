@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from "@/lib/constants";
 import { Vehicle } from "@/lib/types";
+import { displacementLitres, engineSummary } from "../../shared/vehicleSpecs";
 
 /**
  * M2 — Safely serialize a JSON-LD schema for use in dangerouslySetInnerHTML.
@@ -188,6 +189,34 @@ export function VehicleSchema({ vehicle }: { vehicle: Vehicle }) {
     ? `${vehicle.year}-01-01`
     : undefined;
 
+  // Car facts for search engines (owner, 2026-12-18): only real values from
+  // the DMS record. A blank or missing fact is left out of the JSON-LD rather
+  // than sent as an empty string or a guess. See shared/vehicleSpecs.ts.
+  const present = (x: string | null | undefined) =>
+    typeof x === "string" && x.trim() ? x.trim() : undefined;
+  const litres = displacementLitres(vehicle.engineDisplacement);
+  const mpg = (name: string, value: number | null | undefined) =>
+    value != null && value > 0
+      ? { "@type": "QuantitativeValue", name, value, unitText: "mpg" }
+      : null;
+  const fuelEfficiency = [
+    mpg("City", vehicle.cityMpg),
+    mpg("Highway", vehicle.highwayMpg),
+    mpg("Combined", vehicle.mpgCombined),
+  ].filter(Boolean);
+  const engineName = present(engineSummary(vehicle));
+  const vehicleEngine: Record<string, unknown> = {
+    "@type": "EngineSpecification",
+    ...(engineName ? { name: engineName } : {}),
+    ...(vehicle.engineHp != null && vehicle.engineHp > 0
+      ? { enginePower: { "@type": "QuantitativeValue", value: vehicle.engineHp, unitCode: "BHP" } }
+      : {}),
+    ...(litres != null
+      ? { engineDisplacement: { "@type": "QuantitativeValue", value: litres, unitCode: "LTR" } }
+      : {}),
+    ...(present(vehicle.fuelType) ? { fuelType: present(vehicle.fuelType) } : {}),
+  };
+
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Car",
@@ -209,8 +238,8 @@ export function VehicleSchema({ vehicle }: { vehicle: Vehicle }) {
       value: String(vehicle.mileage),
       unitCode: "SMI",
     },
-    color: vehicle.exteriorColor,
-    vehicleInteriorColor: vehicle.interiorColor,
+    color: present(vehicle.exteriorColor),
+    vehicleInteriorColor: present(vehicle.interiorColor),
     // Found in the website audit: this defaulted to FWD for ANY
     // unrecognized value, including a blank/missing drivetrain field —
     // a real RWD car with an empty drivetrain field would report FWD to
@@ -226,8 +255,8 @@ export function VehicleSchema({ vehicle }: { vehicle: Vehicle }) {
             : vehicle.drivetrain === "FWD"
               ? "FrontWheelDriveConfiguration"
               : undefined,
-    vehicleTransmission: vehicle.transmission,
-    fuelType: vehicle.fuelType,
+    vehicleTransmission: present(vehicle.transmission),
+    fuelType: present(vehicle.fuelType),
     vehicleIdentificationNumber: vehicle.vin,
     // Stock number as sku/mpn. Machine-readable is the point: this is what
     // scrapers, AI assistants and our own lead bots read off the page, and a
@@ -236,12 +265,14 @@ export function VehicleSchema({ vehicle }: { vehicle: Vehicle }) {
     // is not enough -- nobody quotes a VIN in an email.
     sku: vehicle.stockNumber,
     mpn: vehicle.stockNumber,
-    bodyType: vehicle.bodyStyle,
+    bodyType: present(vehicle.bodyStyle),
     itemCondition: "https://schema.org/UsedCondition",
-    vehicleEngine: {
-      "@type": "EngineSpecification",
-      name: vehicle.engine,
-    },
+    ...(Object.keys(vehicleEngine).length > 1 ? { vehicleEngine } : {}),
+    ...(fuelEfficiency.length ? { fuelEfficiency } : {}),
+    ...(vehicle.doors != null && vehicle.doors > 0 ? { numberOfDoors: vehicle.doors } : {}),
+    ...(vehicle.passengerCapacity != null && vehicle.passengerCapacity > 0
+      ? { seatingCapacity: vehicle.passengerCapacity }
+      : {}),
     // Number of previous owners — pulled from Carfax snapshot when present.
     // Google Vehicle Listings uses this for the "1 Owner" badge.
     ...((vehicle as unknown as { carfaxSnapshot?: { ownerCount?: number } })

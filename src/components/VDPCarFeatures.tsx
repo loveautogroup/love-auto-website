@@ -14,14 +14,21 @@
  *
  * A car with nothing on record shows NO card. A generic list in its place is
  * exactly what this replaced.
+ *
+ * Grouped (Safety, Technology, Comfort, Convenience, Outside, Performance)
+ * instead of one long list (owner, 2026-12-18). Same grouping as the Features
+ * tab: src/lib/featureGroups.ts.
  */
 
 import { useLanguage } from "@/context/LanguageContext";
+import { groupFeatures } from "@/lib/featureGroups";
+import { GROUP_LABEL } from "./VDPFeaturesGrouped";
 
 export default function VDPCarFeatures({ features }: { features: string[] }) {
   const { t } = useLanguage();
   const items = (features ?? []).filter((f) => typeof f === "string" && f.trim());
   if (items.length === 0) return null;
+  const groups = groupFeatures(items);
 
   return (
     <section
@@ -38,23 +45,32 @@ export default function VDPCarFeatures({ features }: { features: string[] }) {
         <p className="text-xs text-brand-gray-500 mt-0.5">{t.vdp.carFeaturesSub}</p>
       </div>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2" role="list">
-        {items.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-sm text-brand-gray-700">
-            <svg
-              className="shrink-0 mt-0.5 w-4 h-4 text-brand-red"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2.5}
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-            </svg>
-            <span>{item}</span>
-          </li>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+        {groups.map(({ key, items: groupItems }) => (
+          <div key={key}>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-gray-500 mb-1.5">
+              {t.vdp[GROUP_LABEL[key]]}
+            </h3>
+            <ul className="space-y-1.5" role="list">
+              {groupItems.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-brand-gray-700">
+                  <svg
+                    className="shrink-0 mt-0.5 w-4 h-4 text-brand-red"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2.5}
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

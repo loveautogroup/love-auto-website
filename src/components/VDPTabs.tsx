@@ -7,6 +7,13 @@ import { SITE_CONFIG } from "@/lib/constants";
 import VDPFeaturesGrouped from "./VDPFeaturesGrouped";
 import { useLanguage } from "@/context/LanguageContext";
 import { useResolveOverlay } from "@/data/useMerchandising";
+import {
+  engineSummary,
+  fuelTankText,
+  towingText,
+  roofText,
+  wheelText,
+} from "../../shared/vehicleSpecs";
 
 interface VDPTabsProps {
   vehicle: Vehicle;
@@ -49,6 +56,57 @@ export default function VDPTabs({
   const commitmentCards = 1 + (carfaxOk ? 1 : 0) + (vehicle.titleBrand ? 0 : 1);
   const commitmentCols =
     commitmentCards === 3 ? "sm:grid-cols-3" : commitmentCards === 2 ? "sm:grid-cols-2" : "sm:grid-cols-1";
+
+  // Spec sheet rows. Built from the record's own facts (owner, 2026-12-18);
+  // a row with no value is dropped rather than shown blank.
+  const fmt = (n: number | null | undefined) =>
+    n != null && n > 0 ? String(n) : "";
+  const specRows = [
+    { label: t.vdpTabs.mileage, value: `${formattedMileage} ${t.vdpTabs.mi}` },
+    { label: t.vdpTabs.exterior, value: vehicle.exteriorColor },
+    { label: t.vdpTabs.interior, value: vehicle.interiorColor },
+    { label: t.vdpTabs.bodyStyle, value: vehicle.bodyStyle },
+    { label: t.vdpTabs.engine, value: engineSummary(vehicle) },
+    { label: t.vdpTabs.transmission, value: vehicle.transmission },
+    { label: t.vdpTabs.drivetrain, value: vehicle.drivetrain },
+    { label: t.vdpTabs.fuelType, value: vehicle.fuelType },
+    { label: t.vdpTabs.cityMpg, value: fmt(vehicle.cityMpg) },
+    { label: t.vdpTabs.highwayMpg, value: fmt(vehicle.highwayMpg) },
+    { label: t.vdpTabs.combinedMpg, value: fmt(vehicle.mpgCombined) },
+    { label: t.vdpTabs.doors, value: fmt(vehicle.doors) },
+    { label: t.vdpTabs.seats, value: fmt(vehicle.passengerCapacity) },
+    { label: t.vdpTabs.fuelTank, value: fuelTankText(vehicle.fuelTankGallons, t.vdpTabs.gallons) },
+    { label: t.vdpTabs.towing, value: towingText(vehicle.towingCapacity) },
+    { label: t.vdpTabs.roof, value: roofText(vehicle.roofType) },
+    { label: t.vdpTabs.wheels, value: wheelText(vehicle.wheelDescription) },
+    { label: t.vdpTabs.stockNumber, value: vehicle.stockNumber },
+  ].filter((r) => typeof r.value === "string" && r.value.trim() !== "");
+
+  const comesWith: string[] = [];
+  if (vehicle.keySets != null && vehicle.keySets > 0) {
+    comesWith.push(
+      vehicle.keySets === 1
+        ? t.vdpTabs.oneKey
+        : t.vdpTabs.manyKeys.replace("{n}", String(vehicle.keySets))
+    );
+  }
+  if (vehicle.ownersManual === true) comesWith.push(t.vdpTabs.ownersManual);
+
+  const r = vehicle.nhtsaRatings;
+  const crashRows: { label: string; stars: number }[] = r
+    ? ([
+        { label: t.vdpTabs.crashOverall, stars: r.overall },
+        { label: t.vdpTabs.crashFrontalDriver, stars: r.frontalDriver },
+        { label: t.vdpTabs.crashFrontalPassenger, stars: r.frontalPassenger },
+        { label: t.vdpTabs.crashSideDriver, stars: r.sideDriver },
+        { label: t.vdpTabs.crashSidePassenger, stars: r.sidePassenger },
+        { label: t.vdpTabs.crashSidePole, stars: r.sidePole },
+        { label: t.vdpTabs.crashRollover, stars: r.rollover },
+      ] as { label: string; stars: number | null }[]).filter(
+        (x): x is { label: string; stars: number } =>
+          typeof x.stars === "number" && x.stars >= 1 && x.stars <= 5
+      )
+    : [];
 
   const tabLabels: Record<Tab, string> = {
     Overview: t.vdpTabs.tabOverview,
@@ -128,18 +186,10 @@ export default function VDPTabs({
               <h2 className="font-heading font-bold text-brand-gray-900 text-xl mb-4">
                 {t.vdpTabs.specsHeading}
               </h2>
+              {/* Every row is the record's own fact; a row with no value is
+                  left out, never shown blank (owner, 2026-12-18). */}
               <dl className="grid grid-cols-1 sm:grid-cols-2 border-t border-ink-200">
-                {[
-                  { label: t.vdpTabs.mileage, value: `${formattedMileage} ${t.vdpTabs.mi}` },
-                  { label: t.vdpTabs.exterior, value: vehicle.exteriorColor },
-                  { label: t.vdpTabs.interior, value: vehicle.interiorColor },
-                  { label: t.vdpTabs.drivetrain, value: vehicle.drivetrain },
-                  { label: t.vdpTabs.transmission, value: vehicle.transmission },
-                  { label: t.vdpTabs.engine, value: vehicle.engine },
-                  { label: t.vdpTabs.bodyStyle, value: vehicle.bodyStyle },
-                  { label: t.vdpTabs.fuelType, value: vehicle.fuelType },
-                  { label: t.vdpTabs.stockNumber, value: vehicle.stockNumber },
-                ].map((spec) => (
+                {specRows.map((spec) => (
                   <div
                     key={spec.label}
                     className="flex items-baseline justify-between gap-4 border-b border-ink-200 py-3 sm:odd:border-r sm:odd:pr-4 sm:even:pl-4"
@@ -154,6 +204,60 @@ export default function VDPTabs({
                 ))}
               </dl>
             </section>
+
+            {/* What comes with the car: keys and the owner's manual. Only what
+                the record says; an unknown manual says nothing. */}
+            {comesWith.length > 0 && (
+              <section>
+                <h2 className="font-heading font-bold text-brand-gray-900 text-xl mb-3">
+                  {t.vdpTabs.comesWithHeading}
+                </h2>
+                <ul className="flex flex-wrap gap-2" role="list">
+                  {comesWith.map((item) => (
+                    <li
+                      key={item}
+                      className="border border-ink-200 bg-ink-100 px-3 py-1.5 text-sm font-semibold text-brand-gray-900"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* NHTSA 5-Star ratings for the model, labelled as the
+                government's crash tests. Hidden when there is no overall
+                rating on record. */}
+            {crashRows.length > 0 && (
+              <section>
+                <h2 className="font-heading font-bold text-brand-gray-900 text-xl mb-1">
+                  {t.vdpTabs.crashHeading}
+                </h2>
+                <p className="text-sm text-brand-gray-500 mb-4">{t.vdpTabs.crashSub}</p>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 border-t border-ink-200">
+                  {crashRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center justify-between gap-4 border-b border-ink-200 py-3 sm:odd:border-r sm:odd:pr-4 sm:even:pl-4"
+                    >
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-gray-500">
+                        {row.label}
+                      </dt>
+                      <dd
+                        className="text-brand-red text-lg leading-none tracking-[0.1em]"
+                        aria-label={t.vdpTabs.starsOutOf.replace("{n}", String(row.stars))}
+                        title={t.vdpTabs.starsOutOf.replace("{n}", String(row.stars))}
+                      >
+                        <span aria-hidden="true">
+                          {"\u2605".repeat(row.stars)}
+                          <span className="text-brand-gray-300">{"\u2605".repeat(5 - row.stars)}</span>
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
           </div>
         )}
 
