@@ -14,6 +14,7 @@ import VDPTrustStrip from "@/components/VDPTrustStrip";
 import VDPPaymentCalculator from "@/components/VDPPaymentCalculator";
 import VDPOutTheDoor from "@/components/VDPOutTheDoor";
 import VDPMarketPrice from "@/components/VDPMarketPrice";
+import CarGurusDealRating from "@/components/CarGurusDealRating";
 import MobileCalculatorButton from "@/components/MobileCalculatorButton";
 import VDPFAQ from "@/components/VDPFAQ";
 import VDPHighlights from "@/components/VDPHighlights";
@@ -519,13 +520,10 @@ export default async function VehicleDetailPage({
                     <p className="text-sm text-brand-gray-500 mt-1">
                       <VDPLiveMileage vin={vehicle.vin} fallback={formattedMileage} /> <T path={["vdpChrome", "miles"]} /> · {vehicle.drivetrain}
                     </p>
-                    {/* CarGurus Deal Rating Badge (STYLE1) - next to the price */}
+                    {/* CarGurus Deal Rating Badge (STYLE1) - next to the price,
+                        with its "$X below market" line and bar */}
                     {vehicle.vin && vehicle.price > 0 && (
-                      <span
-                        data-cg-vin={vehicle.vin}
-                        data-cg-price={String(Math.round(vehicle.price))}
-                        className="block mt-3 empty:hidden [&_img]:inline-block [&_img]:max-w-full"
-                      />
+                      <CarGurusDealRating vin={vehicle.vin} price={vehicle.price} />
                     )}
                   </div>
 
@@ -682,11 +680,7 @@ export default async function VehicleDetailPage({
               </p>
               {/* CarGurus Deal Rating Badge (STYLE1) - mobile, next to the price */}
               {vehicle.vin && vehicle.price > 0 && (
-                <span
-                  data-cg-vin={vehicle.vin}
-                  data-cg-price={String(Math.round(vehicle.price))}
-                  className="block mt-3 empty:hidden [&_img]:inline-block [&_img]:max-w-full"
-                />
+                <CarGurusDealRating vin={vehicle.vin} price={vehicle.price} />
               )}
               {/* Mobile Show Carfax — inline next to the title so it's
                   impossible to miss. Client wrapper picks up runtime overlay
