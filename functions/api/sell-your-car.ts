@@ -159,9 +159,16 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
       const key = ctx.env.NEXT_PUBLIC_DMS_INTAKE_KEY ?? "";
       if (!key) return;
       try {
-        await fetch("https://dms.loveautogroup.net/api/v1/public/acquisition-leads/notify", {
+        const res = await fetch("https://dms.loveautogroup.net/api/v1/public/acquisition-leads/notify", {
           method: "POST",
-          headers: { "Content-Type": "application/json", "x-intake-key": key },
+          headers: {
+            "Content-Type": "application/json",
+            "x-intake-key": key,
+            // The DMS refuses a call with no Origin (403), and a server-side
+            // fetch sends none by itself. Missing until 2026-12-22, so every
+            // alert waited for the hourly sweep. Same value as leads.ts.
+            Origin: "https://www.loveautogroup.net",
+          },
           body: JSON.stringify({
             // The KV key just written. It IS the dedupe identity shared with
             // the sweep, so it must be the key name, not the bare id.
@@ -173,8 +180,10 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
           }),
           signal: AbortSignal.timeout(5000),
         });
-      } catch {
+        if (!res.ok) console.error(`[sell-your-car] DMS alert refused: HTTP ${res.status}`);
+      } catch (err) {
         /* The sweep is the backstop. Never surface this to the customer. */
+        console.error("[sell-your-car] DMS alert failed", err);
       }
     })()
   );
